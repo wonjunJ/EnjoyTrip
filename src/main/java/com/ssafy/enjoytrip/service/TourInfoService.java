@@ -1,4 +1,4 @@
 package com.ssafy.enjoytrip.service;
 
-public class TourInfoController {
+public class TourInfoService {
 }
