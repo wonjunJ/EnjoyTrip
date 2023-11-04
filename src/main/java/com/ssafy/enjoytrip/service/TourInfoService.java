@@ -1,4 +1,28 @@
 package com.ssafy.enjoytrip.service;
 
+import com.ssafy.enjoytrip.dto.TourInfo;
+import com.ssafy.enjoytrip.type.BasicTourUrlBuilder;
+import com.ssafy.enjoytrip.utils.ApiInfoGetter;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+import java.awt.geom.Area;
+import java.util.List;
+
+@Service
+@RequiredArgsConstructor
 public class TourInfoService {
+
+    private final BasicTourUrlBuilder tourUrlBuilder;
+    private final ApiInfoGetter apiUtil;
+
+    public List<Area> getAreaInfo(){
+        String areaApiUrl = tourUrlBuilder.areaCodeApiUrl();
+        return apiUtil.getDtoAsList(areaApiUrl, new Area());
+    }
+
+    public List<TourInfo> getTourInfo(Integer areaCode, Integer contentType, String keyword){
+        String tourApiUrl = tourUrlBuilder.infoApiUrl(areaCode, contentType, keyword);
+        return apiUtil.getDtoAsList(tourApiUrl, new TourInfo());
+    }
 }
