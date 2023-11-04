@@ -1,17 +1,19 @@
 package com.ssafy.enjoytrip.type;
 
+import lombok.Getter;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.PropertySource;
 import org.springframework.stereotype.Component;
 
 @Component
 @PropertySource(value = "api.properties")
+@Getter
 public class BasicTourUrlBuilder {
 
     @Value("${api.basic.tour.area.url}")
     private String areaUrl;
 
-    @Value("${api.basic.tour.service.url")
+    @Value("${api.basic.tour.service.url}")
     private String baseUrl;
 
     @Value("${api.basic.tour.service.key}")
@@ -22,15 +24,20 @@ public class BasicTourUrlBuilder {
     private String areaCodeQuery;
     public BasicTourUrlBuilder(){
         builder = new StringBuilder();
+    }
+
+    public void init(){
         basicQueryString = "serviceKey=".concat(serviceKey).concat("&numOfRows=10&pageNo=1&MobileOS=ETC&MobileApp=AppTest&_type=json&listYN=Y&arrange=A");
         areaCodeQuery = serviceKey.concat("&numOfRows=20&pageNo=1&MobileOS=ETC&MobileApp=AppTest&_type=json");
     }
 
     public String areaCodeApiUrl(){
+        init();
         return areaUrl + serviceKey + areaCodeQuery;
     }
 
     public String infoApiUrl(Integer areaCode, Integer contentType, String keyword){
+        init();
         builder.delete(0, builder.length());
         builder.append(baseUrl);
 
