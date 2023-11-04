@@ -17,14 +17,14 @@ public class UserService {
     }
 
     public int idCheck(String userId) throws Exception {
-        return 0;
+        return userRepository.idCheck(userId);
     }
 
     public void joinMember(User user) throws Exception {
-
+        userRepository.joinMember(user);
     }
 
     public User loginMember(Map<String, String> map) throws Exception {
-        return null;
+        return userRepository.loginMember(map);
     }
 }
