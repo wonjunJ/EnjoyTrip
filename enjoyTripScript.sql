@@ -83,7 +83,7 @@ DROP TABLE IF EXISTS `members`;
 CREATE TABLE `members` (
   `user_id` varchar(16) NOT NULL,
   `user_name` varchar(20) NOT NULL,
-  `user_password` varchar(16) NOT NULL,
+  `user_password` varchar(80) NOT NULL,
   `email_id` varchar(20) DEFAULT NULL,
   `email_domain` varchar(45) DEFAULT NULL,
   `join_date` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,

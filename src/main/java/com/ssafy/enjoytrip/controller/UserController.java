@@ -29,11 +29,11 @@ public class UserController {
             System.out.println(cnt);
             if(cnt == 0){
                 return ResponseEntity
-                        .status(HttpStatus.NO_CONTENT)
+                        .status(HttpStatus.OK)
                         .body(cnt);
             }else{
                 return ResponseEntity
-                        .status(HttpStatus.OK)
+                        .status(HttpStatus.IM_USED)
                         .body(cnt);
             }
         }catch (Exception e){
@@ -60,9 +60,10 @@ public class UserController {
     }
 
     //아이디 저장여부는 saveid에 담기(저장일 경우 "ok")
+    //아이디는 키값 userid에 비밀번호는 키값 userpwd에 담아서 보내기
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody Map<String, String> map, HttpSession session, HttpServletResponse response) {
-        System.out.println("login gogogogo");
+        //System.out.println("login gogogogo");
 //        logger.debug("login map : {}", map);
         try {
             User user = userService.loginMember(map);
