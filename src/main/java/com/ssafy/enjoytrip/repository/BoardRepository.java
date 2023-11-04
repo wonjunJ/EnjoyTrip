@@ -13,6 +13,7 @@ public interface BoardRepository {
     public void writeArticle(Board board) throws Exception;
     //public List<Board> listArticle(Map<String, String> map) throws Exception;
     public void registerFile(Board board) throws Exception;
+    List<Board> listArticle(Map<String, Object> param) throws SQLException;
     public int getTotalArticleCount(Map<String, Object> param) throws SQLException;
     public Board getArticle(int articleNo) throws Exception;
     public void updateHit(int articleNo) throws Exception;

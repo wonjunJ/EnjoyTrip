@@ -1,22 +1,22 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 	"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
 <mapper namespace="com.ssafy.enjoytrip.repository.BoardRepository">
 
-<!--	<resultMap type="boardDto" id="article">-->
-<!--		<result column="article_no" property="article_no"/>-->
-<!--		<result column="user_id" property="user_id"/>-->
-<!--		<result column="user_name" property="user_name"/>-->
-<!--		<result column="subject" property="subject"/>-->
-<!--		<result column="content" property="content"/>-->
-<!--		<result column="hit" property="hit"/>-->
-<!--		<result column="register_time" property="register_time"/>-->
-<!--	</resultMap>-->
+	<resultMap type="board" id="article">
+		<result column="article_no" property="article_no"/>
+		<result column="user_id" property="user_id"/>
+		<result column="user_name" property="user_name"/>
+		<result column="subject" property="subject"/>
+		<result column="content" property="content"/>
+		<result column="hit" property="hit"/>
+		<result column="register_time" property="register_time"/>
+	</resultMap>
 	
-	<resultMap type="board" id="viewArticle" extends="board">
+	<resultMap type="board" id="viewArticle" extends="article">
 		<!-- property는 board객체의 어떤 변수에 담을 것인가 column은 여기에 들어있는 값 기준으로 얻어올 것이다(조인 조건), 그리고 설정된 id값을 가진 select문을 실행하여 이 값을 얻어올 것이다. -->
-		<collection property="fileInfos" column="article_no" javaType="list" ofType="fileInfoDto" select="fileInfoList"/>
+		<collection property="fileInfos" column="article_no" javaType="list" ofType="fileInfo" select="fileInfoList"/>
 	</resultMap>
 	
 <!--	<resultMap type="fileInfoDto" id="file">-->
@@ -34,7 +34,7 @@
 		</selectKey>
 	</insert>
 	
-	<insert id="registerFile" parameterType="boardDto">
+	<insert id="registerFile" parameterType="board">
 		insert into file_info (article_no, save_folder, original_file, save_file)
 		values
 		<foreach collection="fileInfos" item="fileinfo" separator=" , ">
@@ -53,14 +53,14 @@
 		</if>
 	</sql>
 
-<!--	<select id="listArticle" parameterType="map" resultMap="article">-->
-<!--		select b.article_no, b.user_id, b.subject, b.content, b.hit, b.register_time, m.user_name-->
-<!--		from board b, members m -->
-<!--		where b.user_id = m.user_id-->
-<!--		<include refid="search"></include>-->
-<!--		order by b.article_no desc-->
-<!--		limit #{start}, #{listsize}-->
-<!--	</select>-->
+	<select id="listArticle" parameterType="map" resultType="board">
+		select b.article_no, b.user_id, b.subject, b.content, b.hit, b.register_time, m.user_name
+		from board b, members m
+		where b.user_id = m.user_id
+		<include refid="search"></include>
+		order by b.article_no desc
+		limit #{start}, #{listsize}
+	</select>
 	
 	<select id="getTotalArticleCount" parameterType="map" resultType="int">
 		select count(article_no)

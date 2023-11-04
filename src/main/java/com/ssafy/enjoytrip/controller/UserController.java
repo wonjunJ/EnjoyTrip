@@ -42,8 +42,9 @@ public class UserController {
     }
 
     @PostMapping("/join")
-    public ResponseEntity<?> join(User user) {
+    public ResponseEntity<?> join(@RequestBody User user) {
         try{
+            System.out.println(user.getUser_name());
             userService.joinMember(user);
             return new ResponseEntity<String>("success", HttpStatus.OK);
         }catch (Exception e){
