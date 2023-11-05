@@ -16,9 +16,11 @@ public class ResultSetter {
 
             for(Field field : fields){
                 String fieldName = field.getName();
-                Method setter = object.getClass().getMethod("set" + camelCaseToPascalCase(fieldName), field.getType());
 
-                setter.invoke(object, jsonObject.get(fieldName));
+                if(jsonObject.containsKey(fieldName)){
+                    Method setter = object.getClass().getMethod("set" + camelCaseToPascalCase(fieldName), field.getType());
+                    setter.invoke(object, jsonObject.get(fieldName));
+                }
             }
         }catch(Exception e){
             e.printStackTrace();
