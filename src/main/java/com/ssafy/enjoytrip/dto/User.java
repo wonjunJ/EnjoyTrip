@@ -16,5 +16,5 @@ public class User {
     private String email_id;
     private String email_domain;
     private String join_date;
-    private boolean is_admin;
+    private int is_admin;
 }

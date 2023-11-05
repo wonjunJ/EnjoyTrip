@@ -2,14 +2,21 @@ package com.ssafy.enjoytrip.controller;
 
 import com.ssafy.enjoytrip.dto.User;
 import com.ssafy.enjoytrip.service.UserService;
+import com.ssafy.enjoytrip.utils.JWTUtil;
+import io.jsonwebtoken.Jwts;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
 import javax.servlet.http.Cookie;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
+import java.time.Duration;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -17,10 +24,15 @@ import java.util.Map;
 @RequestMapping("/user")
 public class UserController {
     private UserService userService;
+    private RedisTemplate<Object, Object> redisTemplate;
     @Autowired
     public UserController(UserService userService){
         this.userService = userService;
     }
+
+    @Value("${jwt.token.secret}")
+    private String key;
+    private Long expireTimeMs = 1000 * 60 * 60l; //1시간 설정
     @GetMapping("/{userid}")
     public ResponseEntity<?> idCheck(@PathVariable("userid") String userId) {
         try {
@@ -69,8 +81,10 @@ public class UserController {
         try {
             User user = userService.loginMember(map);
             if(user != null) {
-                session.setAttribute("userinfo", user);
+                //session.setAttribute("userinfo", user);
+                String token = JWTUtil.createToken(user.getUser_id(), key, expireTimeMs);
 
+                redisTemplate.opsForValue().set("RT:" + user.getUser_id(), token, Duration.parse(JWTUtil.getExpiration(token, key)));
                 Cookie cookie = new Cookie("ssafy_id", map.get("userid"));
                 cookie.setPath("/board");
                 if(map.get("saveid") != null && "ok".equals(map.get("saveid"))) {
@@ -83,7 +97,7 @@ public class UserController {
                 json.put("msg", "success");
                 return ResponseEntity
                         .status(HttpStatus.OK)
-                        .body(json);
+                        .body(token);
             } else {
                 Map<String, String> json = new HashMap<>();
                 json.put("msg", "아이디 또는 비밀번호 확인 후 다시 로그인하세요!");
@@ -99,6 +113,11 @@ public class UserController {
     @GetMapping("/logout")
     public ResponseEntity<?> logout(HttpSession session) {
         session.invalidate();
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        if(redisTemplate.opsForValue().get("RT:"+authentication.getName()) != null){
+            redisTemplate.delete("RT:"+authentication.getName());
+        }
+        //redisTemplate.opsForValue().set(authentication.getPrincipal(),"logout",);
         return new ResponseEntity<Void>(HttpStatus.OK);
     }
 

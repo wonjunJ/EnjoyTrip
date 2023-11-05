@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
@@ -39,10 +40,12 @@ public class BoardController {
     private String uploadFilePath;
 
     @PostMapping("/write")
-    public ResponseEntity<?> write(@RequestBody Board boardDto, @RequestParam(value = "upfile", required = false) MultipartFile[] files, HttpSession session) {
+    public ResponseEntity<?> write(@RequestBody Board boardDto, @RequestParam(value = "upfile", required = false) MultipartFile[] files, HttpSession session, Authentication authentication) {
         try{
-            User memberDto = (User) session.getAttribute("userinfo");
-            boardDto.setUser_id(memberDto.getUser_id());
+//            User memberDto = (User) session.getAttribute("userinfo");
+//            boardDto.setUser_id(memberDto.getUser_id());
+            boardDto.setUser_id(authentication.getName());
+            System.out.println(authentication.getName());
 
             if (files != null && !files[0].isEmpty()) {
                 String today = new SimpleDateFormat("yyMMdd").format(new Date());
