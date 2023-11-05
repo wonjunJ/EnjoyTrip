@@ -24,8 +24,7 @@ public class ApiInfoGetter {
     public <T> List<T> getDtoAsList(String apiUrl, T objectMapper){
         List<T> resultList = new ArrayList<>();
         try{
-            WebClient webClient = WebClient.builder()
-                    .build();
+            WebClient webClient = WebClient.create();
 
             String result = webClient.get()
                     .uri(apiUrl)

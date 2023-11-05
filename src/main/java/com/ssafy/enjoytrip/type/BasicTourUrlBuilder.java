@@ -16,10 +16,10 @@ public class BasicTourUrlBuilder {
     @Value("${api.basic.tour.service.url}")
     private String baseUrl;
 
-    @Value("${api.basic.tour.service.key}")
-    private String serviceKey;
+    @Value("${api.basic.tour.service.decode.key}")
+    private String decodedServiceKey;
 
-    private StringBuilder builder;
+    private final StringBuilder builder;
     private String basicQueryString;
     private String areaCodeQuery;
     public BasicTourUrlBuilder(){
@@ -27,13 +27,13 @@ public class BasicTourUrlBuilder {
     }
 
     public void init(){
-        basicQueryString = "serviceKey=".concat(serviceKey).concat("&numOfRows=10&pageNo=1&MobileOS=ETC&MobileApp=AppTest&_type=json&listYN=Y&arrange=A");
-        areaCodeQuery = serviceKey.concat("&numOfRows=20&pageNo=1&MobileOS=ETC&MobileApp=AppTest&_type=json");
+        basicQueryString = "serviceKey=".concat(decodedServiceKey).concat("&numOfRows=10&pageNo=1&MobileOS=ETC&MobileApp=AppTest&_type=json&listYN=Y&arrange=A");
+        areaCodeQuery = decodedServiceKey.concat("&numOfRows=20&pageNo=1&MobileOS=ETC&MobileApp=AppTest&_type=json");
     }
 
     public String areaCodeApiUrl(){
         init();
-        return areaUrl + serviceKey + areaCodeQuery;
+        return areaUrl + decodedServiceKey + areaCodeQuery;
     }
 
     public String infoApiUrl(Integer areaCode, Integer contentType, String keyword){
