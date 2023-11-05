@@ -28,7 +28,7 @@ public class BasicTourUrlBuilder {
 
     public void init(){
         basicQueryString = "serviceKey=".concat(decodedServiceKey).concat("&numOfRows=10&pageNo=1&MobileOS=ETC&MobileApp=AppTest&_type=json&listYN=Y&arrange=A");
-        areaCodeQuery = decodedServiceKey.concat("&numOfRows=20&pageNo=1&MobileOS=ETC&MobileApp=AppTest&_type=json");
+        areaCodeQuery = "&numOfRows=20&pageNo=1&MobileOS=ETC&MobileApp=AppTest&_type=json";
     }
 
     public String areaCodeApiUrl(){

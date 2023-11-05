@@ -1,5 +1,6 @@
 package com.ssafy.enjoytrip.service;
 
+import com.ssafy.enjoytrip.dto.AreaCode;
 import com.ssafy.enjoytrip.dto.TourInfo;
 import com.ssafy.enjoytrip.type.BasicTourUrlBuilder;
 import com.ssafy.enjoytrip.utils.ApiInfoGetter;
@@ -16,9 +17,9 @@ public class TourInfoService {
     private final BasicTourUrlBuilder tourUrlBuilder;
     private final ApiInfoGetter apiUtil;
 
-    public List<Area> getAreaInfo(){
+    public List<AreaCode> getAreaInfo(){
         String areaApiUrl = tourUrlBuilder.areaCodeApiUrl();
-        return apiUtil.getDtoAsList(areaApiUrl, new Area());
+        return apiUtil.getDtoAsList(areaApiUrl, new AreaCode());
     }
 
     public List<TourInfo> getTourInfo(Integer areaCode, Integer contentType, String keyword){

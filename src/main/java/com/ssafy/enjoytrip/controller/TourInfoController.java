@@ -1,5 +1,6 @@
 package com.ssafy.enjoytrip.controller;
 
+import com.ssafy.enjoytrip.dto.AreaCode;
 import com.ssafy.enjoytrip.dto.TourInfo;
 import com.ssafy.enjoytrip.service.TourInfoService;
 import lombok.RequiredArgsConstructor;
@@ -18,8 +19,8 @@ public class TourInfoController {
 
     private final TourInfoService tourInfoService;
 
-    @GetMapping("/basic/area")
-    public List<Area> areaInfo(){
+    @GetMapping("/basic/area-code")
+    public List<AreaCode> areaInfo(){
         return tourInfoService.getAreaInfo();
     }
 
