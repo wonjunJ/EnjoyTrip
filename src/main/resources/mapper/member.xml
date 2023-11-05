@@ -29,9 +29,9 @@
 	</insert>
 
 	<select id="loginMember" parameterType="map" resultType="user">
-		select user_id, user_name
+		select user_id, user_name, user_password
 		from members
-		where user_id = #{userid} and user_password = #{userpwd}
+		where user_id = #{userid}
 	</select>
 	
 	<!-- ADMIN -->

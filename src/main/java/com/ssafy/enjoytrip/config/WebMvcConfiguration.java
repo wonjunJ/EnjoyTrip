@@ -22,7 +22,7 @@ import org.springframework.web.servlet.resource.PathResourceResolver;
 import com.ssafy.enjoytrip.interceptor.ConfirmInterceptor;
 
 @Configuration
-//@EnableAspectJAutoProxy //aop사용 설정
+@EnableAspectJAutoProxy //aop사용 설정
 @MapperScan(basePackages = { "com.ssafy.**.repository" }) //mybatis mapper scan에 대한 설정
 public class WebMvcConfiguration implements WebMvcConfigurer {
 	
