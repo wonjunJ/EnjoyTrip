@@ -1,5 +1,6 @@
 package com.ssafy.enjoytrip.dto;
 
+import io.swagger.annotations.ApiModel;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -9,6 +10,7 @@ import lombok.Setter;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
+@ApiModel(value = "TourInfo", description = "검색한 관광지 관련 정보를 나타냅니다.")
 public class TourInfo {
     private String addr1;
     private String addr2;

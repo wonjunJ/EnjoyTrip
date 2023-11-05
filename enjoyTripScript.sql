@@ -157,6 +157,19 @@ LOCK TABLES `trip_member` WRITE;
 /*!40000 ALTER TABLE `trip_member` DISABLE KEYS */;
 /*!40000 ALTER TABLE `trip_member` ENABLE KEYS */;
 UNLOCK TABLES;
+
+
+DROP TABLE IF EXISTS `newsinfo`;
+
+create table newsinfo(
+    `news_info_id` INT PRIMARY KEY AUTO_INCREMENT,
+    `title` VARCHAR(100) NOT NULL,
+    `originallink` VARCHAR(255),
+    `link` VARCHAR(255) NOT NULL,
+    `description` VARCHAR(255),
+    `pub_date` VARCHAR(100)
+);
+
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
 /*!40101 SET SQL_MODE=@OLD_SQL_MODE */;

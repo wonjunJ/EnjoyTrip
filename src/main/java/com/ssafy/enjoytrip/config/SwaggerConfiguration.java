@@ -35,7 +35,7 @@ public class SwaggerConfiguration {
                 .apiInfo(apiInfo()).groupName(version)
                 .select()
                 .apis(basePackage("com.ssafy.enjoytrip.controller"))
-                .paths(regex("/tour/.*")).build()
+                .paths(regex("/tour/.*|/news/crawl")).build()
                 .useDefaultResponseMessages(false);
     }
 

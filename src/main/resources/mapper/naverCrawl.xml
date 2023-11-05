@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ssafy.enjoytrip.repository.NewsRepository">
+
+    <resultMap id="newsInfoMap" type="newsInfo">
+        <result column="news_info_id" property="newsInfoId"/>
+        <result column="title" property="title"/>
+        <result column="originallink" property="originallink"/>
+        <result column="link" property="link"/>
+        <result column="description" property="description"/>
+        <result column="pub_date" property="pubDate"/>
+    </resultMap>
+
+    <insert id="saveNews" parameterType="newsInfo">
+        INSERT INTO newsinfo(title, originallink, link, description, pub_date) VALUES
+        (#{title}, #{originallink}, #{link}, #{description}, #{pubDate})
+
+        <selectKey resultType="int" keyProperty="newsInfoId" order="AFTER">
+            SELECT LAST_INSERT_ID()
+        </selectKey>
+    </insert>
+
+</mapper>

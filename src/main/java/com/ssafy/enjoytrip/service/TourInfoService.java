@@ -7,7 +7,6 @@ import com.ssafy.enjoytrip.utils.ApiInfoGetter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.awt.geom.Area;
 import java.util.List;
 
 @Service
@@ -17,13 +16,16 @@ public class TourInfoService {
     private final BasicTourUrlBuilder tourUrlBuilder;
     private final ApiInfoGetter apiUtil;
 
+    private String[] jsonFindPath = new String[]{"response", "body", "items"};
+    private String arrayPath = "items";
+
     public List<AreaCode> getAreaInfo(){
         String areaApiUrl = tourUrlBuilder.areaCodeApiUrl();
-        return apiUtil.getDtoAsList(areaApiUrl, new AreaCode());
+        return apiUtil.getDtoAsList(areaApiUrl, null, new AreaCode(), jsonFindPath, arrayPath);
     }
 
     public List<TourInfo> getTourInfo(Integer areaCode, Integer contentType, String keyword){
         String tourApiUrl = tourUrlBuilder.infoApiUrl(areaCode, contentType, keyword);
-        return apiUtil.getDtoAsList(tourApiUrl, new TourInfo());
+        return apiUtil.getDtoAsList(tourApiUrl, null, new TourInfo(), jsonFindPath, arrayPath);
     }
 }
