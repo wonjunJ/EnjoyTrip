@@ -10,7 +10,7 @@ import lombok.Setter;
 @NoArgsConstructor
 @AllArgsConstructor
 public class AreaCode {
-    private int rnum;
-    private int code;
-    private int name;
+    private Long rnum;
+    private String code;
+    private String name;
 }
