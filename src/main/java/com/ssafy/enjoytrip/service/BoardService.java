@@ -4,7 +4,7 @@ import com.ssafy.enjoytrip.dto.Board;
 import com.ssafy.enjoytrip.dto.FileInfo;
 import com.ssafy.enjoytrip.dto.Paging;
 import com.ssafy.enjoytrip.repository.BoardRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -13,16 +13,12 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 @Service
+@RequiredArgsConstructor
 public class BoardService {
 
-    private BoardRepository boardRepository;
-    @Autowired
-    public BoardService(BoardRepository boardRepository){
-        this.boardRepository = boardRepository;
-    }
-
+    private final BoardRepository boardRepository;
     @Transactional
-    public void writeArticle(Board boardDto) throws Exception {
+    public void writeArticle(Board boardDto) {
         boardRepository.writeArticle(boardDto);
         List<FileInfo> files = boardDto.getFileInfos();
         if(files != null && !files.isEmpty()){
@@ -30,7 +26,7 @@ public class BoardService {
         }
     }
 
-    public List<Board> listArticle(Map<String, String> map) throws Exception { //페이징 처리하기
+    public List<Board> listArticle(Map<String, String> map)  { //페이징 처리하기
         Map<String, Object> param = new HashMap<String, Object>();
         String key = map.get("key");
         if("user_id".equals(key))
@@ -44,7 +40,7 @@ public class BoardService {
         return boardRepository.listArticle(param);
     }
 
-    public Paging getPagingInfo(Map<String, String> map) throws Exception {
+    public Paging getPagingInfo(Map<String, String> map) {
         Map<String, Object> param = new HashMap<String, Object>();
         String key = map.get("key");
         if("user_id".equals(key))
@@ -70,20 +66,19 @@ public class BoardService {
         return paging;
     }
 
-    public Board getArticle(int articleNo) throws Exception {
-        return boardRepository.getArticle(articleNo);
-    }
-
-    public void updateHit(int articleNo) throws Exception {
+    @Transactional
+    public Board getArticle(int articleNo) {
+        Board article = boardRepository.getArticle(articleNo);
         boardRepository.updateHit(articleNo);
+        return article;
     }
 
-    public void modifyArticle(Board boardDto) throws Exception {
+    public void modifyArticle(Board boardDto) {
         boardRepository.modifyArticle(boardDto);
     }
 
     @Transactional
-    public void deleteArticle(int articleNo, String path) throws Exception {
+    public void deleteArticle(int articleNo, String path) {
         List<FileInfo> filelist = boardRepository.fileInfoList(articleNo);
         boardRepository.deleteFile(articleNo);
         boardRepository.deleteArticle(articleNo);
