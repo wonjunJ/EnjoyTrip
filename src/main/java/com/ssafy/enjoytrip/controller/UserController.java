@@ -52,9 +52,10 @@ public class UserController {
     }
 
     @GetMapping("/logout")
-    public void logout(HttpSession session) {
-        session.invalidate();
-        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+    public void logout(Authentication authentication) {
+        String userId = authentication.getName();
+        jwtUtil.doLogout(userId);
+        //Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
 //        if(redisTemplate.opsForValue().get("RT:"+authentication.getName()) != null){
 //            redisTemplate.delete("RT:"+authentication.getName());
 //        }
@@ -65,7 +66,7 @@ public class UserController {
         Cookie cookie = new Cookie("ssafy_id", loginRequest.getUserId());
         cookie.setPath("/board");
 
-        if(loginRequest.getSaveId().equals("ok")) {
+        if("ok".equals(loginRequest.getSaveId())) {
             cookie.setMaxAge(cookieAge);
         } else {
             cookie.setMaxAge(0);

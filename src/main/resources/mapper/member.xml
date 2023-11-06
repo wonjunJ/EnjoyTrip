@@ -28,10 +28,10 @@
 		values (#{user_name}, #{user_id}, #{user_password}, #{email_id}, #{email_domain}, now(), #{is_admin})
 	</insert>
 
-	<select id="loginMember" parameterType="map" resultType="user">
+	<select id="checkMember" parameterType="String" resultType="user">
 		select user_id, user_name, user_password
 		from members
-		where user_id = #{userid}
+		where user_id = #{userId}
 	</select>
 	
 	<!-- ADMIN -->
