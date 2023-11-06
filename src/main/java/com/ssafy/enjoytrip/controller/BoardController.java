@@ -5,6 +5,8 @@ import com.ssafy.enjoytrip.dto.FileInfo;
 import com.ssafy.enjoytrip.dto.Paging;
 import com.ssafy.enjoytrip.dto.User;
 import com.ssafy.enjoytrip.service.BoardService;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
@@ -23,6 +25,7 @@ import java.util.*;
 
 @RestController
 @RequestMapping("/board")
+@Api(value = "SSAFY" , tags = {"Board"})
 public class BoardController {
     private BoardService boardService;
     @Autowired
@@ -39,6 +42,7 @@ public class BoardController {
     @Value("${file.path.upload-files}")
     private String uploadFilePath;
 
+    @ApiOperation(value = "게시판 글쓰기", response = Map.class)
     @PostMapping("/write")
     public ResponseEntity<?> write(@RequestBody Board boardDto, @RequestParam(value = "upfile", required = false) MultipartFile[] files, HttpSession session, Authentication authentication) {
         try{
@@ -86,6 +90,7 @@ public class BoardController {
     }
 
     //페이징 처리
+    @ApiOperation(value = "게시판에 쓰여진 글들을 반환합니다", response = Map.class)
     @GetMapping("/list")
     public ResponseEntity<?> list(@RequestParam Map<String, String> map) {
         try {
@@ -110,6 +115,7 @@ public class BoardController {
         }
     }
 
+    @ApiOperation(value = "상세 글 정보를 반환합니다.", response = Board.class)
     @GetMapping("/view/{articleNo}")
     public ResponseEntity<?> view(@PathVariable("articleNo") int articleNo) {
         //logger.debug("view articleNo : {}", articleNo);
@@ -124,6 +130,7 @@ public class BoardController {
         }
     }
 
+    @ApiOperation(value = "글을 수정합니다.", response = Map.class)
     @PutMapping("/modify")
     public ResponseEntity<?> modify(@RequestBody Board boardDto) {
         //logger.debug("modify boardDto : {}", boardDto);
@@ -139,6 +146,7 @@ public class BoardController {
         }
     }
 
+    @ApiOperation(value = "선택된 글을 삭제합니다.", response = Map.class)
     @DeleteMapping("/delete/{articleNo}")
     public ResponseEntity<?> delete(@PathVariable("articleNo") int articleNo) {
         //logger.debug("delete articleNo : {}", articleNo);

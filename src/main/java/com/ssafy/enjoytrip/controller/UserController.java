@@ -4,6 +4,7 @@ import com.ssafy.enjoytrip.dto.User;
 import com.ssafy.enjoytrip.dto.UserLoginRequest;
 import com.ssafy.enjoytrip.service.UserService;
 import com.ssafy.enjoytrip.utils.JWTUtil;
+import io.swagger.annotations.Api;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.core.Authentication;
@@ -19,6 +20,7 @@ import javax.servlet.http.HttpSession;
 @RestController
 @RequestMapping("/user")
 @RequiredArgsConstructor
+@Api(value = "SSAFY" , tags = {"User"})
 public class UserController {
 
     private final UserService userService;

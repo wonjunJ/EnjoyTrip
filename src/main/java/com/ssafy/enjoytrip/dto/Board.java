@@ -1,5 +1,6 @@
 package com.ssafy.enjoytrip.dto;
 
+import io.swagger.annotations.ApiModel;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -11,6 +12,7 @@ import java.util.List;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
+@ApiModel(value = "Board", description = "게시판에 대한 정보를 나타냅니다.")
 public class Board {
     private int article_no;
     private String user_id;
