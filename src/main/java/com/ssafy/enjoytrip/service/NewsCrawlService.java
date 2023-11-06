@@ -2,7 +2,7 @@ package com.ssafy.enjoytrip.service;
 
 import com.ssafy.enjoytrip.dto.NewsInfo;
 import com.ssafy.enjoytrip.repository.NewsRepository;
-import com.ssafy.enjoytrip.type.NewsCrawlingUrlBuilder;
+import com.ssafy.enjoytrip.type.urlBuilder.NewsCrawlingUrlBuilder;
 import com.ssafy.enjoytrip.utils.ApiInfoGetter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

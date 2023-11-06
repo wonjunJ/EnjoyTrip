@@ -2,7 +2,7 @@ package com.ssafy.enjoytrip.service;
 
 import com.ssafy.enjoytrip.dto.AreaCode;
 import com.ssafy.enjoytrip.dto.TourInfo;
-import com.ssafy.enjoytrip.type.BasicTourUrlBuilder;
+import com.ssafy.enjoytrip.type.urlBuilder.BasicTourUrlBuilder;
 import com.ssafy.enjoytrip.utils.ApiInfoGetter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

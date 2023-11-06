@@ -1,4 +1,4 @@
-package com.ssafy.enjoytrip.type;
+package com.ssafy.enjoytrip.type.urlBuilder;
 
 import lombok.Getter;
 import org.springframework.beans.factory.annotation.Value;
