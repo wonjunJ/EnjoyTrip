@@ -22,7 +22,7 @@ import java.util.*;
 @RestController
 @RequestMapping("/board")
 @RequiredArgsConstructor
-@Api(value = "SSAFY" , tags = {"Board"})
+@Api(value = "SSAFY" , tags = {"BOARD"})
 public class BoardController {
     private final BoardService boardService;
 
