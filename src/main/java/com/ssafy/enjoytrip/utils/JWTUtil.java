@@ -1,5 +1,6 @@
 package com.ssafy.enjoytrip.utils;
 
+import com.ssafy.enjoytrip.config.RedisRepositoryConfig;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
@@ -9,6 +10,7 @@ import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Component;
 
 import java.time.Duration;
+import java.time.Instant;
 import java.util.Date;
 
 @Component
@@ -32,9 +34,9 @@ public class JWTUtil {
                 .getBody().getExpiration().before(new Date());
     }
 
-    public String getExpiration(String token){
+    public Date getExpiration(String token){
         return Jwts.parserBuilder().setSigningKey(key).build().parseClaimsJws(token)
-                .getBody().getExpiration().toString();
+                .getBody().getExpiration();
     }
 
     public String createAndGetToken(String userId){
@@ -48,7 +50,19 @@ public class JWTUtil {
                 .signWith(SignatureAlgorithm.HS256, key)
                 .compact();
 
-        redisTemplate.opsForValue().set("RT:" + userId, token, Duration.parse(getExpiration(token)));
+        Instant start = new Date().toInstant();
+        Instant end = getExpiration(token).toInstant();
+        redisTemplate.opsForValue().set("RT:" + userId, token, Duration.between(start, end));
         return token;
+    }
+
+    public void doLogout(String userId){
+        if(redisTemplate.opsForValue().get("RT:"+userId) != null){
+            String token = (String) redisTemplate.opsForValue().get("RT:"+userId);
+            Instant start = new Date().toInstant();
+            Instant end = getExpiration(token).toInstant();
+            redisTemplate.delete("RT:"+userId);
+            redisTemplate.opsForValue().set(token, "logout", Duration.between(start, end));
+        }
     }
 }
