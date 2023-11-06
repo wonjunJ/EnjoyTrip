@@ -3,9 +3,8 @@ package com.ssafy.enjoytrip.controller;
 import com.ssafy.enjoytrip.dto.User;
 import com.ssafy.enjoytrip.service.UserService;
 import com.ssafy.enjoytrip.utils.JWTUtil;
-import groovy.util.logging.Slf4j;
-import io.jsonwebtoken.Jwts;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.http.HttpStatus;
@@ -24,13 +23,11 @@ import java.util.Map;
 @Slf4j
 @RestController
 @RequestMapping("/user")
+@RequiredArgsConstructor
 public class UserController {
-    private UserService userService;
-    private RedisTemplate<Object, Object> redisTemplate;
-    @Autowired
-    public UserController(UserService userService){
-        this.userService = userService;
-    }
+
+    private final UserService userService;
+    private final RedisTemplate<Object, Object> redisTemplate;
 
     @Value("${jwt.token.secret}")
     private String key;
