@@ -44,14 +44,14 @@ public class TourInfoController {
         return tourInfoService.getTourPhoto(keyword);
     }
 
-    @GetMapping("/weather/info")
-    public void weatherInfo(){}
-
-    @GetMapping("/weather/sun-rise-set-time")
-    public void sunTime(){}
-
-    @GetMapping("/electric-car-info")
-    public void electricCarInfo(){
-
-    }
+//    @GetMapping("/weather/info")
+//    public void weatherInfo(){}
+//
+//    @GetMapping("/weather/sun-rise-set-time")
+//    public void sunTime(){}
+//
+//    @GetMapping("/electric-car-info")
+//    public void electricCarInfo(){
+//
+//    }
 }

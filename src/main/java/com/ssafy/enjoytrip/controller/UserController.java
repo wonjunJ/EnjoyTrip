@@ -5,6 +5,7 @@ import com.ssafy.enjoytrip.dto.UserLoginRequest;
 import com.ssafy.enjoytrip.service.UserService;
 import com.ssafy.enjoytrip.utils.JWTUtil;
 import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.core.Authentication;
@@ -20,19 +21,22 @@ import javax.servlet.http.HttpSession;
 @RestController
 @RequestMapping("/user")
 @RequiredArgsConstructor
-@Api(value = "SSAFY" , tags = {"User"})
+@Api(value = "SSAFY" , tags = {"USER"})
 public class UserController {
 
     private final UserService userService;
     private final JWTUtil jwtUtil;
 
     private int cookieAge = 60 * 60 * 24 * 365 * 40;
+
+    @ApiOperation(value = "아이디 중복체크")
     @GetMapping("/{userid}")
     public void idCheck(@PathVariable("userid") String userId) {
         log.info("idCheck 진입");
         userService.idCheck(userId);
     }
 
+    @ApiOperation(value = "회원가입", response = String.class)
     @PostMapping("/join")
     public String join(@RequestBody User user) {
         log.debug(user.getUser_name());
@@ -42,6 +46,7 @@ public class UserController {
 
     //아이디 저장여부는 saveid에 담기(저장일 경우 "ok")
     //아이디는 키값 userid에 비밀번호는 키값 userpwd에 담아서 보내기
+    @ApiOperation(value = "로그인", response = String.class)
     @PostMapping("/login")
     public String login(@RequestBody UserLoginRequest loginRequest, HttpServletResponse response) {
         User user = userService.checkMember(loginRequest.getUserId(), loginRequest.getUserPassword());
@@ -51,6 +56,7 @@ public class UserController {
         return token;
     }
 
+    @ApiOperation(value = "로그아웃")
     @GetMapping("/logout")
     public void logout(Authentication authentication) {
         String userId = authentication.getName();
