@@ -36,4 +36,20 @@ public class TourInfoController {
 
         return tourInfoService.getTourInfo(areaCode, contentTypeId, keyword);
     }
+
+    @GetMapping("/photo")
+    public void tourPhoto(){
+
+    }
+
+    @GetMapping("/weather/info")
+    public void weatherInfo(){}
+
+    @GetMapping("/weather/sun-rise-set-time")
+    public void sunTime(){}
+
+    @GetMapping("/electric-car-info")
+    public void electricCarInfo(){
+
+    }
 }

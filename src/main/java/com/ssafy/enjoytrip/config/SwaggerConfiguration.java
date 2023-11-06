@@ -25,7 +25,7 @@ import static springfox.documentation.builders.RequestHandlerSelectors.basePacka
 public class SwaggerConfiguration {
 
     private final String version = "V1";
-    private final String title = "SSAFY EnjoyTrip API" + version;
+    private final String title = "SSAFY EnjoyTrip API " + version;
 
     @Bean
     public Docket api() {
