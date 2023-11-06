@@ -7,7 +7,7 @@ import java.util.Map;
 
 @Mapper
 public interface UserRepository {
-    public int idCheck(String userId) throws Exception;
-    public void joinMember(User user) throws Exception;
-    public User loginMember(Map<String, String> map) throws Exception;
+    public int idCheck(String userId);
+    public void joinMember(User user);
+    public User loginMember(Map<String, String> map);
 }
