@@ -25,8 +25,8 @@ public class UserService {
     }
 
     public void joinMember(User user) {
-        String pwd = user.getUser_password();
-        user.setUser_password(encoder.encode(pwd));
+        String password = user.getUser_password();
+        user.setUser_password(encoder.encode(password));
         userRepository.joinMember(user);
     }
 
