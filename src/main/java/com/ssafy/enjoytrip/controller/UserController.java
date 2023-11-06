@@ -39,22 +39,10 @@ public class UserController {
     }
 
     @PostMapping("/join")
-    public ResponseEntity<?> join(@RequestBody User user) {
-        try{
-            System.out.println(user.getUser_name());
-            userService.joinMember(user);
-            return new ResponseEntity<String>("success", HttpStatus.OK);
-        }catch (Exception e){
-            return exceptionHandling(e);
-        }
-//        try {
-//            memberService.joinMember(memberDto);
-//            return "redirect:/user/login";
-//        } catch (Exception e) {
-//            e.printStackTrace();
-//            model.addAttribute("msg", "회원 가입 중 문제 발생!!!");
-//            return "error/error";
-//        }
+    public String join(@RequestBody User user) {
+        log.debug(user.getUser_name());
+        userService.joinMember(user);
+        return "success";
     }
 
     //아이디 저장여부는 saveid에 담기(저장일 경우 "ok")
