@@ -9,5 +9,5 @@ import java.util.Map;
 public interface UserRepository {
     public int idCheck(String userId);
     public void joinMember(User user);
-    public User loginMember(Map<String, String> map);
+    public User checkMember(String userId);
 }
