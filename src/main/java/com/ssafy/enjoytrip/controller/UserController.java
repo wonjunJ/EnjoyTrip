@@ -33,23 +33,9 @@ public class UserController {
     private String key;
     private Long expireTimeMs = 1000 * 60 * 60l; //1시간 설정
     @GetMapping("/{userid}")
-    public ResponseEntity<?> idCheck(@PathVariable("userid") String userId) {
-        try {
-            System.out.println("here?????");
-            int cnt = userService.idCheck(userId);
-            System.out.println(cnt);
-            if(cnt == 0){
-                return ResponseEntity
-                        .status(HttpStatus.OK)
-                        .body(cnt);
-            }else{
-                return ResponseEntity
-                        .status(HttpStatus.IM_USED)
-                        .body(cnt);
-            }
-        }catch (Exception e){
-            return exceptionHandling(e);
-        }
+    public void idCheck(@PathVariable("userid") String userId) {
+        log.info("idCheck 진입");
+        userService.idCheck(userId);
     }
 
     @PostMapping("/join")

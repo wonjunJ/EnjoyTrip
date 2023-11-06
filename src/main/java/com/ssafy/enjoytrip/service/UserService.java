@@ -1,29 +1,30 @@
 package com.ssafy.enjoytrip.service;
 
 import com.ssafy.enjoytrip.dto.User;
+import com.ssafy.enjoytrip.exception.user.DuplicateUserIdException;
 import com.ssafy.enjoytrip.repository.UserRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.Map;
 
 @Service
+@RequiredArgsConstructor
 public class UserService {
-    private UserRepository userRepository;
+
+    private final UserRepository userRepository;
     private final BCryptPasswordEncoder encoder;
 
-    @Autowired
-    public UserService(UserRepository userRepository, BCryptPasswordEncoder encoder){
-        this.userRepository = userRepository;
-        this.encoder = encoder;
+    public void idCheck(String userId) {
+        int result = userRepository.idCheck(userId);
+
+        if(result > 0){
+            throw new DuplicateUserIdException("중복된 유저 아이디입니다.");
+        }
     }
 
-    public int idCheck(String userId) throws Exception {
-        return userRepository.idCheck(userId);
-    }
-
-    public void joinMember(User user) throws Exception {
+    public void joinMember(User user) {
         String pwd = user.getUser_password();
         user.setUser_password(encoder.encode(pwd));
         userRepository.joinMember(user);
