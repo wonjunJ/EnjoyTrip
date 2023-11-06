@@ -2,12 +2,12 @@ package com.ssafy.enjoytrip.service;
 
 import com.ssafy.enjoytrip.dto.User;
 import com.ssafy.enjoytrip.exception.user.DuplicateUserIdException;
+import com.ssafy.enjoytrip.exception.user.InvalidPasswordException;
+import com.ssafy.enjoytrip.exception.user.UserNotFoundException;
 import com.ssafy.enjoytrip.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
-
-import java.util.Map;
 
 @Service
 @RequiredArgsConstructor
@@ -30,11 +30,15 @@ public class UserService {
         userRepository.joinMember(user);
     }
 
-    public User loginMember(Map<String, String> map) throws Exception {
-        User user = userRepository.loginMember(map);
-        if(!encoder.matches(map.get("userpwd"), user.getUser_password())){
-            throw new Exception("비밀번호가 올바르지 않습니다.");
+    public User checkMember(String userId, String userPassword) {
+        User user = userRepository.checkMember(userId);
+        if(user == null){
+            throw new UserNotFoundException("아이디 또는 비밀번호 확인 후 다시 로그인하세요!");
         }
-        return userRepository.loginMember(map);
+        if(!encoder.matches(userPassword, user.getUser_password())){
+            throw new InvalidPasswordException("비밀번호가 올바르지 않습니다.");
+        }
+
+        return user;
     }
 }
