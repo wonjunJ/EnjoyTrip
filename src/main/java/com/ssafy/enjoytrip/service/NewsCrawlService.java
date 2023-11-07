@@ -28,7 +28,7 @@ public class NewsCrawlService {
         String apiUrl = urlBuilder.naverCrawlUrl(keyword);
         Map<String, String> headerInfo = urlBuilder.getHeaderInfo();
 
-        List<NewsInfo> newsInfoList = apiInfoGetter.getDtoAsList(apiUrl, headerInfo, new NewsInfo(), null, "items");
+        List<NewsInfo> newsInfoList = apiInfoGetter.getDtoListFromJSON(apiUrl, headerInfo, new NewsInfo(), null, "items");
 
         for(NewsInfo news : newsInfoList){
             newsRepository.saveNews(news);
