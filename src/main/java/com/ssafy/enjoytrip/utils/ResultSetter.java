@@ -5,7 +5,6 @@ import org.springframework.stereotype.Component;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
-import java.util.Map;
 
 @Component
 public class ResultSetter {
@@ -14,12 +13,11 @@ public class ResultSetter {
     public void callSetterMethod(Object object, JSONObject jsonObject){
         try{
             Field[] fields = object.getClass().getDeclaredFields();
-            Map<String, Object> jsonMap = jsonObject.toMap();
 
             for(Field field : fields){
                 String fieldName = field.getName();
 
-                if(jsonMap.containsKey(fieldName)){
+                if(jsonObject.has(fieldName)){
                     Method setter = object.getClass().getMethod("set" + camelCaseToPascalCase(fieldName), field.getType());
                     setter.invoke(object, jsonObject.get(fieldName));
                 }

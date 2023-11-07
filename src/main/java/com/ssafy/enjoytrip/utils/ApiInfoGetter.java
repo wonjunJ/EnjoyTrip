@@ -2,11 +2,7 @@ package com.ssafy.enjoytrip.utils;
 
 import groovy.util.logging.Slf4j;
 import lombok.RequiredArgsConstructor;
-import org.json.simple.JSONArray;
 import org.json.*;
-import org.json.simple.parser.JSONParser;
-import org.json.XML;
-import org.json.simple.parser.ParseException;
 import org.springframework.stereotype.Component;
 import org.springframework.web.reactive.function.client.WebClient;
 
@@ -23,18 +19,8 @@ public class ApiInfoGetter {
 
     private final ResultSetter resultSetter;
 
-    private JSONParser parser = new JSONParser();
-
     public <T> List<T> getDtoListFromJSON(String apiUrl, Map<String, String> headers, T objectMapper, String[] jsonFindPath, String arrayPath){
-        Function<String, JSONObject> converter = (result) -> {
-            try {
-                return (JSONObject) parser.parse(result);
-            } catch (ParseException e) {
-                throw new RuntimeException(e);
-            }
-        };
-
-        return getDtoAsList(apiUrl, headers, objectMapper, jsonFindPath, arrayPath, converter);
+        return getDtoAsList(apiUrl, headers, objectMapper, jsonFindPath, arrayPath, JSONObject::new);
     }
 
     public <T> List<T> getDtoListFromXML(String apiUrl, Map<String, String> headers, T objectMapper, String[] jsonFindPath, String arrayPath){
@@ -60,18 +46,19 @@ public class ApiInfoGetter {
                     .bodyToMono(String.class)
                     .block();
 
-            JSONObject jsonObject = converter.apply(result);
-            JSONObject intermediate = getJsonObject(jsonObject, jsonFindPath);
-            JSONArray jsonArray = (JSONArray)intermediate.get(arrayPath);
-            for (Object element : jsonArray) {
+            JSONObject jsonObject = getJsonObject(converter.apply(result), jsonFindPath);
+            JSONArray jsonArray = (JSONArray)jsonObject.get(arrayPath);
+
+            for(int index = 0; index < jsonArray.length(); index++){
                 Constructor<?> constructor = objectMapper.getClass().getConstructor();
-                JSONObject oneJsonObject = (JSONObject) element;
+                JSONObject oneJsonObject = (JSONObject)jsonArray.get(index);
 
                 T instance = (T) constructor.newInstance();
                 resultSetter.callSetterMethod(instance, oneJsonObject);
                 resultList.add(instance);
             }
         }catch(Exception e){
+            e.printStackTrace();
             throw new RuntimeException(e.getMessage());
         }
 
