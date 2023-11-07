@@ -10,15 +10,15 @@ import java.util.Map;
 
 @Mapper
 public interface BoardRepository {
-    public void writeArticle(Board board) throws Exception;
+    public void writeArticle(Board board);
     //public List<Board> listArticle(Map<String, String> map) throws Exception;
-    public void registerFile(Board board) throws Exception;
-    List<Board> listArticle(Map<String, Object> param) throws SQLException;
-    public int getTotalArticleCount(Map<String, Object> param) throws SQLException;
-    public Board getArticle(int articleNo) throws Exception;
-    public void updateHit(int articleNo) throws Exception;
-    public void modifyArticle(Board board) throws Exception;
-    public void deleteArticle(int articleNo) throws Exception;
-    public void deleteFile(int articleNo) throws Exception;
-    public List<FileInfo> fileInfoList(int articleNo) throws Exception;
+    public void registerFile(Board board);
+    List<Board> listArticle(Map<String, Object> param);
+    public int getTotalArticleCount(Map<String, Object> param);
+    public Board getArticle(int articleNo);
+    public void updateHit(int articleNo);
+    public void modifyArticle(Board board);
+    public void deleteArticle(int articleNo) ;
+    public void deleteFile(int articleNo);
+    public List<FileInfo> fileInfoList(int articleNo);
 }

@@ -1,5 +1,6 @@
 package com.ssafy.enjoytrip.dto;
 
+import io.swagger.annotations.ApiModel;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -9,6 +10,7 @@ import lombok.Setter;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
+@ApiModel(value = "User", description = "유저에 대한 정보를 나타냅니다.")
 public class User {
     private String user_id;
     private String user_name;

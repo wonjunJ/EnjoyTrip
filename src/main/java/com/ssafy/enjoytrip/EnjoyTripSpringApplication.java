@@ -9,5 +9,4 @@ public class EnjoyTripSpringApplication {
     public static void main(String[] args) {
         SpringApplication.run(EnjoyTripSpringApplication.class, args);
     }
-
 }
