@@ -1,4 +1,4 @@
-package com.ssafy.enjoytrip.navercrawling;
+package com.ssafy.enjoytrip.naver_crawling;
 
 import com.ssafy.enjoytrip.ApiTest;
 import com.ssafy.enjoytrip.dto.NewsInfo;
