@@ -13,7 +13,7 @@ import lombok.Setter;
 @AllArgsConstructor
 @ApiModel(value = "AreaCode", description = "지역 코드에 대한 정보를 나타냅니다.")
 public class AreaCode {
-    private Long rnum;
+    private Integer rnum;
 
     @ApiModelProperty(value = "지역 코드")
     private String code;

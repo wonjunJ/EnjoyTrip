@@ -1,6 +1,6 @@
 package com.ssafy.enjoytrip.utils;
 
-import org.json.simple.JSONObject;
+import org.json.JSONObject;
 import org.springframework.stereotype.Component;
 
 import java.lang.reflect.Field;
@@ -17,7 +17,7 @@ public class ResultSetter {
             for(Field field : fields){
                 String fieldName = field.getName();
 
-                if(jsonObject.containsKey(fieldName)){
+                if(jsonObject.has(fieldName)){
                     Method setter = object.getClass().getMethod("set" + camelCaseToPascalCase(fieldName), field.getType());
                     setter.invoke(object, jsonObject.get(fieldName));
                 }

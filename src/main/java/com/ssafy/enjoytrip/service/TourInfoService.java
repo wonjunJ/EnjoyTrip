@@ -17,23 +17,23 @@ public class TourInfoService {
 
     private final BasicTourUrlBuilder tourUrlBuilder;
     private final TourPhotoUrlBuilder photoUrlBuilder;
-    private final ApiInfoGetter apiUtil;
+    private final ApiInfoGetter apiInfoGetter;
 
     private String[] jsonFindPath = new String[]{"response", "body", "items"};
     private String arrayPath = "item";
 
     public List<AreaCode> getAreaInfo(){
         String areaApiUrl = tourUrlBuilder.areaCodeApiUrl();
-        return apiUtil.getDtoAsList(areaApiUrl, null, new AreaCode(), jsonFindPath, arrayPath);
+        return apiInfoGetter.getDtoListFromJSON(areaApiUrl, null, new AreaCode(), jsonFindPath, arrayPath);
     }
 
     public List<TourInfo> getTourInfo(Integer areaCode, Integer contentType, String keyword){
         String tourApiUrl = tourUrlBuilder.infoApiUrl(areaCode, contentType, keyword);
-        return apiUtil.getDtoAsList(tourApiUrl, null, new TourInfo(), jsonFindPath, arrayPath);
+        return apiInfoGetter.getDtoListFromJSON(tourApiUrl, null, new TourInfo(), jsonFindPath, arrayPath);
     }
 
     public List<TourPhoto> getTourPhoto(String keyword){
         String photoApiUrl = photoUrlBuilder.tourPhotoUrl(keyword);
-        return apiUtil.getDtoAsList(photoApiUrl, null, new TourPhoto(), jsonFindPath, arrayPath);
+        return apiInfoGetter.getDtoListFromJSON(photoApiUrl, null, new TourPhoto(), jsonFindPath, arrayPath);
     }
 }
