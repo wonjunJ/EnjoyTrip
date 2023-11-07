@@ -14,27 +14,36 @@ import lombok.Setter;
 @ApiModel(value = "ElectricCharger", description = "전기자동차 충전소에 대한 정보를 나타냅니다.")
 public class ElectricCharger {
 
-    @ApiModelProperty(value = "운영 기관 아이디")
-    private String busiId;
+    @ApiModelProperty(value = "충전소 주소")
+    private String addr;
 
-    @ApiModelProperty(value = "충전소 아이디")
-    private String statId;
+    @ApiModelProperty(value = "충전기 타입")
+    private String chargeTp;
 
     @ApiModelProperty(value = "충전기 아이디")
-    private String chgerId;
+    private String cpId;
 
-    @ApiModelProperty(value = "충전기 상태")
-    private String stat;
+    @ApiModelProperty(value = "충전기 명칭")
+    private String cpNm;
 
-    @ApiModelProperty(value = "상태 갱신 일시")
-    private String statUpdDt;
+    @ApiModelProperty(value = "충전기 상태 코드")
+    private String cpStat;
 
-    @ApiModelProperty(value = "마지막 충전시작일시")
-    private String lastTsdt;
+    @ApiModelProperty(value = "충전 방식")
+    private String cpTp;
 
-    @ApiModelProperty(value = "마지막 충전종료일시")
-    private String lastTedt;
+    @ApiModelProperty(value = "충전소 ID")
+    private String csId;
 
-    @ApiModelProperty(value = "충전중 시작일시")
-    private String nowTsdt;
+    @ApiModelProperty(value = "충전소 명칭")
+    private String csNm;
+
+    @ApiModelProperty(value = "위도")
+    private String lat;
+
+    @ApiModelProperty(value = "경도")
+    private String longi;
+
+    @ApiModelProperty(value = "충전기 상태 갱신 시각")
+    private String statUpdateDatetime;
 }
