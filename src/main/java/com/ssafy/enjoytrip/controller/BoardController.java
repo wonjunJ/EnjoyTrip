@@ -8,10 +8,15 @@ import com.ssafy.enjoytrip.service.BoardService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
+import org.apache.http.HttpException;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.server.ResponseStatusException;
 
 import javax.servlet.http.HttpSession;
 import java.io.File;
@@ -39,12 +44,10 @@ public class BoardController {
     @PostMapping("/write")
     public String write(@RequestBody Board boardDto,
                         @RequestParam(value = "upfile", required = false) MultipartFile[] files,
-                        HttpSession session,
-                        Authentication authentication) throws IOException {
-        User memberDto = (User) session.getAttribute("userinfo");
-//            boardDto.setUser_id(memberDto.getUser_id());
-        boardDto.setUser_id(authentication.getName());
-        System.out.println(authentication.getName());
+                        @AuthenticationPrincipal User user) throws IOException {
+        //User memberDto = (User) session.getAttribute("userinfo");
+        boardDto.setUser_id(user.getUser_id());
+        System.out.println(user.getUser_id());
 
         if (files != null && !files[0].isEmpty()) {
             String today = new SimpleDateFormat("yyMMdd").format(new Date());
@@ -103,16 +106,25 @@ public class BoardController {
 
     @ApiOperation(value = "글을 수정합니다.", response = String.class)
     @PutMapping("/modify")
-    public String modify(@RequestBody Board boardDto) {
+    public String modify(@RequestBody Board boardDto, @AuthenticationPrincipal User user) {
         //logger.debug("modify boardDto : {}", boardDto);
+        String writer = boardService.getBoardWriter(boardDto.getArticle_no());
+        System.out.println(writer);
+        if(!writer.equals(user.getUser_id())){
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN);
+        }
         boardService.modifyArticle(boardDto);
         return "수정 완료";
     }
 
     @ApiOperation(value = "선택된 글을 삭제합니다.", response = String.class)
     @DeleteMapping("/delete/{articleNo}")
-    public String delete(@PathVariable("articleNo") int articleNo) {
+    public String delete(@PathVariable("articleNo") int articleNo, @AuthenticationPrincipal User user) {
         //logger.debug("delete articleNo : {}", articleNo);
+        String writer = boardService.getBoardWriter(articleNo);
+        if(!writer.equals(user.getUser_id())){
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN);
+        }
 //		boardService.deleteArticle(articleNo, servletContext.getRealPath(UPLOAD_PATH));
         boardService.deleteArticle(articleNo, uploadPath);
         return "삭제 완료";

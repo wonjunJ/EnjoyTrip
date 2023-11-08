@@ -73,6 +73,10 @@ public class BoardService {
         return article;
     }
 
+    public String getBoardWriter(int articleNo){
+        return boardRepository.getBoardWriter(articleNo);
+    }
+
     public void modifyArticle(Board boardDto) {
         boardRepository.modifyArticle(boardDto);
     }

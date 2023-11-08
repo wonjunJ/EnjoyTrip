@@ -8,6 +8,7 @@ import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 import springfox.documentation.annotations.ApiIgnore;
 
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.Set;
@@ -25,9 +26,10 @@ public class User implements UserDetails {
     private String email_id;
     private String email_domain;
     private String join_date;
+    private int is_admin;
 
     @ApiModelProperty(hidden = true)
-    private Set<UserRole> roles = new HashSet<>();
+    private Set<UserRole> roles = new HashSet<>(Arrays.asList(UserRole.USER)); //user권한으로 초기값 지정
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
