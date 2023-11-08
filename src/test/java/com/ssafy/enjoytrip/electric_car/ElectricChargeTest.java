@@ -37,7 +37,7 @@ public class ElectricChargeTest extends ApiTest {
                 .config(config().encoderConfig(encoderConfig()
                         .encodeContentTypeAs("x-www-form-urlencoded", ContentType.URLENC)
                         .defaultContentCharset("UTF-8")))
-                .param("address", "대구광역시 북구")
+                .param("address", "대구광역시 북구 산격동")
                 .when()
                 .get("/tour/electric-car")
                 .then()

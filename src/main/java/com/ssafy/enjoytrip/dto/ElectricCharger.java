@@ -7,6 +7,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.math.BigDecimal;
+
 @Getter
 @Setter
 @NoArgsConstructor
@@ -18,31 +20,31 @@ public class ElectricCharger {
     private String addr;
 
     @ApiModelProperty(value = "충전기 타입")
-    private String chargeTp;
+    private Integer chargeTp;
 
     @ApiModelProperty(value = "충전기 아이디")
-    private String cpId;
+    private Integer cpId;
 
     @ApiModelProperty(value = "충전기 명칭")
     private String cpNm;
 
     @ApiModelProperty(value = "충전기 상태 코드")
-    private String cpStat;
+    private Integer cpStat;
 
     @ApiModelProperty(value = "충전 방식")
-    private String cpTp;
+    private Integer cpTp;
 
     @ApiModelProperty(value = "충전소 ID")
-    private String csId;
+    private Integer csId;
 
     @ApiModelProperty(value = "충전소 명칭")
     private String csNm;
 
     @ApiModelProperty(value = "위도")
-    private String lat;
+    private BigDecimal lat;
 
     @ApiModelProperty(value = "경도")
-    private String longi;
+    private BigDecimal longi;
 
     @ApiModelProperty(value = "충전기 상태 갱신 시각")
     private String statUpdateDatetime;
