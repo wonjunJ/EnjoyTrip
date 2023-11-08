@@ -1,0 +1,32 @@
+package com.ssafy.enjoytrip.user;
+
+import com.ssafy.enjoytrip.dto.User;
+import com.ssafy.enjoytrip.dto.UserLoginRequest;
+
+public class UserSteps {
+
+    private static final String USER_ID = "ssafy";
+    private static final String USER_NAME = "싸피생";
+    private static final String USER_PASSWORD = "ssafy";
+    private static final String EMAIL_ID = "ssafy";
+    private static final String EMAIL_DOMAIN = "ssafy.com";
+
+    public static User 회원가입_정보(){
+        return User.builder()
+                .user_id(USER_ID)
+                .user_name(USER_NAME)
+                .user_password(USER_PASSWORD)
+                .email_id(EMAIL_ID)
+                .email_domain(EMAIL_DOMAIN)
+                .build();
+    }
+
+    public static UserLoginRequest 로그인_요청정보_생성(){
+        return UserLoginRequest.builder()
+                .userId(USER_ID)
+                .userPassword(USER_PASSWORD)
+                .saveId("OK")
+                .build();
+    }
+
+}

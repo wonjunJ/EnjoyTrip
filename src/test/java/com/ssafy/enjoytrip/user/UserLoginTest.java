@@ -1,0 +1,46 @@
+package com.ssafy.enjoytrip.user;
+
+import com.ssafy.enjoytrip.ApiTest;
+import com.ssafy.enjoytrip.dto.UserLoginRequest;
+import io.restassured.response.ExtractableResponse;
+import io.restassured.response.Response;
+import org.junit.jupiter.api.Test;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+
+import static io.restassured.RestAssured.given;
+
+public class UserLoginTest extends ApiTest {
+
+    String 로그인_토큰요청() {
+
+        UserLoginRequest request = UserSteps.로그인_요청정보_생성();
+
+        ExtractableResponse<Response> response = given()
+                .contentType(MediaType.APPLICATION_JSON_VALUE)
+                .body(request)
+                .when()
+                .post("/user/login")
+                .then()
+                .assertThat()
+                .statusCode(HttpStatus.OK.value())
+                .log().all().extract();
+
+        return "Bearer " + response.asString();
+    }
+
+    @Test
+    void 로그아웃_성공_200(){
+        String token = 로그인_토큰요청();
+
+        given()
+                .header("Authorization", token)
+                .when()
+                .get("/user/logout")
+                .then()
+                .assertThat()
+                .statusCode(HttpStatus.OK.value())
+                .log().all().extract();
+    }
+
+}

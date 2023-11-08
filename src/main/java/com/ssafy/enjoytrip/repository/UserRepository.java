@@ -10,4 +10,6 @@ public interface UserRepository {
     public int idCheck(String userId);
     public void joinMember(User user);
     public User checkMember(String userId);
+
+    User findByUserId(String userId);
 }

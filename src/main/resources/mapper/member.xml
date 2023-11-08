@@ -33,6 +33,12 @@
 		from members
 		where user_id = #{userId}
 	</select>
+
+	<select	id="findByUserId" parameterType="String" resultType="user">
+		select *
+		from members
+		where user_id = #{userId}
+	</select>
 	
 	<!-- ADMIN -->
 <!--	<select id="listMember" resultMap="memberAll">-->

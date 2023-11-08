@@ -58,8 +58,8 @@ public class UserController {
 
     @ApiOperation(value = "로그아웃")
     @GetMapping("/logout")
-    public void logout(Authentication authentication) {
-        String userId = authentication.getName();
+    public void logout(@AuthenticationPrincipal User user) {
+        String userId = user.getUser_id();
         jwtUtil.doLogout(userId);
         //Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
 //        if(redisTemplate.opsForValue().get("RT:"+authentication.getName()) != null){
