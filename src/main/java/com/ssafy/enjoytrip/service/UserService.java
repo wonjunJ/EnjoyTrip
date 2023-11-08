@@ -3,15 +3,19 @@ package com.ssafy.enjoytrip.service;
 import com.ssafy.enjoytrip.dto.User;
 import com.ssafy.enjoytrip.exception.user.DuplicateUserIdException;
 import com.ssafy.enjoytrip.exception.user.InvalidPasswordException;
+import com.ssafy.enjoytrip.exception.user.UserIdNotFoundException;
 import com.ssafy.enjoytrip.exception.user.UserNotFoundException;
 import com.ssafy.enjoytrip.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Service
 @RequiredArgsConstructor
-public class UserService {
+public class UserService implements UserDetailsService {
 
     private final UserRepository userRepository;
     private final BCryptPasswordEncoder encoder;
@@ -40,5 +44,15 @@ public class UserService {
         }
 
         return user;
+    }
+
+    @Override
+    public UserDetails loadUserByUsername(String userId) throws UsernameNotFoundException {
+        User foundUser = userRepository.findByUserId(userId);
+        if(foundUser != null){
+            return foundUser;
+        }
+
+        throw new UserIdNotFoundException("아이디 또는 비밀번호를 찾을 수 없습니다.");
     }
 }

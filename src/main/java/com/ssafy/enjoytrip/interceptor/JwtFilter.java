@@ -1,5 +1,6 @@
 package com.ssafy.enjoytrip.interceptor;
 
+import com.ssafy.enjoytrip.service.UserService;
 import com.ssafy.enjoytrip.utils.JWTUtil;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -9,6 +10,7 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
 import org.springframework.stereotype.Component;
 import org.springframework.util.ObjectUtils;
@@ -29,7 +31,9 @@ public class JwtFilter extends OncePerRequestFilter {
 
     @Value("${jwt.token.secret}")
     private String secretKey;
+
     private final RedisTemplate<Object, Object> redisTemplate;
+    private final UserService userService;
 
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
@@ -49,11 +53,11 @@ public class JwtFilter extends OncePerRequestFilter {
 //        RedisTemplate<Object, Object> redisTemplate;
         String isLogout = (String) redisTemplate.opsForValue().get(token);
         if (isLogout == null || !isLogout.equals("logout")){ //로그아웃이 되지 않았다.
-            String userId = JWTUtil.getUserId(token, secretKey);
+            UserDetails userDetails = userService.loadUserByUsername(JWTUtil.getUserId(token, secretKey));
 
             //System.out.println(userId);
             UsernamePasswordAuthenticationToken authenticationToken =
-                    new UsernamePasswordAuthenticationToken(userId, null, Arrays.asList(new SimpleGrantedAuthority("ROLE_USER")));
+                    new UsernamePasswordAuthenticationToken(userDetails, "", Arrays.asList(new SimpleGrantedAuthority("ROLE_USER")));
 
             authenticationToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
             SecurityContextHolder.getContext().setAuthentication(authenticationToken);
