@@ -90,6 +90,12 @@
 		set hit = hit + 1
 		where article_no = #{articleNo}
 	</update>
+
+	<select id="getBoardWriter" parameterType="int" resultType="string">
+		select user_id
+		from board
+		where article_no = #{articleNo}
+	</select>
 	
 	<update id="modifyArticle" parameterType="board">
 		update board
