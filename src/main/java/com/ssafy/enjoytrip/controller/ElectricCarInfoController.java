@@ -21,7 +21,7 @@ public class ElectricCarInfoController {
     private final ElectricCarService electricCarService;
 
     @ApiOperation(value = "주소 키워드와 페이지 장수를 입력받아, 주변의 전기차 충전소 정보를 제공합니다.", response = List.class)
-    @GetMapping("/")
+    @GetMapping("")
     public List<ElectricCharger> electricChargerInfo(@RequestParam String address,
                                                      @RequestParam(required = false, defaultValue = "1") Integer pageNumber){
         return electricCarService.getElectricChargerInfo(address, pageNumber);

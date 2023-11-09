@@ -17,6 +17,7 @@ public interface BoardRepository {
     public int getTotalArticleCount(Map<String, Object> param);
     public Board getArticle(int articleNo);
     public void updateHit(int articleNo);
+    public String getBoardWriter(int articleNo);
     public void modifyArticle(Board board);
     public void deleteArticle(int articleNo) ;
     public void deleteFile(int articleNo);

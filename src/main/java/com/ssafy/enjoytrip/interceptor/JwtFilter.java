@@ -50,14 +50,14 @@ public class JwtFilter extends OncePerRequestFilter {
             filterChain.doFilter(request, response);
             return;
         }
-//        RedisTemplate<Object, Object> redisTemplate;
+
         String isLogout = (String) redisTemplate.opsForValue().get(token);
         if (isLogout == null || !isLogout.equals("logout")){ //로그아웃이 되지 않았다.
             UserDetails userDetails = userService.loadUserByUsername(JWTUtil.getUserId(token, secretKey));
 
             //System.out.println(userId);
             UsernamePasswordAuthenticationToken authenticationToken =
-                    new UsernamePasswordAuthenticationToken(userDetails, "", Arrays.asList(new SimpleGrantedAuthority("ROLE_USER")));
+                    new UsernamePasswordAuthenticationToken(userDetails, "", userDetails.getAuthorities());
 
             authenticationToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
             SecurityContextHolder.getContext().setAuthentication(authenticationToken);

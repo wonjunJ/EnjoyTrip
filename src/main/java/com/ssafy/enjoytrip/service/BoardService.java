@@ -5,16 +5,28 @@ import com.ssafy.enjoytrip.dto.FileInfo;
 import com.ssafy.enjoytrip.dto.Paging;
 import com.ssafy.enjoytrip.repository.BoardRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.io.File;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.io.IOException;
+import java.text.SimpleDateFormat;
+import java.util.*;
+
 @Service
 @RequiredArgsConstructor
 public class BoardService {
+
+    @Value("${file.path}")
+    private String uploadPath;
+
+    @Value("${file.path.upload-images}")
+    private String uploadImagePath;
+
+    @Value("${file.path.upload-files}")
+    private String uploadFilePath;
 
     private final BoardRepository boardRepository;
     @Transactional
@@ -26,7 +38,32 @@ public class BoardService {
         }
     }
 
-    public List<Board> listArticle(Map<String, String> map)  { //페이징 처리하기
+    public void saveFile(Board boardDto, MultipartFile[] files) throws IOException {
+        String today = new SimpleDateFormat("yyMMdd").format(new Date());
+        String saveFolder = uploadPath + File.separator + today;
+        //logger.debug("저장 폴더 : {}", saveFolder);
+        File folder = new File(saveFolder);
+        if (!folder.exists())
+            folder.mkdirs();
+        List<FileInfo> fileInfos = new ArrayList<FileInfo>();
+        for (MultipartFile mfile : files) {
+            FileInfo fileInfoDto = new FileInfo();
+            String originalFileName = mfile.getOriginalFilename();
+            if (originalFileName != null && !originalFileName.isEmpty()) {
+                String saveFileName = UUID.randomUUID().toString()
+                        + originalFileName.substring(originalFileName.lastIndexOf('.')); //파일 확장자를 뽑아내기 위해
+                fileInfoDto.setSave_folder(today);
+                fileInfoDto.setOriginal_file(originalFileName);
+                fileInfoDto.setSave_file(saveFileName);
+                //logger.debug("원본 파일 이름 : {}, 실제 저장 파일 이름 : {}", mfile.getOriginalFilename(), saveFileName);
+                mfile.transferTo(new File(folder, saveFileName)); //실제 파일을 해당 경로에 저장
+            }
+            fileInfos.add(fileInfoDto);
+        }
+        boardDto.setFileInfos(fileInfos);
+    }
+
+    public Map<String, Object> listArticle(Map<String, String> map)  { //페이징 처리하기
         Map<String, Object> param = new HashMap<String, Object>();
         String key = map.get("key");
         if("user_id".equals(key))
@@ -37,16 +74,15 @@ public class BoardService {
         int start = pgNo * Paging.LIST_SIZE - Paging.LIST_SIZE;
         param.put("start", start);
         param.put("listsize", Paging.LIST_SIZE);
-        return boardRepository.listArticle(param);
+        List<Board> list = boardRepository.listArticle(param);
+        Paging paging = getPagingInfo(param, pgNo);
+        Map<String, Object> json = new HashMap<>();
+        json.put("articleList", list);
+        json.put("pgInfo", paging);
+        return json;
     }
 
-    public Paging getPagingInfo(Map<String, String> map) {
-        Map<String, Object> param = new HashMap<String, Object>();
-        String key = map.get("key");
-        if("user_id".equals(key))
-            key = "b.user_id";
-        param.put("key", key == null ? "subject" : key);
-        param.put("word", map.get("word") == null ? "" : map.get("word"));
+    private Paging getPagingInfo(Map<String, Object> param, int currentPage) {
         int cnt = boardRepository.getTotalArticleCount(param); //게시판 글의 수
         //Map<String, Object> paging = new HashMap<>();
         //paging.put("pgno", Integer.parseInt(map.get("pgno") == null ? "1" : map.get("pgno")));
@@ -54,7 +90,6 @@ public class BoardService {
         paging.setBefore(true);
         paging.setNext(true);
         int totalPage = (cnt/Paging.LIST_SIZE) + 1;
-        int currentPage = Integer.parseInt(map.get("pgno") == null ? "1" : map.get("pgno"));
         if(currentPage == 1){
             paging.setBefore(false);
         }
@@ -73,18 +108,22 @@ public class BoardService {
         return article;
     }
 
+    public String getBoardWriter(int articleNo){
+        return boardRepository.getBoardWriter(articleNo);
+    }
+
     public void modifyArticle(Board boardDto) {
         boardRepository.modifyArticle(boardDto);
     }
 
     @Transactional
-    public void deleteArticle(int articleNo, String path) {
+    public void deleteArticle(int articleNo) {
         List<FileInfo> filelist = boardRepository.fileInfoList(articleNo);
         boardRepository.deleteFile(articleNo);
         boardRepository.deleteArticle(articleNo);
         //서버에 저장된 파일 삭제
         for(FileInfo fileInfo : filelist) {
-            File file = new File(path + File.separator + fileInfo.getSave_folder() + File.separator + fileInfo.getSave_file());
+            File file = new File(uploadPath + File.separator + fileInfo.getSave_folder() + File.separator + fileInfo.getSave_file());
             file.delete();
         }
     }

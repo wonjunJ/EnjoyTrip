@@ -6,6 +6,7 @@ import com.ssafy.enjoytrip.exception.user.InvalidPasswordException;
 import com.ssafy.enjoytrip.exception.user.UserIdNotFoundException;
 import com.ssafy.enjoytrip.exception.user.UserNotFoundException;
 import com.ssafy.enjoytrip.repository.UserRepository;
+import com.ssafy.enjoytrip.type.UserRole;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -49,7 +50,11 @@ public class UserService implements UserDetailsService {
     @Override
     public UserDetails loadUserByUsername(String userId) throws UsernameNotFoundException {
         User foundUser = userRepository.findByUserId(userId);
+
         if(foundUser != null){
+            if(foundUser.getIs_admin() == 1){
+                foundUser.getRoles().add(UserRole.ADMIN);
+            }
             return foundUser;
         }
 
