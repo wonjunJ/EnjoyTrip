@@ -1,4 +1,4 @@
-package com.ssafy.enjoytrip.dto;
+package com.ssafy.enjoytrip.dto.request;
 
 import lombok.*;
 
