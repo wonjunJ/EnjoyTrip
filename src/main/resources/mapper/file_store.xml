@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ssafy.enjoytrip.repository.FileStoreRepository">
+
+    <insert id="storeFile" parameterType="FileInfo">
+        INSERT INTO file_info(save_folder, original_file, save_file)
+        VALUES (#{save_folder}, #{original_file}, #{save_file})
+        <selectKey resultType="int" keyProperty="fileInfoId" order="AFTER">
+            select last_insert_id()
+        </selectKey>
+    </insert>
+
+
+    <insert id="saveFileManagerInfo" parameterType="FileManager">
+        INSERT INTO file_manager(reference_id, reference_type, file_info_id)
+        VALUES(#{referenceId}, #{referenceType}, #{fileInfoId})
+    </insert>
+</mapper>
