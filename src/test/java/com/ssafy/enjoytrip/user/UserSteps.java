@@ -1,7 +1,7 @@
 package com.ssafy.enjoytrip.user;
 
 import com.ssafy.enjoytrip.dto.User;
-import com.ssafy.enjoytrip.dto.UserLoginRequest;
+import com.ssafy.enjoytrip.dto.request.UserLoginRequest;
 
 public class UserSteps {
 

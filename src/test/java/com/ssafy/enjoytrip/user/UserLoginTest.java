@@ -1,7 +1,7 @@
 package com.ssafy.enjoytrip.user;
 
 import com.ssafy.enjoytrip.ApiTest;
-import com.ssafy.enjoytrip.dto.UserLoginRequest;
+import com.ssafy.enjoytrip.dto.request.UserLoginRequest;
 import io.restassured.response.ExtractableResponse;
 import io.restassured.response.Response;
 import org.junit.jupiter.api.Test;
