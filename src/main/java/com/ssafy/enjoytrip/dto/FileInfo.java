@@ -10,6 +10,7 @@ import lombok.Setter;
 @AllArgsConstructor
 @NoArgsConstructor
 public class FileInfo {
+    private Integer fileInfoId;
     private String save_folder;
     private String original_file;
     private String save_file;
