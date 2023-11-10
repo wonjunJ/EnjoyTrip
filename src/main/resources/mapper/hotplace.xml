@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ssafy.enjoytrip.repository.HotPlaceRepository">
+
+    <insert id="registerHotPlace" parameterType="hotPlace">
+        insert into hot_place(location, latitude, longitude, visit_time, place_type, content, user_id)
+        VALUES(#{location}, #{latitude}, #{longitude}, #{visitTime}, #{placeType}, #{content}, #{userId})
+        <selectKey resultType="int" keyProperty="hotPlaceId" order="AFTER">
+            select last_insert_id()
+        </selectKey>
+    </insert>
+
+
+</mapper>
