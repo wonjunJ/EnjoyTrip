@@ -25,6 +25,7 @@ public class SecurityConfig {
                 .authorizeRequests()
                 .antMatchers("/user/**", "/board/list", "/swagger-ui/**").permitAll()
                 .antMatchers("/user/logout", "/board/write", "/board/view/*", "/board/modify", "/board/delete").hasRole("USER")
+                //.antMatchers("/board/write").hasRole("ADMIN")
                 .and()
                 .sessionManagement()
                 .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
