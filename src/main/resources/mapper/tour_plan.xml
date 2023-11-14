@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ssafy.enjoytrip.repository.TripPlanRepository">
+
+    <resultMap id="tripPlanMap" type="tripPlan">
+        <result column="trip_plan_id" property="tripPlanId" />
+        <result column="represent_latitude" property="representLatitude" />
+        <result column="represent_longitude" property="representLongitude" />
+        <result column="plan_title" property="planTitle" />
+        <result column="content" property="content" />
+        <result column="represent_location" property="representLocation" />
+    </resultMap>
+
+    <insert id="registerTourPlan" parameterType="tripPlan">
+        INSERT INTO trip_plan(represent_latitude, represent_longitude, plan_title, content, represent_location)
+        VALUES(#{representLatitude}, #{representLongitude}, #{planTitle}, #{content}, #{representLocation})
+        <selectKey resultType="int" keyProperty="tripPlanId" order="AFTER">
+            SELECT LAST_INSERT_ID()
+        </selectKey>
+    </insert>
+
+    <insert id="connectTourMember" parameterType="tripMember">
+        INSERT INTO trip_member(trip_plan_id, user_id)
+        VALUES(#{tripPlanId}, #{userId})
+    </insert>
+
+    <select id="getUsersPlan" parameterType="user" resultMap="tripPlanMap">
+        select trip_plan_id, represent_latitude, represent_longitude, plan_title, content, represent_location
+        from trip_plan
+        left outer join trip_member using(trip_plan_id)
+        where user_id = #{user_id}
+    </select>
+
+</mapper>

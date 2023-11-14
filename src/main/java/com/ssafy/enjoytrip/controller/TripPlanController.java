@@ -1,0 +1,29 @@
+package com.ssafy.enjoytrip.controller;
+
+import com.ssafy.enjoytrip.dto.User;
+import com.ssafy.enjoytrip.dto.TripPlan;
+import com.ssafy.enjoytrip.service.TripPlanService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.*;
+
+import javax.validation.Valid;
+import java.util.List;
+
+@RestController
+@RequestMapping("/plan")
+@RequiredArgsConstructor
+public class TripPlanController {
+
+    private final TripPlanService tripPlanService;
+
+    @PostMapping("")
+    public TripPlan makePlan(@AuthenticationPrincipal User user, @Valid @RequestBody TripPlan registerRequest){
+        return tripPlanService.registerPlan(user, registerRequest);
+    }
+
+    @GetMapping("")
+    public List<TripPlan> getUsersPlan(@AuthenticationPrincipal User user){
+        return tripPlanService.getUsersPlan(user);
+    }
+}
