@@ -8,10 +8,12 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 import javax.servlet.http.Cookie;
 import javax.servlet.http.HttpServletResponse;
@@ -44,8 +46,8 @@ public class UserController {
         return "success";
     }
 
-    //아이디 저장여부는 saveid에 담기(저장일 경우 "ok")
-    //아이디는 키값 userid에 비밀번호는 키값 userpwd에 담아서 보내기
+    //아이디 저장여부는 saveId에 담기(저장일 경우 "ok")
+    //아이디는 키값 userId에 비밀번호는 키값 userPassword에 담아서 보내기
     @ApiOperation(value = "로그인", response = String.class)
     @PostMapping("/login")
     public String login(@RequestBody UserLoginRequest loginRequest, HttpServletResponse response) {
@@ -54,6 +56,28 @@ public class UserController {
 
         setCookie(loginRequest, response);
         return token;
+    }
+
+    @ApiOperation(value = "회원정보 수정", response = String.class)
+    @PutMapping("/modify")
+    public String modifyUserInfo(@RequestBody User user, @AuthenticationPrincipal User token) {
+        if(user.getUser_id().equals(token.getUser_id())){
+            userService.modifyUserInfo(user);
+            return "회원정보 수정 완료";
+        }else{
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN);
+        }
+    }
+
+    @ApiOperation(value = "회원 탈퇴", response = String.class)
+    @DeleteMapping("/delete")
+    public String deleteUser(@RequestBody User user, @AuthenticationPrincipal User token) {
+        if(user.getUser_id() != null && user.getUser_id().equals(token.getUser_id())){
+            userService.deleteUser(user.getUser_id());
+            return "회원탈퇴 완료";
+        }else{
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN);
+        }
     }
 
     @ApiOperation(value = "로그아웃")
