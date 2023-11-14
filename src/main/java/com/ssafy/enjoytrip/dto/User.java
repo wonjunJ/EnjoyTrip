@@ -25,6 +25,7 @@ public class User implements UserDetails {
     private String user_password;
     private String email_id;
     private String email_domain;
+    private String certificationCode;
     private String join_date;
     private int is_admin;
 

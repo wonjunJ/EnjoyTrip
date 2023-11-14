@@ -8,6 +8,7 @@ import com.ssafy.enjoytrip.exception.user.UserNotFoundException;
 import com.ssafy.enjoytrip.repository.UserRepository;
 import com.ssafy.enjoytrip.type.UserRole;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -22,6 +23,7 @@ public class UserService implements UserDetailsService {
 
     private final UserRepository userRepository;
     private final BCryptPasswordEncoder encoder;
+    private final RedisTemplate<Object, Object> redisTemplate;
 
     public void idCheck(String userId) {
         int result = userRepository.idCheck(userId);
@@ -57,6 +59,24 @@ public class UserService implements UserDetailsService {
 
     public void deleteUser(String userId) {
         userRepository.deleteUser(userId);
+    }
+
+    public User findUserId(User user) {
+        StringBuilder sb = new StringBuilder();
+        sb.append(user.getEmail_id());
+        sb.append("@");
+        sb.append(user.getEmail_domain());
+        String email = sb.toString();
+        String code = (String) redisTemplate.opsForValue().get("ecode:" + email);
+        if(code != null){
+            if(code.equals(user.getCertificationCode())){ //보낸 인증번호와 유저가 입력한 인증번호가 일치
+                return userRepository.findUserId(user);
+            }else{
+                throw new ResponseStatusException(HttpStatus.EXPECTATION_FAILED, "인증번호가 일치하지 않습니다");
+            }
+        }else{
+            throw new ResponseStatusException(HttpStatus.NOT_ACCEPTABLE, "요청된 인증번호가 없습니다.");
+        }
     }
 
     @Override

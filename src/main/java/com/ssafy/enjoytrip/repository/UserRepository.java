@@ -12,6 +12,7 @@ public interface UserRepository {
     public User checkMember(String userId);
     public void modifyUserInfo(User user);
     public void deleteUser(String userId);
+    public User findUserId(User user);
 
     User findByUserId(String userId);
 }

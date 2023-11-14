@@ -2,6 +2,7 @@ package com.ssafy.enjoytrip.controller;
 
 import com.ssafy.enjoytrip.dto.User;
 import com.ssafy.enjoytrip.dto.UserLoginRequest;
+import com.ssafy.enjoytrip.service.MailService;
 import com.ssafy.enjoytrip.service.UserService;
 import com.ssafy.enjoytrip.utils.JWTUtil;
 import io.swagger.annotations.Api;
@@ -18,6 +19,7 @@ import org.springframework.web.server.ResponseStatusException;
 import javax.servlet.http.Cookie;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
+import java.util.Map;
 
 @Slf4j
 @RestController
@@ -28,6 +30,7 @@ public class UserController {
 
     private final UserService userService;
     private final JWTUtil jwtUtil;
+    private final MailService mailService;
 
     private int cookieAge = 60 * 60 * 24 * 365 * 40;
 
@@ -78,6 +81,26 @@ public class UserController {
         }else{
             throw new ResponseStatusException(HttpStatus.FORBIDDEN);
         }
+    }
+
+    @ApiOperation(value = "메일보내기", response = String.class)
+    @PostMapping("/send")
+    public String sendMail(@RequestBody User user, @AuthenticationPrincipal User token) throws Exception {
+        if(user.getUser_id() != null && user.getUser_id().equals(token.getUser_id())){
+            StringBuilder sb = new StringBuilder();
+            sb.append(user.getEmail_id());
+            sb.append("@");
+            sb.append(user.getEmail_domain());
+            mailService.sendCertificationMail(sb.toString());
+            return "인증번호 전송 완료";
+        }else{
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN);
+        }
+    }
+
+    @ApiOperation(value = "인증 번호를 활용한 아이디 찾기", response = String.class)
+    public User findUserId(@RequestBody User user) {
+        return userService.findUserId(user);
     }
 
     @ApiOperation(value = "로그아웃")
