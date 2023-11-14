@@ -27,12 +27,14 @@ public class TripPlan {
 
     @NotBlank(message = "이름을 최소 1글자 이상 입력해야 합니다.")
     @NotNull(message =  "이름을 입력해 주세요.")
-    @Length(max = 50)
+    @Length(max = 50, message = "플랜 이름은 50자 이하로 입력해 주세요.")
     private String planTitle;
 
     @Builder.Default
     private String content = "";
 
-    @Builder.Default
-    private String representLocation = "";
+    @NotBlank(message = "대표 장소명을 1글자 이상 입력해야 합니다.")
+    @NotNull(message = "대표 장소명을 입력해 주세요")
+    @Length(max = 50, message = "대표 장소 이름은 50자 이하로 입력해 주세요.")
+    private String representLocation;
 }

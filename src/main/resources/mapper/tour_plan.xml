@@ -13,6 +13,15 @@
         <result column="represent_location" property="representLocation" />
     </resultMap>
 
+    <resultMap id="tripDetailMap" type="tripDetail">
+        <result column="trip_detail_id" property="tripDetailId" />
+        <result column="trip_order" property="tripOrder" />
+        <result column="latitude" property="latitude" />
+        <result column="longitude" property="longitude" />
+        <result column="location" property="location" />
+        <result column="trip_plan_id" property="tripPlanId" />
+    </resultMap>
+
     <insert id="registerTourPlan" parameterType="tripPlan">
         INSERT INTO trip_plan(represent_latitude, represent_longitude, plan_title, content, represent_location)
         VALUES(#{representLatitude}, #{representLongitude}, #{planTitle}, #{content}, #{representLocation})
@@ -31,6 +40,34 @@
         from trip_plan
         left outer join trip_member using(trip_plan_id)
         where user_id = #{user_id}
+    </select>
+
+    <insert id="registerTripDetail" parameterType="tripDetail">
+
+        insert into trip_detail(trip_order, latitude, longitude, location, trip_plan_id)
+        values(#{tripOrder} + 1,#{latitude},#{longitude},#{location},#{tripPlanId})
+
+        <selectKey resultType="int" keyProperty="tripDetailId" order="AFTER">
+            select LAST_INSERT_ID()
+        </selectKey>
+    </insert>
+
+    <select id="getTripDetail" parameterType="int" resultMap="tripDetailMap">
+        select trip_detail_id, trip_order, latitude, longitude, location, trip_plan_id
+        from trip_detail
+        where trip_plan_id = #{tripPlanId}
+    </select>
+
+    <select id="getLastTripDetailOrder" parameterType="tripDetail" resultType="int">
+        select trip_order from trip_detail
+        where trip_plan_id = #{tripPlanId}
+        order by trip_detail_id desc
+        limit 1
+    </select>
+
+    <select id="checkValidUser" parameterType="HashMap" resultType="int">
+        select count(*) from trip_member
+        where user_id = #{userId} and trip_plan_id = #{tripPlanId}
     </select>
 
 </mapper>
