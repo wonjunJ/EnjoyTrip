@@ -1,26 +1,36 @@
 package com.ssafy.enjoytrip.tour_plan;
 
 import com.ssafy.enjoytrip.ApiTest;
+import com.ssafy.enjoytrip.dto.TripDetail;
 import com.ssafy.enjoytrip.dto.request.UserLoginRequest;
+import com.ssafy.enjoytrip.repository.TripPlanRepository;
 import com.ssafy.enjoytrip.user.UserSteps;
+import io.restassured.path.json.JsonPath;
 import io.restassured.response.ExtractableResponse;
 import io.restassured.response.Response;
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
+
+import java.util.List;
 
 import static com.ssafy.enjoytrip.tour_plan.TripPlanSteps.여행정보_최초등록_정보_생성;
 import static com.ssafy.enjoytrip.tour_plan.TripPlanSteps.여행정보_최초등록_컨텐츠_누락;
 import static com.ssafy.enjoytrip.user.UserSteps.HEADER_AUTH;
 import static io.restassured.RestAssured.given;
+import static org.assertj.core.api.Assertions.assertThat;
 
 public class TripPlanTest extends ApiTest {
+
+    @Autowired
+    private TripPlanRepository tripPlanRepository;
 
     @Test
     void 최초_여행계획_등록_성공_200(){
         String token = 로그인_토큰요청();
 
-        given()
+        ExtractableResponse<Response> response = given()
                 .contentType(MediaType.APPLICATION_JSON_VALUE)
                 .header(HEADER_AUTH, token)
                 .body(여행정보_최초등록_정보_생성())
@@ -30,6 +40,12 @@ public class TripPlanTest extends ApiTest {
                 .assertThat()
                 .statusCode(HttpStatus.OK.value())
                 .log().all().extract();
+
+        JsonPath jsonPath = response.jsonPath();
+        int tripPlanId = jsonPath.getInt("tripPlanId");
+
+        List<TripDetail> tourDetail = tripPlanRepository.getTripDetail(tripPlanId);
+        assertThat(tourDetail.size()).isEqualTo(1);
     }
 
     @Test
@@ -61,8 +77,6 @@ public class TripPlanTest extends ApiTest {
                 .statusCode(HttpStatus.OK.value())
                 .log().all().extract();
     }
-
-
 
     String 로그인_토큰요청() {
 
