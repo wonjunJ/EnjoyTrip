@@ -1,5 +1,6 @@
 package com.ssafy.enjoytrip.controller;
 
+import com.ssafy.enjoytrip.dto.TripDetail;
 import com.ssafy.enjoytrip.dto.User;
 import com.ssafy.enjoytrip.dto.TripPlan;
 import com.ssafy.enjoytrip.service.TripPlanService;
@@ -25,5 +26,10 @@ public class TripPlanController {
     @GetMapping("")
     public List<TripPlan> getUsersPlan(@AuthenticationPrincipal User user){
         return tripPlanService.getUsersPlan(user);
+    }
+
+    @PostMapping("/detail")
+    public TripDetail makeTripDetail(@AuthenticationPrincipal User user, @RequestBody TripDetail tripDetail){
+        return tripPlanService.registerTripDetail(user, tripDetail);
     }
 }
