@@ -42,7 +42,6 @@
         where user_id = #{user_id}
     </select>
 
-
     <insert id="registerTripDetail" parameterType="tripDetail">
 
         insert into trip_detail(trip_order, latitude, longitude, location, trip_plan_id)
@@ -59,5 +58,16 @@
         where trip_plan_id = #{tripPlanId}
     </select>
 
+    <select id="getLastTripDetailOrder" parameterType="tripDetail" resultType="int">
+        select trip_order from trip_detail
+        where trip_plan_id = #{tripPlanId}
+        order by trip_detail_id desc
+        limit 1
+    </select>
+
+    <select id="checkValidUser" parameterType="HashMap" resultType="int">
+        select count(*) from trip_member
+        where user_id = #{userId} and trip_plan_id = #{tripPlanId}
+    </select>
 
 </mapper>

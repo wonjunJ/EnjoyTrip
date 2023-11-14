@@ -16,7 +16,9 @@ public interface TripPlanRepository {
 
     List<TripPlan> getUsersPlan(User user);
 
+    int checkValidUser(Map<String, Object> checkMap);
 
+    int getLastTripDetailOrder(TripDetail detail);
 
     int registerTripDetail(TripDetail detail);
 
