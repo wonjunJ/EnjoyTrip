@@ -27,6 +27,15 @@ public class TripPlanService {
 
         tripPlanRepository.connectTourMember(memberConnectInfo);
 
+        TripDetail firstDetail = TripDetail.builder()
+                .tripOrder(1)
+                .latitude(tripPlan.getRepresentLatitude())
+                .longitude(tripPlan.getRepresentLongitude())
+                .location(tripPlan.getRepresentLocation())
+                .tripPlanId(tripPlan.getTripPlanId())
+                .build();
+
+        tripPlanRepository.registerTripDetail(firstDetail);
         return tripPlan;
     }
 
