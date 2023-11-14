@@ -98,6 +98,7 @@ public class BoardService {
         }
         paging.setStartPg(((currentPage-1) / 10)*10 + 1);
         paging.setEndPg(Math.min(paging.getStartPg() + 9, totalPage));
+        paging.setTotalPg(totalPage);
         return paging;
     }
 

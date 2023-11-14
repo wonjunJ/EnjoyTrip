@@ -28,7 +28,8 @@ CREATE TABLE IF NOT EXISTS `enjoytrip`.`members` (
     `email_domain` VARCHAR(45) NULL DEFAULT NULL,
     `join_date` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     `is_admin` TINYINT(1) NOT NULL DEFAULT '0',
-    PRIMARY KEY (`user_id`))
+    PRIMARY KEY (`user_id`),
+    UNIQUE KEY (`email_id`, `email_domain`))
     ENGINE = InnoDB
     DEFAULT CHARACTER SET = utf8mb4
     COLLATE = utf8mb4_0900_ai_ci;

@@ -50,8 +50,8 @@ public class JWTUtil {
                 .signWith(SignatureAlgorithm.HS256, key)
                 .compact();
 
-        Instant start = new Date().toInstant();
-        Instant end = getExpiration(token).toInstant();
+        Instant start = new Date().toInstant(); //Date객체를 Duration객체로 만들기 위해 선언
+        Instant end = getExpiration(token).toInstant(); //Date객체를 Duration객체로 만들기 위해 선언
         redisTemplate.opsForValue().set("RT:" + userId, token, Duration.between(start, end));
         return token;
     }
