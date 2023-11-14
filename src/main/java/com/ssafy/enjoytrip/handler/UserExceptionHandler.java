@@ -1,10 +1,7 @@
 package com.ssafy.enjoytrip.handler;
 
 import com.ssafy.enjoytrip.dto.ErrorResponse;
-import com.ssafy.enjoytrip.exception.user.DuplicateUserIdException;
-import com.ssafy.enjoytrip.exception.user.InvalidPasswordException;
-import com.ssafy.enjoytrip.exception.user.UserIdNotFoundException;
-import com.ssafy.enjoytrip.exception.user.UserNotFoundException;
+import com.ssafy.enjoytrip.exception.user.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
@@ -39,5 +36,11 @@ public class UserExceptionHandler {
     @ResponseStatus(HttpStatus.NOT_FOUND)
     public List<ErrorResponse> userIdNotFoundExceptionHandler(UserIdNotFoundException e){
         return makeErrorResponse(e, "userid");
+    }
+
+    @ExceptionHandler(UserNotQualifiedException.class)
+    @ResponseStatus(HttpStatus.FORBIDDEN)
+    public List<ErrorResponse> userNotQualifiedExceptionHandler(UserNotQualifiedException e){
+        return makeErrorResponse(e, "userId");
     }
 }
