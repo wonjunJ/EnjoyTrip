@@ -1,5 +1,6 @@
 package com.ssafy.enjoytrip.tour_plan;
 
+import com.ssafy.enjoytrip.dto.TripDetail;
 import com.ssafy.enjoytrip.dto.TripPlan;
 
 import java.math.BigDecimal;
@@ -12,6 +13,9 @@ public class TripPlanSteps {
     static final String planTitle = "서울 여행";
     static final String content = "너무 재밌다~~ ㅋㅋ";
     static final String location = "롯데월드타워";
+    static final String detailLocation = "문학야구장";
+    static final BigDecimal detailLatitude = BigDecimal.valueOf(37.436734);
+    static final BigDecimal detailLongitude = BigDecimal.valueOf(126.690554);
 
     public static TripPlan 여행정보_최초등록_정보_생성(){
         return TripPlan.builder()
@@ -30,7 +34,15 @@ public class TripPlanSteps {
                 .representLocation(location)
                 .planTitle(planTitle)
                 .build();
+    }
 
+    public static TripDetail 여행_상세정보_내용_생성(int planId){
+        return TripDetail.builder()
+                .latitude(detailLatitude)
+                .longitude(detailLongitude)
+                .location(detailLocation)
+                .tripPlanId(planId)
+                .build();
     }
 
 }

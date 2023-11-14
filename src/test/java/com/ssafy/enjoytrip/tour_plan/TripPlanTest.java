@@ -15,8 +15,7 @@ import org.springframework.http.MediaType;
 
 import java.util.List;
 
-import static com.ssafy.enjoytrip.tour_plan.TripPlanSteps.여행정보_최초등록_정보_생성;
-import static com.ssafy.enjoytrip.tour_plan.TripPlanSteps.여행정보_최초등록_컨텐츠_누락;
+import static com.ssafy.enjoytrip.tour_plan.TripPlanSteps.*;
 import static com.ssafy.enjoytrip.user.UserSteps.HEADER_AUTH;
 import static io.restassured.RestAssured.given;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -78,6 +77,29 @@ public class TripPlanTest extends ApiTest {
                 .log().all().extract();
     }
 
+    @Test
+    void Trip_Detail_생성_성공_200(){
+        String token = 로그인_토큰요청();
+        Integer tripPlanId = 최초_여행계획_등록(token);
+
+        ExtractableResponse<Response> response = given()
+                .contentType(MediaType.APPLICATION_JSON_VALUE)
+                .header(HEADER_AUTH, token)
+                .body(여행_상세정보_내용_생성(tripPlanId))
+                .when()
+                .post("/plan/detail")
+                .then()
+                .assertThat()
+                .statusCode(HttpStatus.OK.value())
+                .log().all().extract();
+
+        JsonPath jsonPath = response.jsonPath();
+        int foreignKey = jsonPath.getInt("tripPlanId");
+
+        List<TripDetail> tourDetail = tripPlanRepository.getTripDetail(foreignKey);
+        assertThat(tourDetail.size()).isEqualTo(2);
+    }
+
     String 로그인_토큰요청() {
 
         UserLoginRequest request = UserSteps.로그인_요청정보_생성();
@@ -93,5 +115,21 @@ public class TripPlanTest extends ApiTest {
                 .log().all().extract();
 
         return "Bearer " + response.asString();
+    }
+
+    Integer 최초_여행계획_등록(String token){
+        ExtractableResponse<Response> response = given()
+                .contentType(MediaType.APPLICATION_JSON_VALUE)
+                .header(HEADER_AUTH, token)
+                .body(여행정보_최초등록_정보_생성())
+                .when()
+                .post("/plan")
+                .then()
+                .assertThat()
+                .statusCode(HttpStatus.OK.value())
+                .log().all().extract();
+
+        JsonPath jsonPath = response.jsonPath();
+        return jsonPath.getInt("tripPlanId");
     }
 }
