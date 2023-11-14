@@ -17,6 +17,12 @@
 <!--		<result column="join_date" property="joinDate"/>-->
 <!--	</resultMap>-->
 
+	<select id="getUserInfo" parameterType="String" resultType="user">
+		select *
+		from members
+		where user_id = #{userId}
+	</select>
+
 	<select id="idCheck" parameterType="String" resultType="int">
 		select count(user_id)
 		from members
@@ -32,6 +38,14 @@
 		select user_id, user_name, user_password
 		from members
 		where user_id = #{userId}
+	</select>
+
+	<select id="checkUserName" parameterType="user" resultType="int">
+		select count(*)
+		from members
+		where user_name = #{user_name}
+		and email_id = #{email_id}
+		and email_domain = #{email_domain}
 	</select>
 
 	<select	id="findByUserId" parameterType="String" resultType="user">
