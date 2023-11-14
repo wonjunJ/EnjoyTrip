@@ -11,6 +11,8 @@ public class UserSteps {
     private static final String EMAIL_ID = "ssafy";
     private static final String EMAIL_DOMAIN = "ssafy.com";
 
+    public static final String HEADER_AUTH = "Authorization";
+
     public static User 회원가입_정보(){
         return User.builder()
                 .user_id(USER_ID)
