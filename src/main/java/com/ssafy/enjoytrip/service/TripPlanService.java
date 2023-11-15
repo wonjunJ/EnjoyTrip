@@ -4,6 +4,8 @@ import com.ssafy.enjoytrip.dto.TripDetail;
 import com.ssafy.enjoytrip.dto.TripMember;
 import com.ssafy.enjoytrip.dto.User;
 import com.ssafy.enjoytrip.dto.TripPlan;
+import com.ssafy.enjoytrip.dto.request.ChangeDetailOrderRequest;
+import com.ssafy.enjoytrip.dto.response.ChangeDetailOrderResult;
 import com.ssafy.enjoytrip.exception.user.UserNotQualifiedException;
 import com.ssafy.enjoytrip.repository.TripPlanRepository;
 import lombok.RequiredArgsConstructor;
@@ -32,7 +34,7 @@ public class TripPlanService {
         tripPlanRepository.connectTourMember(memberConnectInfo);
 
         TripDetail firstDetail = TripDetail.builder()
-                .tripOrder(1)
+                .tripOrder(0)
                 .latitude(tripPlan.getRepresentLatitude())
                 .longitude(tripPlan.getRepresentLongitude())
                 .location(tripPlan.getRepresentLocation())
@@ -49,11 +51,7 @@ public class TripPlanService {
 
     @Transactional
     public TripDetail registerTripDetail(User user, TripDetail tripDetail){
-        boolean notValidUser = tripPlanRepository.checkValidUser(checkUserMap(user, tripDetail)) == 0;
-
-        if(notValidUser){
-            throw new UserNotQualifiedException("해당 유저가 포함된 여행이 아닙니다.");
-        }
+        checkValidUser(user, tripDetail.getTripPlanId());
 
         int lastTripDetailOrder = tripPlanRepository.getLastTripDetailOrder(tripDetail);
         tripDetail.setTripOrder(lastTripDetailOrder);
@@ -62,10 +60,33 @@ public class TripPlanService {
         return tripDetail;
     }
 
-    private Map<String, Object> checkUserMap(User user, TripDetail tripDetail){
+    public List<TripDetail> changeDetailOrder(User user, ChangeDetailOrderRequest request){
+        checkValidUser(user, request.getTripPlanId());
+
+        Map<String, Integer> changeMap = changeOrderMap(request.getTripDetailIdA(), request.getTripDetailIdB());
+        tripPlanRepository.switchTwoDetailOrder(changeMap);
+        return tripPlanRepository.getTripDetailList(changeMap);
+    }
+
+    private Map<String, Integer> changeOrderMap(Integer firstDetailId, Integer secondDetailId){
+        Map<String, Integer> changeMap = new HashMap<>();
+        changeMap.put("firstDetailId", firstDetailId);
+        changeMap.put("secondDetailId", secondDetailId);
+        return changeMap;
+    }
+
+    private Map<String, Object> checkUserMap(User user, Integer tripPlanId){
         Map<String, Object> checkMap = new HashMap<>();
         checkMap.put("userId", user.getUser_id());
-        checkMap.put("tripPlanId", tripDetail.getTripPlanId());
+        checkMap.put("tripPlanId", tripPlanId);
         return checkMap;
+    }
+
+    private void checkValidUser(User user, Integer tripPlanId){
+        boolean notValidUser = tripPlanRepository.checkValidUser(checkUserMap(user, tripPlanId)) == 0;
+
+        if(notValidUser){
+            throw new UserNotQualifiedException("해당 유저가 포함된 여행이 아닙니다.");
+        }
     }
 }

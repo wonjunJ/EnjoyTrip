@@ -3,6 +3,7 @@ package com.ssafy.enjoytrip.controller;
 import com.ssafy.enjoytrip.dto.TripDetail;
 import com.ssafy.enjoytrip.dto.User;
 import com.ssafy.enjoytrip.dto.TripPlan;
+import com.ssafy.enjoytrip.dto.request.ChangeDetailOrderRequest;
 import com.ssafy.enjoytrip.service.TripPlanService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -31,5 +32,10 @@ public class TripPlanController {
     @PostMapping("/detail")
     public TripDetail makeTripDetail(@AuthenticationPrincipal User user, @RequestBody TripDetail tripDetail){
         return tripPlanService.registerTripDetail(user, tripDetail);
+    }
+
+    @PatchMapping("/switch")
+    public List<TripDetail> changeDetailOrder(@AuthenticationPrincipal User user, @RequestBody ChangeDetailOrderRequest request){
+        return tripPlanService.changeDetailOrder(user, request);
     }
 }

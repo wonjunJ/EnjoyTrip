@@ -6,6 +6,7 @@ import com.ssafy.enjoytrip.dto.TripPlan;
 import com.ssafy.enjoytrip.dto.User;
 import org.apache.ibatis.annotations.Mapper;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -23,4 +24,7 @@ public interface TripPlanRepository {
     int registerTripDetail(TripDetail detail);
 
     List<TripDetail> getTripDetail(int tripPlanId);
+
+    int switchTwoDetailOrder(Map<String, Integer> twoDetailIdMap);
+    List<TripDetail> getTripDetailList(Map<String, Integer> twoDetailIdMap);
 }

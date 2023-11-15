@@ -70,4 +70,16 @@
         where user_id = #{userId} and trip_plan_id = #{tripPlanId}
     </select>
 
+    <update id="switchTwoDetailOrder" parameterType="map">
+        UPDATE trip_detail AS t1
+            JOIN trip_detail AS t2 ON t1.trip_detail_id = #{firstDetailId} AND t2.trip_detail_id = #{secondDetailId}
+        SET t1.trip_order = t2.trip_order, t2.trip_order = t1.trip_order
+        WHERE t1.trip_detail_id IN (#{firstDetailId}, #{secondDetailId})
+    </update>
+
+    <select id="getTripDetailList" parameterType="map" resultMap="tripDetailMap">
+        select trip_detail_id, trip_order, latitude, longitude, location, trip_plan_id
+        from trip_detail
+        where trip_detail_id IN (#{firstDetailId}, #{secondDetailId})
+    </select>
 </mapper>
