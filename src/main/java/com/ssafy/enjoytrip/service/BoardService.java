@@ -57,8 +57,9 @@ public class BoardService {
                 fileInfoDto.setSave_file(saveFileName);
                 //logger.debug("원본 파일 이름 : {}, 실제 저장 파일 이름 : {}", mfile.getOriginalFilename(), saveFileName);
                 mfile.transferTo(new File(folder, saveFileName)); //실제 파일을 해당 경로에 저장
+                fileInfos.add(fileInfoDto);
             }
-            fileInfos.add(fileInfoDto);
+            //fileInfos.add(fileInfoDto);
         }
         boardDto.setFileInfos(fileInfos);
     }

@@ -31,6 +31,9 @@ import java.util.List;
 @RequiredArgsConstructor
 public class JwtFilter extends OncePerRequestFilter {
 
+    @Value("${jwt.token.secret}")
+    private String key;
+
     private final RedisTemplate<Object, Object> redisTemplate;
     private final UserService userService;
 
@@ -41,18 +44,20 @@ public class JwtFilter extends OncePerRequestFilter {
 
         if(authorization == null || !authorization.startsWith("Bearer ")){
             filterChain.doFilter(request, response);
-            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
+            return;
+            //throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
         }
         String token = authorization.split(" ")[1];
         //System.out.println(token);
-        if(JWTUtil.isExpired(token)){
+        if(JWTUtil.isExpired(token, key)){
             filterChain.doFilter(request, response);
-            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
+            return;
+            //throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
         }
 
         String isLogout = (String) redisTemplate.opsForValue().get(token);
         if (isLogout == null || !isLogout.equals("logout")){ //로그아웃이 되지 않았다.
-            UserDetails userDetails = userService.loadUserByUsername(JWTUtil.getUserId(token));
+            UserDetails userDetails = userService.loadUserByUsername(JWTUtil.getUserId(token, key));
 
             //System.out.println(userId);
             UsernamePasswordAuthenticationToken authenticationToken =

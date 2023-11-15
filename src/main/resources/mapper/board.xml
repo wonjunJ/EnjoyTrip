@@ -54,11 +54,11 @@
 	</sql>
 
 	<select id="listArticle" parameterType="map" resultType="board">
-		select b.article_no, b.user_id, b.subject, b.content, b.hit, b.register_time, m.user_name
+		select b.article_no, b.user_id, b.subject, b.content, b.hit, b.register_time, b.is_notice, m.user_name
 		from board b, members m
 		where b.user_id = m.user_id
 		<include refid="search"></include>
-		order by b.article_no desc
+		order by b.is_notice desc, b.article_no desc
 		limit #{start}, #{listsize}
 	</select>
 	
