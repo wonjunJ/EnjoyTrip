@@ -22,4 +22,5 @@ public class Board {
     private int hit;
     private String register_time;
     private List<FileInfo> fileInfos;
+    private int is_notice; //0이면 자유게시판글, 1이면 공지사항글
 }

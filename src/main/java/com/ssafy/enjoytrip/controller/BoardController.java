@@ -38,6 +38,7 @@ public class BoardController {
                         @AuthenticationPrincipal User user) throws IOException {
         //User memberDto = (User) session.getAttribute("userinfo");
         boardDto.setUser_id(user.getUser_id());
+        boardDto.setIs_notice(0);
         //System.out.println(user.getUser_id());
 
         if (files != null && !files[0].isEmpty()) {

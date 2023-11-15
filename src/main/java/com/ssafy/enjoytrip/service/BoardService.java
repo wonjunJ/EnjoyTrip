@@ -120,7 +120,9 @@ public class BoardService {
     @Transactional
     public void deleteArticle(int articleNo) {
         List<FileInfo> filelist = boardRepository.fileInfoList(articleNo);
-        boardRepository.deleteFile(articleNo);
+        if(filelist != null && filelist.size() != 0){
+            boardRepository.deleteFile(articleNo);
+        }
         boardRepository.deleteArticle(articleNo);
         //서버에 저장된 파일 삭제
         for(FileInfo fileInfo : filelist) {

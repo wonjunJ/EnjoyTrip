@@ -26,8 +26,8 @@
 <!--	</resultMap>-->
 
 	<insert id="writeArticle" parameterType="board">
-		insert into board (user_id, subject, content, hit, register_time)
-		values (#{user_id}, #{subject}, #{content}, 0, now())
+		insert into board (user_id, subject, content, hit, register_time, is_notice)
+		values (#{user_id}, #{subject}, #{content}, 0, now(), #{is_notice})
 <!-- 		keyProperty는 이 query문이 실행된 결과를 어디에 담을건지를 정의한다 -->
 		<selectKey resultType="int" keyProperty="article_no" order="AFTER">
 			select last_insert_id()
