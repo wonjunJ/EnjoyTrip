@@ -12,6 +12,19 @@ import static io.restassured.RestAssured.given;
 
 public class UserLoginTest extends ApiTest {
 
+    //@Test
+    void 회원가입_요청_성공_200(){
+        given()
+                .contentType(MediaType.APPLICATION_JSON_VALUE)
+                .body(UserSteps.회원가입_정보())
+                .when()
+                .post("/user/join")
+                .then()
+                .assertThat()
+                .statusCode(HttpStatus.OK.value())
+                .log().all().extract();
+    }
+
     String 로그인_토큰요청() {
 
         UserLoginRequest request = UserSteps.로그인_요청정보_생성();
