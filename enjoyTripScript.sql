@@ -39,8 +39,8 @@ CREATE TABLE IF NOT EXISTS `enjoytrip`.`members` (
 -- Table `enjoytrip`.`board`
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `enjoytrip`.`board` (
-                                                   `article_no` INT NOT NULL AUTO_INCREMENT,
-                                                   `user_id` VARCHAR(16) NULL DEFAULT NULL,
+    `article_no` INT NOT NULL AUTO_INCREMENT,
+    `user_id` VARCHAR(16) NULL DEFAULT NULL,
     `subject` VARCHAR(100) NULL DEFAULT NULL,
     `content` VARCHAR(2000) NULL DEFAULT NULL,
     `hit` INT NULL DEFAULT '0',
@@ -59,12 +59,13 @@ CREATE TABLE IF NOT EXISTS `enjoytrip`.`board` (
 -- Table `enjoytrip`.`file_info`
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `enjoytrip`.`file_info` (
-                                                       `file_info_id` INT NOT NULL,
-                                                       `save_folder` VARCHAR(45) NOT NULL,
+    `file_info_id` INT NOT NULL AUTO_INCREMENT,
+    `save_folder` VARCHAR(45) NOT NULL,
     `original_file` VARCHAR(50) NOT NULL,
     `save_file` VARCHAR(50) NOT NULL,
     PRIMARY KEY (`file_info_id`))
     ENGINE = InnoDB
+    AUTO_INCREMENT = 3
     DEFAULT CHARACTER SET = utf8mb4
     COLLATE = utf8mb4_0900_ai_ci;
 
@@ -73,16 +74,18 @@ CREATE TABLE IF NOT EXISTS `enjoytrip`.`file_info` (
 -- Table `enjoytrip`.`file_manager`
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `enjoytrip`.`file_manager` (
-                                                          `file_manager_id` INT NOT NULL,
+                                                          `file_manager_id` INT NOT NULL AUTO_INCREMENT,
                                                           `reference_id` INT NOT NULL,
                                                           `reference_type` VARCHAR(50) NOT NULL,
     `file_info_id` INT NOT NULL,
     PRIMARY KEY (`file_manager_id`),
-    INDEX `file_info_id` (`file_info_id` ASC) VISIBLE,
-    CONSTRAINT `file_manager_ibfk_1`
+    INDEX `fk_file_info` (`file_info_id` ASC) VISIBLE,
+    CONSTRAINT `fk_file_info`
     FOREIGN KEY (`file_info_id`)
-    REFERENCES `enjoytrip`.`file_info` (`file_info_id`))
+    REFERENCES `enjoytrip`.`file_info` (`file_info_id`)
+    ON DELETE CASCADE)
     ENGINE = InnoDB
+    AUTO_INCREMENT = 2
     DEFAULT CHARACTER SET = utf8mb4
     COLLATE = utf8mb4_0900_ai_ci;
 
@@ -91,7 +94,7 @@ CREATE TABLE IF NOT EXISTS `enjoytrip`.`file_manager` (
 -- Table `enjoytrip`.`hot_place`
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `enjoytrip`.`hot_place` (
-                                                       `hot_place_id` INT NOT NULL,
+                                                       `hot_place_id` INT NOT NULL AUTO_INCREMENT,
                                                        `location` VARCHAR(50) NOT NULL,
     `latitude` DECIMAL(11,7) NOT NULL,
     `longitude` DECIMAL(11,7) NOT NULL,
@@ -100,11 +103,13 @@ CREATE TABLE IF NOT EXISTS `enjoytrip`.`hot_place` (
     `content` TEXT NULL DEFAULT NULL,
     `user_id` VARCHAR(16) NOT NULL,
     PRIMARY KEY (`hot_place_id`),
-    INDEX `user_id` (`user_id` ASC) VISIBLE,
-    CONSTRAINT `hot_place_ibfk_1`
+    INDEX `fk_hot_place` (`user_id` ASC) VISIBLE,
+    CONSTRAINT `fk_hot_place`
     FOREIGN KEY (`user_id`)
-    REFERENCES `enjoytrip`.`members` (`user_id`))
+    REFERENCES `enjoytrip`.`members` (`user_id`)
+    ON DELETE CASCADE)
     ENGINE = InnoDB
+    AUTO_INCREMENT = 5
     DEFAULT CHARACTER SET = utf8mb4
     COLLATE = utf8mb4_0900_ai_ci;
 
@@ -130,7 +135,7 @@ CREATE TABLE IF NOT EXISTS `enjoytrip`.`newsinfo` (
 -- Table `enjoytrip`.`trip_plan`
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `enjoytrip`.`trip_plan` (
-                                                       `trip_plan_id` INT NOT NULL,
+                                                       `trip_plan_id` INT NOT NULL AUTO_INCREMENT,
                                                        `represent_latitude` DECIMAL(11,7) NOT NULL,
     `represent_longitude` DECIMAL(11,7) NOT NULL,
     `plan_title` VARCHAR(50) NOT NULL,
@@ -138,6 +143,7 @@ CREATE TABLE IF NOT EXISTS `enjoytrip`.`trip_plan` (
     `represent_location` VARCHAR(50) NULL DEFAULT NULL,
     PRIMARY KEY (`trip_plan_id`))
     ENGINE = InnoDB
+    AUTO_INCREMENT = 11
     DEFAULT CHARACTER SET = utf8mb4
     COLLATE = utf8mb4_0900_ai_ci;
 
@@ -146,18 +152,20 @@ CREATE TABLE IF NOT EXISTS `enjoytrip`.`trip_plan` (
 -- Table `enjoytrip`.`trip_detail`
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `enjoytrip`.`trip_detail` (
-                                                         `trip_detail_id` INT NOT NULL,
+                                                         `trip_detail_id` INT NOT NULL AUTO_INCREMENT,
                                                          `trip_order` INT NOT NULL,
                                                          `latitude` DECIMAL(11,7) NOT NULL,
     `longitude` DECIMAL(11,7) NOT NULL,
     `location` VARCHAR(50) NOT NULL,
     `trip_plan_id` INT NOT NULL,
     PRIMARY KEY (`trip_detail_id`),
-    INDEX `trip_plan_id` (`trip_plan_id` ASC) VISIBLE,
-    CONSTRAINT `trip_detail_ibfk_1`
+    INDEX `fk_trip_plan` (`trip_plan_id` ASC) VISIBLE,
+    CONSTRAINT `fk_trip_plan`
     FOREIGN KEY (`trip_plan_id`)
-    REFERENCES `enjoytrip`.`trip_plan` (`trip_plan_id`))
+    REFERENCES `enjoytrip`.`trip_plan` (`trip_plan_id`)
+    ON DELETE CASCADE)
     ENGINE = InnoDB
+    AUTO_INCREMENT = 7
     DEFAULT CHARACTER SET = utf8mb4
     COLLATE = utf8mb4_0900_ai_ci;
 
@@ -169,13 +177,15 @@ CREATE TABLE IF NOT EXISTS `enjoytrip`.`trip_member` (
                                                          `trip_plan_id` INT NOT NULL,
                                                          `user_id` VARCHAR(16) NOT NULL,
     PRIMARY KEY (`trip_plan_id`, `user_id`),
-    INDEX `user_id` (`user_id` ASC) VISIBLE,
-    CONSTRAINT `trip_member_ibfk_1`
+    INDEX `fk_user_trip_member` (`user_id` ASC) VISIBLE,
+    CONSTRAINT `fk_plan_trip_member`
     FOREIGN KEY (`trip_plan_id`)
-    REFERENCES `enjoytrip`.`trip_plan` (`trip_plan_id`),
-    CONSTRAINT `trip_member_ibfk_2`
+    REFERENCES `enjoytrip`.`trip_plan` (`trip_plan_id`)
+    ON DELETE CASCADE,
+    CONSTRAINT `fk_user_trip_member`
     FOREIGN KEY (`user_id`)
-    REFERENCES `enjoytrip`.`members` (`user_id`))
+    REFERENCES `enjoytrip`.`members` (`user_id`)
+    ON DELETE CASCADE)
     ENGINE = InnoDB
     DEFAULT CHARACTER SET = utf8mb4
     COLLATE = utf8mb4_0900_ai_ci;
