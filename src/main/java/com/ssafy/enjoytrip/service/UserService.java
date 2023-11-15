@@ -34,14 +34,18 @@ public class UserService implements UserDetailsService {
         int result = userRepository.idCheck(userId);
 
         if(result > 0){
-            throw new DuplicateUserIdException("중복된 유저 아이디입니다.");
+            throw new ResponseStatusException(HttpStatus.NOT_ACCEPTABLE, "중복된 유저 아이디입니다.");
         }
     }
 
     public void joinMember(User user) {
-        String password = user.getUser_password();
-        user.setUser_password(encoder.encode(password));
-        userRepository.joinMember(user);
+        try {
+            String password = user.getUser_password();
+            user.setUser_password(encoder.encode(password));
+            userRepository.joinMember(user);
+        }catch (Exception e){
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "회원가입에 실패하였습니다.");
+        }
     }
 
     public User checkMember(String userId, String userPassword) {

@@ -60,14 +60,9 @@ public class UserController {
     @ApiOperation(value = "회원가입", response = String.class)
     @PostMapping("/join")
     public String join(@RequestBody User user) {
-        try {
-            log.debug(user.getUser_name());
-            userService.joinMember(user);
-            return "success";
-        }catch (DuplicateKeyException e){
-            e.printStackTrace();
-            return "failed";
-        }
+        log.debug(user.getUser_name());
+        userService.joinMember(user);
+        return "success";
     }
 
     //아이디 저장여부는 saveId에 담기(저장일 경우 "ok")
