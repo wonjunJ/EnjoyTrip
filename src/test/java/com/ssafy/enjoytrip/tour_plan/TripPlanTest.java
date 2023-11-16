@@ -100,6 +100,29 @@ public class TripPlanTest extends ApiTest {
         assertThat(tourDetail.size()).isEqualTo(2);
     }
 
+    @Test
+    void Trip_Detail_순서_바꾸기_성공_200(){
+        String token = 로그인_토큰요청();
+        Integer tripPlanId = 최초_여행계획_등록(token);
+        추가_여행상세계획_등록(token, tripPlanId);
+
+        List<TripDetail> beforeTripDetail = tripPlanRepository.getTripDetail(tripPlanId);
+
+        given()
+                .contentType(MediaType.APPLICATION_JSON_VALUE)
+                .header(HEADER_AUTH, token)
+                .body(여행_상세정보_스위칭_생성(beforeTripDetail.get(0), beforeTripDetail.get(1)))
+                .when()
+                .patch("/plan/switch")
+                .then()
+                .assertThat()
+                .statusCode(HttpStatus.OK.value())
+                .log().all().extract();
+
+        List<TripDetail> afterTripDetail = tripPlanRepository.getTripDetail(tripPlanId);
+        assertThat(afterTripDetail.get(0).getTripOrder()).isGreaterThan(afterTripDetail.get(1).getTripOrder());
+    }
+
     String 로그인_토큰요청() {
 
         UserLoginRequest request = UserSteps.로그인_요청정보_생성();
@@ -131,5 +154,22 @@ public class TripPlanTest extends ApiTest {
 
         JsonPath jsonPath = response.jsonPath();
         return jsonPath.getInt("tripPlanId");
+    }
+
+    Integer 추가_여행상세계획_등록(String token, Integer tripPlanId){
+
+        ExtractableResponse<Response> response = given()
+                .contentType(MediaType.APPLICATION_JSON_VALUE)
+                .header(HEADER_AUTH, token)
+                .body(여행_상세정보_내용_생성(tripPlanId))
+                .when()
+                .post("/plan/detail")
+                .then()
+                .assertThat()
+                .statusCode(HttpStatus.OK.value())
+                .log().all().extract();
+
+        JsonPath jsonPath = response.jsonPath();
+        return jsonPath.getInt("tripDetailId");
     }
 }

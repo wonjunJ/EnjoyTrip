@@ -2,6 +2,7 @@ package com.ssafy.enjoytrip.tour_plan;
 
 import com.ssafy.enjoytrip.dto.TripDetail;
 import com.ssafy.enjoytrip.dto.TripPlan;
+import com.ssafy.enjoytrip.dto.request.ChangeDetailOrderRequest;
 
 import java.math.BigDecimal;
 
@@ -45,4 +46,11 @@ public class TripPlanSteps {
                 .build();
     }
 
+    public static ChangeDetailOrderRequest 여행_상세정보_스위칭_생성(TripDetail detailA, TripDetail detailB){
+        return ChangeDetailOrderRequest.builder()
+                .tripPlanId(detailA.getTripPlanId())
+                .tripDetailIdA(detailA.getTripDetailId())
+                .tripDetailIdB(detailB.getTripDetailId())
+                .build();
+    }
 }
