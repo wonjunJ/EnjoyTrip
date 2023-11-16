@@ -123,6 +123,31 @@ public class TripPlanTest extends ApiTest {
         assertThat(afterTripDetail.get(0).getTripOrder()).isGreaterThan(afterTripDetail.get(1).getTripOrder());
     }
 
+    @Test
+    void Trip_Detail_삭제_성공_200(){
+        String token = 로그인_토큰요청();
+        Integer tripPlanId = 최초_여행계획_등록(token);
+        추가_여행상세계획_등록(token, tripPlanId);
+        추가_여행상세계획_등록(token, tripPlanId);
+
+        List<TripDetail> beforeList = tripPlanRepository.getTripDetail(tripPlanId);
+
+        given()
+                .contentType(MediaType.APPLICATION_JSON_VALUE)
+                .header(HEADER_AUTH, token)
+                .body(여행_상세정보_삭제내용_생성(beforeList.get(1).getTripDetailId(),tripPlanId))
+                .when()
+                .delete("/plan/detail")
+                .then()
+                .assertThat()
+                .statusCode(HttpStatus.OK.value())
+                .log().all().extract();
+
+        List<TripDetail> tourDetail = tripPlanRepository.getTripDetail(tripPlanId);
+        assertThat(tourDetail.size()).isEqualTo(2);
+        assertThat(tourDetail.get(1).getTripOrder()).isEqualTo(2);
+    }
+
     String 로그인_토큰요청() {
 
         UserLoginRequest request = UserSteps.로그인_요청정보_생성();

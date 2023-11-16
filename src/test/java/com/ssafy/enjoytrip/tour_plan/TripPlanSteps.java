@@ -46,6 +46,16 @@ public class TripPlanSteps {
                 .build();
     }
 
+    public static TripDetail 여행_상세정보_삭제내용_생성(int detailId,int planId){
+        return TripDetail.builder()
+                .tripDetailId(detailId)
+                .latitude(detailLatitude)
+                .longitude(detailLongitude)
+                .location(detailLocation)
+                .tripPlanId(planId)
+                .build();
+    }
+
     public static ChangeDetailOrderRequest 여행_상세정보_스위칭_생성(TripDetail detailA, TripDetail detailB){
         return ChangeDetailOrderRequest.builder()
                 .tripPlanId(detailA.getTripPlanId())
