@@ -9,4 +9,10 @@ import java.util.Map;
 public interface PickPlaceRepository {
     int addPickPlace(PickPlace pickPlace);
     int connectUserAndPick(Map<String, Object> connectMap);
+
+    int checkValidUser(Map<String, Object> checkMap);
+
+    int checkExistPick(int placePickId);
+
+
 }

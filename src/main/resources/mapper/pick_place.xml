@@ -16,4 +16,17 @@
         VALUES(#{pickPlaceId}, #{userId})
     </insert>
 
+    <select id="checkValidUser" parameterType="map" resultType="int">
+        select count(*) from user_pick
+        WHERE pick_place_id = #{pickPlaceId} and user_id = #{userId}
+    </select>
+
+    <select id="checkExistPick" parameterType="int" resultType="int">
+        select count(*) from pick_place
+        WHERE pick_place_id = #{pickPlaceId}
+    </select>
+
+
+
+
 </mapper>
