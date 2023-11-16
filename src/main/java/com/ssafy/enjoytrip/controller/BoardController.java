@@ -1,9 +1,6 @@
 package com.ssafy.enjoytrip.controller;
 
-import com.ssafy.enjoytrip.dto.Board;
-import com.ssafy.enjoytrip.dto.FileInfo;
-import com.ssafy.enjoytrip.dto.Paging;
-import com.ssafy.enjoytrip.dto.User;
+import com.ssafy.enjoytrip.dto.*;
 import com.ssafy.enjoytrip.service.BoardService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
@@ -33,10 +30,11 @@ public class BoardController {
 
     @ApiOperation(value = "게시판 글쓰기", response = String.class)
     @PostMapping("/write")
-    public String write(@RequestBody Board boardDto,
+    public String write(Board boardDto,
                         @RequestParam(value = "upfile", required = false) MultipartFile[] files,
                         @AuthenticationPrincipal User user) throws IOException {
         //User memberDto = (User) session.getAttribute("userinfo");
+        System.out.println(boardDto.getSubject());
         boardDto.setUser_id(user.getUser_id());
         boardDto.setIs_notice(0);
 //        if (files != null && !files[0].isEmpty()) {
@@ -59,6 +57,13 @@ public class BoardController {
     public Board view(@PathVariable("articleNo") int articleNo) {
         //logger.debug("view articleNo : {}", articleNo);
         return boardService.getArticle(articleNo);
+    }
+
+    @ApiOperation(value = "좋아요를 클릭합니다.", response = String.class)
+    @PutMapping("/like")
+    public String clickLike(@RequestBody BoardLike boardLike, @AuthenticationPrincipal User user) {
+        boardService.clickLike(boardLike, user.getUser_id());
+        return "좋아요를 눌렀습니다.";
     }
 
     @ApiOperation(value = "글을 수정합니다.", response = String.class)

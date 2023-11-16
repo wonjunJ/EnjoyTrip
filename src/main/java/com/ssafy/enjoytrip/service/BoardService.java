@@ -1,16 +1,20 @@
 package com.ssafy.enjoytrip.service;
 
 import com.ssafy.enjoytrip.dto.Board;
+import com.ssafy.enjoytrip.dto.BoardLike;
 import com.ssafy.enjoytrip.dto.FileInfo;
 import com.ssafy.enjoytrip.dto.Paging;
 import com.ssafy.enjoytrip.repository.BoardRepository;
 import com.ssafy.enjoytrip.type.ReferenceType;
 import com.ssafy.enjoytrip.utils.FileStoreUtil;
 import lombok.RequiredArgsConstructor;
+import org.apache.ibatis.binding.BindingException;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.io.File;
 import java.io.IOException;
@@ -36,9 +40,12 @@ public class BoardService {
     @Transactional
     public void writeArticle(Board boardDto, MultipartFile[] files) {
         boardRepository.writeArticle(boardDto);
-        List<MultipartFile> flist = Arrays.asList(files);
-        List<FileInfo> fileInfos = fileStoreUtil.storeFiles(flist, boardDto.getArticle_no(), ReferenceType.BOARD);
-        boardDto.setFileInfos(fileInfos);
+        //System.out.println("파일 이름이 없나");
+        if(files != null && files.length != 0){
+            List<MultipartFile> flist = Arrays.asList(files);
+            List<FileInfo> fileInfos = fileStoreUtil.storeFiles(flist, boardDto.getArticle_no(), ReferenceType.BOARD);
+            boardDto.setFileInfos(fileInfos);
+        }
 //        if(files != null && !files.isEmpty()){
 //            boardRepository.registerFile(boardDto);
 //        }
@@ -114,6 +121,34 @@ public class BoardService {
         Board article = boardRepository.getArticle(articleNo);
         boardRepository.updateHit(articleNo);
         return article;
+    }
+
+    @Transactional
+    public void clickLike(BoardLike boardLike, String userId) {
+        String writer = getBoardWriter(boardLike.getArticle_no()); //게시글 번호로 부터 작성자의 아이디를 얻어온다.
+        if(userId.equals(writer)){
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "자기글에는 좋아요를 누를 수 없습니다.");
+        }
+        boardLike.setUser_id(userId);
+        int rst;
+        try {
+            rst = boardRepository.isClickLike(boardLike);
+        }catch (BindingException e){ //게시판 좋아요 관리 테이블에 사용자의 이 글번호에 대한 좋아요 기록이 없다.
+            boardLike.setIs_done(1);
+            boardRepository.clickLike(boardLike);
+            boardRepository.updateLike(boardLike.getArticle_no());
+            return;
+        }
+        if(rst != 0){ //누른 좋아요를 취소
+            boardLike.setIs_done(0);
+            boardRepository.changeLike(boardLike);
+            boardRepository.cancelLike(boardLike.getArticle_no());
+            //throw new ResponseStatusException(HttpStatus.FORBIDDEN, "이미 좋아요를 누른 글입니다.");
+        }else {
+            boardLike.setIs_done(1);
+            boardRepository.changeLike(boardLike);
+            boardRepository.updateLike(boardLike.getArticle_no());
+        }
     }
 
     public String getBoardWriter(int articleNo){

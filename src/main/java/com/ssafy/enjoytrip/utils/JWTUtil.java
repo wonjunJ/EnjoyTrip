@@ -6,12 +6,14 @@ import io.jsonwebtoken.Jws;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
 import lombok.RequiredArgsConstructor;
+import org.apache.http.HttpException;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
 import org.springframework.web.server.ResponseStatusException;
 
+import javax.servlet.http.HttpServletResponse;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.Date;
@@ -41,7 +43,7 @@ public class JWTUtil {
             return Jwts.parserBuilder().setSigningKey(key).build().parseClaimsJws(token)
                     .getBody().getExpiration().before(new Date());
         }catch (Exception e) { //전달된 토큰이 잘못된 토큰이다.
-            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED); //나중에 다시 처리...
         }
     }
 
@@ -53,7 +55,7 @@ public class JWTUtil {
     public String createAndGetToken(String userId){
         Claims claims = Jwts.claims();
         claims.put("userId", userId);
-        System.out.println(key);
+        //System.out.println(key);
 
         String token = Jwts.builder()
                 .setClaims(claims)

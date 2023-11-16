@@ -12,6 +12,7 @@
 		<result column="content" property="content"/>
 		<result column="hit" property="hit"/>
 		<result column="register_time" property="register_time"/>
+		<result column="is_like" property="isLike"/>
 	</resultMap>
 	
 	<resultMap type="board" id="viewArticle" extends="article">
@@ -72,10 +73,10 @@
 
 	<!-- ===================================================================================== -->
 	<select id="getArticle" parameterType="int" resultMap="viewArticle">
-		select b.article_no, b.user_id, b.subject, b.content, b.hit, b.register_time, m.user_name 
-		from board b, members m
-		where b.user_id = m.user_id
-		and b.article_no = #{articleNo}
+		select b.article_no, b.user_id, b.subject, b.content, b.hit, b.register_time, b.likes, m.user_name
+		from board b join members m
+		on b.user_id = m.user_id
+		where b.article_no = #{articleNo}
 	</select>
 	
 <!--	<select id="fileInfoList" resultType="fileInfo">-->
@@ -97,6 +98,38 @@
 		update board
 		set hit = hit + 1
 		where article_no = #{articleNo}
+	</update>
+
+	<select id="isClickLike" parameterType="boardLike" resultType="int">
+		select is_done
+		from board_like
+		where article_no = #{article_no} and user_id = #{user_id}
+	</select>
+
+	<insert id="clickLike" parameterType="boardLike">
+		insert into board_like (article_no, user_id, is_done)
+		values (#{article_no}, #{user_id}, #{is_done})
+	</insert>
+
+	<update id="changeLike" parameterType="boardLike">
+		update board_like
+		set is_done = #{is_done}
+		where article_no = #{article_no} and user_id = #{user_id}
+	</update>
+
+	<update id="updateLike" parameterType="int">
+		update board
+		set likes = likes + 1
+		where article_no = #{articleNo}
+	</update>
+
+	<update id="cancelLike" parameterType="int">
+		update board
+		set likes = case
+					when likes > 0 then likes - 1
+					else likes
+		end
+		where article_no = #{articleNo};
 	</update>
 
 	<select id="getBoardWriter" parameterType="int" resultType="string">

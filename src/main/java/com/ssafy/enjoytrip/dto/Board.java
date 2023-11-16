@@ -23,4 +23,6 @@ public class Board {
     private String register_time;
     private List<FileInfo> fileInfos;
     private int is_notice; //0이면 자유게시판글, 1이면 공지사항글
+    private int likes; //이 글의 좋아요 수
+    private int isLike; //한 사용자에 대하여 이 글이 좋아요가 눌러졌나
 }
