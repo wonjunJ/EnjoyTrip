@@ -58,6 +58,31 @@ CREATE TABLE IF NOT EXISTS `enjoytrip`.`board` (
 
 
 -- -----------------------------------------------------
+-- Table `enjoytrip`.`comment`
+-- -----------------------------------------------------
+CREATE TABLE IF NOT EXISTS `enjoytrip`.`comment` (
+                                                     `comment_id` INT NOT NULL AUTO_INCREMENT,
+                                                     `content` VARCHAR(200) NOT NULL,
+    `user_id` VARCHAR(16) NOT NULL,
+    `article_no` INT NOT NULL,
+    `comment_like` INT NULL DEFAULT '0',
+    PRIMARY KEY (`comment_id`),
+    INDEX `user_id` (`user_id` ASC) VISIBLE,
+    INDEX `article_no` (`article_no` ASC) VISIBLE,
+    CONSTRAINT `comment_ibfk_1`
+    FOREIGN KEY (`user_id`)
+    REFERENCES `enjoytrip`.`members` (`user_id`)
+    ON DELETE CASCADE,
+    CONSTRAINT `comment_ibfk_2`
+    FOREIGN KEY (`article_no`)
+    REFERENCES `enjoytrip`.`board` (`article_no`)
+    ON DELETE CASCADE)
+    ENGINE = InnoDB
+    DEFAULT CHARACTER SET = utf8mb4
+    COLLATE = utf8mb4_0900_ai_ci;
+
+
+-- -----------------------------------------------------
 -- Table `enjoytrip`.`file_info`
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `enjoytrip`.`file_info` (
