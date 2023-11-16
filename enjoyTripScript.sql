@@ -58,6 +58,23 @@ CREATE TABLE IF NOT EXISTS `enjoytrip`.`board` (
 
 
 -- -----------------------------------------------------
+-- Table `enjoytrip`.`board_like`
+-- -----------------------------------------------------
+CREATE TABLE IF NOT EXISTS `enjoytrip`.`board_like` (
+    `article_no` INT NOT NULL,
+    `user_id` VARCHAR(16) NOT NULL,
+    `is_done` TINYINT(1) NOT NULL DEFAULT '0',
+    PRIMARY KEY (`article_no`, `user_id`),
+    FOREIGN KEY (`article_no`)
+    REFERENCES `enjoytrip`.`board` (`article_no`) ON DELETE CASCADE,
+    FOREIGN KEY (`user_id`)
+    REFERENCES `enjoytrip`.`members` (`user_id`) ON DELETE CASCADE)
+    ENGINE = InnoDB
+    DEFAULT CHARACTER SET = utf8mb4
+    COLLATE = utf8mb4_0900_ai_ci;
+
+
+-- -----------------------------------------------------
 -- Table `enjoytrip`.`file_info`
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `enjoytrip`.`file_info` (
