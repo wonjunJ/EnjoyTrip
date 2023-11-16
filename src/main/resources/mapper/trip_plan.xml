@@ -22,6 +22,20 @@
         <result column="trip_plan_id" property="tripPlanId" />
     </resultMap>
 
+    <resultMap id="tripInfoMap" type="tripPlanInfo">
+        <result column="trip_detail_id" property="tripDetailId" />
+        <result column="trip_order" property="tripOrder" />
+        <result column="latitude" property="latitude" />
+        <result column="longitude" property="longitude" />
+        <result column="location" property="location" />
+        <result column="trip_plan_id" property="tripPlanId" />
+        <result column="represent_latitude" property="representLatitude" />
+        <result column="represent_longitude" property="representLongitude" />
+        <result column="plan_title" property="planTitle" />
+        <result column="content" property="content" />
+        <result column="represent_location" property="representLocation" />
+    </resultMap>
+
     <insert id="registerTourPlan" parameterType="tripPlan">
         INSERT INTO trip_plan(represent_latitude, represent_longitude, plan_title, content, represent_location)
         VALUES(#{representLatitude}, #{representLongitude}, #{planTitle}, #{content}, #{representLocation})
@@ -40,6 +54,19 @@
         from trip_plan
         left outer join trip_member using(trip_plan_id)
         where user_id = #{user_id}
+    </select>
+
+    <select id="checkPlanExist" parameterType="int" resultMap="int">
+        select count(*) from trip_plan
+        where trip_plan_id = #{tripPlanId}
+    </select>
+
+    <select id="getTripInfoList" parameterType="int">
+        select d.trip_detail_id, d.trip_order, d.latitude, d.longitude, d.location,
+               p.trip_plan_id, p.represent_latitude, p.represent_longitude, p.plan_title, p.content, p.represent_location
+        from trip_plan p
+                 right outer join trip_detail d using(trip_plan_id)
+        where trip_plan_id = #{tripPlanId};
     </select>
 
     <delete id="deleteTripPlan" parameterType="int">
@@ -82,10 +109,16 @@
         WHERE t1.trip_detail_id IN (#{firstDetailId}, #{secondDetailId})
     </update>
 
-    <select id="getTripDetailList" parameterType="map" resultMap="tripDetailMap">
+    <select id="getChangedTripDetailList" parameterType="map" resultMap="tripDetailMap">
         select trip_detail_id, trip_order, latitude, longitude, location, trip_plan_id
         from trip_detail
         where trip_detail_id IN (#{firstDetailId}, #{secondDetailId})
+    </select>
+
+    <select id="getTripDetailList" parameterType="int" resultMap = "tripDetailMap">
+        select trip_detail_id, trip_order, latitude, longitude, location, trip_plan_id
+        from trip_detail
+        where trip_plan_id = #{tripPlanId}
     </select>
 
     <delete id="deleteTripDetail" parameterType="int">

@@ -1,12 +1,8 @@
 package com.ssafy.enjoytrip.repository;
 
-import com.ssafy.enjoytrip.dto.TripDetail;
-import com.ssafy.enjoytrip.dto.TripMember;
-import com.ssafy.enjoytrip.dto.TripPlan;
-import com.ssafy.enjoytrip.dto.User;
+import com.ssafy.enjoytrip.dto.*;
 import org.apache.ibatis.annotations.Mapper;
 
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -14,6 +10,9 @@ import java.util.Map;
 public interface TripPlanRepository {
     int registerTourPlan(TripPlan request);
     int connectTourMember(TripMember tripInfo);
+
+    int checkPlanExist(int tripPlanId);
+    List<TripPlanInfo> getTripInfoList(Integer tripPlanId);
 
     List<TripPlan> getUsersPlan(User user);
 
@@ -28,7 +27,9 @@ public interface TripPlanRepository {
     List<TripDetail> getTripDetail(int tripPlanId);
 
     int switchTwoDetailOrder(Map<String, Integer> twoDetailIdMap);
-    List<TripDetail> getTripDetailList(Map<String, Integer> twoDetailIdMap);
+    List<TripDetail> getChangedTripDetailList(Map<String, Integer> twoDetailIdMap);
+
+    List<TripDetail> getTripDetailList(Integer tripPlanId);
 
     int deleteTripDetail(int tripDetailId);
 
