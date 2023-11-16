@@ -16,7 +16,7 @@
 	
 	<resultMap type="board" id="viewArticle" extends="article">
 		<!-- property는 board객체의 어떤 변수에 담을 것인가 column은 여기에 들어있는 값 기준으로 얻어올 것이다(조인 조건), 그리고 설정된 id값을 가진 select문을 실행하여 이 값을 얻어올 것이다. -->
-		<collection property="fileInfos" column="article_no" javaType="list" ofType="fileInfo" select="fileInfoList"/>
+		<collection property="fileInfos" column="article_no" javaType="list" ofType="fileInfo" select="getFileInfoList"/>
 	</resultMap>
 	
 <!--	<resultMap type="fileInfoDto" id="file">-->
@@ -78,10 +78,18 @@
 		and b.article_no = #{articleNo}
 	</select>
 	
-	<select id="fileInfoList" resultType="fileInfo">
-		select save_folder, original_file, save_file
-		from file_info
-		where article_no = #{articleNo}
+<!--	<select id="fileInfoList" resultType="fileInfo">-->
+<!--		select save_folder, original_file, save_file-->
+<!--		from file_info-->
+<!--		where article_no = #{articleNo}-->
+<!--	</select>-->
+
+	<select id="getFileInfoList" resultType="fileInfo">
+		select i.save_folder, i.original_file, i.save_file
+		from file_info i, file_manager m
+		where i.file_info_id = m.file_info_id
+		and m.reference_id = #{articleNo}
+		and m.reference_type = 'board'
 	</select>
 	<!-- ===================================한 묶음 실행========================================== -->
 

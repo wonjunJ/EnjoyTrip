@@ -28,7 +28,8 @@ public class NoticeController {
         boardDto.setUser_id(user.getUser_id());
         boardDto.setIs_notice(1);
         //System.out.println(user.getUser_id());
-        boardService.writeArticle(boardDto);
+        MultipartFile[] files = new MultipartFile[0];
+        boardService.writeArticle(boardDto, files);
         return "글 등록 완료";
     }
 

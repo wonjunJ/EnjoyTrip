@@ -39,12 +39,10 @@ public class BoardController {
         //User memberDto = (User) session.getAttribute("userinfo");
         boardDto.setUser_id(user.getUser_id());
         boardDto.setIs_notice(0);
-        //System.out.println(user.getUser_id());
-
-        if (files != null && !files[0].isEmpty()) {
-            boardService.saveFile(boardDto, files); //서버 저장소에 파일만 저장시키는 로직, DB 접근x
-        }
-        boardService.writeArticle(boardDto);
+//        if (files != null && !files[0].isEmpty()) {
+//            boardService.saveFile(boardDto, files); //서버 저장소에 파일만 저장시키는 로직, DB 접근x
+//        }
+        boardService.writeArticle(boardDto, files);
         return "글 등록 완료";
     }
 
