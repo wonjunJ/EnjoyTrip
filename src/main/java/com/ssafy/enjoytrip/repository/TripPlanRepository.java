@@ -11,12 +11,12 @@ public interface TripPlanRepository {
     int registerTourPlan(TripPlan request);
     int connectTourMember(TripMember tripInfo);
 
-    int checkPlanExist(int tripPlanId);
+    int checkPlanExist(Integer tripPlanId);
     List<TripPlanInfo> getTripInfoList(Integer tripPlanId);
 
     List<TripPlan> getUsersPlan(User user);
 
-    int deleteTripPlan(int tripPlanId);
+    int deleteTripPlan(Integer tripPlanId);
 
     int checkValidUser(Map<String, Object> checkMap);
 
@@ -24,15 +24,15 @@ public interface TripPlanRepository {
 
     int registerTripDetail(TripDetail detail);
 
-    List<TripDetail> getTripDetail(int tripPlanId);
+    List<TripDetail> getTripDetail(Integer tripPlanId);
 
     int switchTwoDetailOrder(Map<String, Integer> twoDetailIdMap);
     List<TripDetail> getChangedTripDetailList(Map<String, Integer> twoDetailIdMap);
 
     List<TripDetail> getTripDetailList(Integer tripPlanId);
 
-    int deleteTripDetail(int tripDetailId);
+    int deleteTripDetail(Integer tripDetailId);
 
     int initReorderTripDetail();
-    int reorderTripDetail(int tripPlanId);
+    int reorderTripDetail(Integer tripPlanId);
 }

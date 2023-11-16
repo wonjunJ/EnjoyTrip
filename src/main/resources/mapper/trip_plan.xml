@@ -56,12 +56,12 @@
         where user_id = #{user_id}
     </select>
 
-    <select id="checkPlanExist" parameterType="int" resultMap="int">
+    <select id="checkPlanExist" parameterType="int" resultType="int">
         select count(*) from trip_plan
         where trip_plan_id = #{tripPlanId}
     </select>
 
-    <select id="getTripInfoList" parameterType="int">
+    <select id="getTripInfoList" parameterType="int" resultMap="tripInfoMap">
         select d.trip_detail_id, d.trip_order, d.latitude, d.longitude, d.location,
                p.trip_plan_id, p.represent_latitude, p.represent_longitude, p.plan_title, p.content, p.represent_location
         from trip_plan p
