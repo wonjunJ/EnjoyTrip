@@ -5,7 +5,7 @@ import com.ssafy.enjoytrip.dto.request.UserLoginRequest;
 
 public class UserSteps {
 
-    private static final String USER_ID = "ssafy";
+    public static final String USER_ID = "ssafy";
     private static final String USER_NAME = "싸피생";
     private static final String USER_PASSWORD = "ssafy";
     private static final String EMAIL_ID = "ssafy";
