@@ -14,7 +14,7 @@ public class MailConfig {
         JavaMailSenderImpl javaMailSender = new JavaMailSenderImpl();
 
         javaMailSender.setHost("smtp.naver.com");
-        javaMailSender.setUsername("museoul");
+        javaMailSender.setUsername("네이버 ID");
         javaMailSender.setPassword("네이버 이메일 비밀번호");
 
         javaMailSender.setPort(465);

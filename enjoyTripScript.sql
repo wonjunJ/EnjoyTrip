@@ -45,6 +45,7 @@ CREATE TABLE IF NOT EXISTS `enjoytrip`.`board` (
     `content` VARCHAR(2000) NULL DEFAULT NULL,
     `hit` INT NULL DEFAULT '0',
     `register_time` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    `is_notice` TINYINT(1) NOT NULL DEFAULT '0',
     PRIMARY KEY (`article_no`),
     INDEX `board_to_members_user_id_fk` (`user_id` ASC) VISIBLE,
     CONSTRAINT `board_to_members_user_id_fk`

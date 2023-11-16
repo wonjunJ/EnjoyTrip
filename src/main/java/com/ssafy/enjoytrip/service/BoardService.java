@@ -57,8 +57,9 @@ public class BoardService {
                 fileInfoDto.setSave_file(saveFileName);
                 //logger.debug("원본 파일 이름 : {}, 실제 저장 파일 이름 : {}", mfile.getOriginalFilename(), saveFileName);
                 mfile.transferTo(new File(folder, saveFileName)); //실제 파일을 해당 경로에 저장
+                fileInfos.add(fileInfoDto);
             }
-            fileInfos.add(fileInfoDto);
+            //fileInfos.add(fileInfoDto);
         }
         boardDto.setFileInfos(fileInfos);
     }
@@ -120,7 +121,9 @@ public class BoardService {
     @Transactional
     public void deleteArticle(int articleNo) {
         List<FileInfo> filelist = boardRepository.fileInfoList(articleNo);
-        boardRepository.deleteFile(articleNo);
+        if(filelist != null && filelist.size() != 0){
+            boardRepository.deleteFile(articleNo);
+        }
         boardRepository.deleteArticle(articleNo);
         //서버에 저장된 파일 삭제
         for(FileInfo fileInfo : filelist) {

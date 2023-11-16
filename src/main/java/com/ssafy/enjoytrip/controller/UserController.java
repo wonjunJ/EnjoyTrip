@@ -38,15 +38,16 @@ public class UserController {
 
     @ApiOperation(value = "회원정보 반환", response = Map.class)
     @GetMapping("/")
-    public Map<String, String> getUserInfo(@AuthenticationPrincipal User token) {
+    public Map<String, Object> getUserInfo(@AuthenticationPrincipal User token) {
         log.info("회원정보 반환 진입");
         String userId = token.getUser_id();
         User info = userService.getUserInfo(userId);
-        Map<String, String> json = new HashMap<>();
+        Map<String, Object> json = new HashMap<>();
         json.put("user_id", info.getUser_id());
         json.put("user_name", info.getUser_name());
         json.put("email_id", info.getEmail_id());
         json.put("email_domain", info.getEmail_domain());
+        json.put("is_admin", info.getIs_admin());
         return json;
     }
 
@@ -60,14 +61,9 @@ public class UserController {
     @ApiOperation(value = "회원가입", response = String.class)
     @PostMapping("/join")
     public String join(@RequestBody User user) {
-        try {
-            log.debug(user.getUser_name());
-            userService.joinMember(user);
-            return "success";
-        }catch (DuplicateKeyException e){
-            e.printStackTrace();
-            return "failed";
-        }
+        log.debug(user.getUser_name());
+        userService.joinMember(user);
+        return "success";
     }
 
     //아이디 저장여부는 saveId에 담기(저장일 경우 "ok")
@@ -116,7 +112,7 @@ public class UserController {
         return "인증번호 전송 완료";
     }
 
-    @ApiOperation(value = "인증 번호를 활용한 아이디 찾기", response = User.class)
+    @ApiOperation(value = "인증 번호를 활용한 아이디 찾기", response = Map.class)
     @PostMapping("/find")
     public Map<String, String> findUserId(@RequestBody User user) {
         User tmp = userService.findUserId(user);
