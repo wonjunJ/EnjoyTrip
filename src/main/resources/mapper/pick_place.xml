@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ssafy.enjoytrip.repository.PickPlaceRepository">
+
+    <resultMap id="pickPlaceMap" type="pickPlace">
+        <result column="pick_place_id" property="pickPlaceId"/>
+        <result column="latitude" property="latitude"/>
+        <result column="longitude" property="longitude"/>
+        <result column="location" property="location"/>
+        <result column="memo" property="memo"/>
+    </resultMap>
+
+    <insert id="addPickPlace" parameterType="pickPlace">
+        INSERT INTO pick_place(latitude, longitude, location, memo)
+        VALUES(#{latitude},#{longitude},#{location},#{memo})
+        <selectKey resultType="int" keyProperty="pickPlaceId" order="AFTER">
+            SELECT last_insert_id()
+        </selectKey>
+    </insert>
+
+    <insert id="connectUserAndPick" parameterType="map">
+        INSERT INTO user_pick(pick_place_id, user_id)
+        VALUES(#{pickPlaceId}, #{userId})
+    </insert>
+
+    <select id="checkValidUser" parameterType="map" resultType="int">
+        select count(*) from user_pick
+        WHERE pick_place_id = #{pickPlaceId} and user_id = #{userId}
+    </select>
+
+    <select id="checkExistPick" parameterType="int" resultType="int">
+        select count(*) from pick_place
+        WHERE pick_place_id = #{pickPlaceId}
+    </select>
+
+    <delete id="deletePickPlace" parameterType="int">
+        delete from pick_place
+        WHERE pick_place_id = #{pickPlaceId}
+    </delete>
+
+    <update id="modifyPickPlaceMemo" parameterType="changePickPlaceMemoRequest">
+        update pick_place
+        set memo = #{memo}
+        where pick_place_id = #{pickPlaceId}
+    </update>
+
+    <select id="getOnePickPlace" parameterType="int" resultMap="pickPlaceMap">
+        select pick_place_id, latitude, longitude, location, memo
+        from pick_place
+        where pick_place_id = #{pickPlaceId}
+    </select>
+
+    <select id="getUsersPickPlace" parameterType="String" resultMap="pickPlaceMap">
+        select pick_place_id, latitude, longitude, location, memo
+        from pick_place
+        join user_pick using(pick_place_id)
+        where user_id = #{userId}
+    </select>
+</mapper>
