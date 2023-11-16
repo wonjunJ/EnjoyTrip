@@ -26,17 +26,18 @@ import java.io.IOException;
 import java.util.Arrays;
 import java.util.List;
 
-//@RequiredArgsConstructor
 @Component
 @RequiredArgsConstructor
 public class JwtFilter extends OncePerRequestFilter {
 
-    @Value("${jwt.token.secret}")
-    private String key;
+//    @Value("${jwt.token.secret}")
+//    private String key;
 
+    private final JWTUtil jwtUtil;
     private final RedisTemplate<Object, Object> redisTemplate;
     private final UserService userService;
 
+    //먼저 여기로 요청이 들어온 후에 SecurityConfig에 있는 권한 정보를 확인하러 간다.
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
         final String authorization = request.getHeader(HttpHeaders.AUTHORIZATION);
@@ -49,7 +50,7 @@ public class JwtFilter extends OncePerRequestFilter {
         }
         String token = authorization.split(" ")[1];
         //System.out.println(token);
-        if(JWTUtil.isExpired(token, key)){
+        if(jwtUtil.isExpired(token)){
             filterChain.doFilter(request, response);
             return;
             //throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
@@ -57,7 +58,7 @@ public class JwtFilter extends OncePerRequestFilter {
 
         String isLogout = (String) redisTemplate.opsForValue().get(token);
         if (isLogout == null || !isLogout.equals("logout")){ //로그아웃이 되지 않았다.
-            UserDetails userDetails = userService.loadUserByUsername(JWTUtil.getUserId(token, key));
+            UserDetails userDetails = userService.loadUserByUsername(jwtUtil.getUserId(token));
 
             //System.out.println(userId);
             UsernamePasswordAuthenticationToken authenticationToken =

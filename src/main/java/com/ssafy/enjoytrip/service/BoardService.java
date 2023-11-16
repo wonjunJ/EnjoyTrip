@@ -4,6 +4,8 @@ import com.ssafy.enjoytrip.dto.Board;
 import com.ssafy.enjoytrip.dto.FileInfo;
 import com.ssafy.enjoytrip.dto.Paging;
 import com.ssafy.enjoytrip.repository.BoardRepository;
+import com.ssafy.enjoytrip.type.ReferenceType;
+import com.ssafy.enjoytrip.utils.FileStoreUtil;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -29,20 +31,24 @@ public class BoardService {
     private String uploadFilePath;
 
     private final BoardRepository boardRepository;
+    private final FileStoreUtil fileStoreUtil;
+
     @Transactional
-    public void writeArticle(Board boardDto) {
+    public void writeArticle(Board boardDto, MultipartFile[] files) {
         boardRepository.writeArticle(boardDto);
-        List<FileInfo> files = boardDto.getFileInfos();
-        if(files != null && !files.isEmpty()){
-            boardRepository.registerFile(boardDto);
-        }
+        List<MultipartFile> flist = Arrays.asList(files);
+        List<FileInfo> fileInfos = fileStoreUtil.storeFiles(flist, boardDto.getArticle_no(), ReferenceType.BOARD);
+        boardDto.setFileInfos(fileInfos);
+//        if(files != null && !files.isEmpty()){
+//            boardRepository.registerFile(boardDto);
+//        }
     }
 
     public void saveFile(Board boardDto, MultipartFile[] files) throws IOException {
         String today = new SimpleDateFormat("yyMMdd").format(new Date());
         String saveFolder = uploadPath + File.separator + today;
         //logger.debug("저장 폴더 : {}", saveFolder);
-        File folder = new File(saveFolder);
+        File folder = new File(saveFolder); //이 경로에 해당하는 파일 객체를 만든다.
         if (!folder.exists())
             folder.mkdirs();
         List<FileInfo> fileInfos = new ArrayList<FileInfo>();
