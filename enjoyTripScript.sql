@@ -39,8 +39,8 @@ CREATE TABLE IF NOT EXISTS `enjoytrip`.`members` (
 -- Table `enjoytrip`.`board`
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `enjoytrip`.`board` (
-    `article_no` INT NOT NULL AUTO_INCREMENT,
-    `user_id` VARCHAR(16) NULL DEFAULT NULL,
+                                                   `article_no` INT NOT NULL AUTO_INCREMENT,
+                                                   `user_id` VARCHAR(16) NULL DEFAULT NULL,
     `subject` VARCHAR(100) NULL DEFAULT NULL,
     `content` VARCHAR(2000) NULL DEFAULT NULL,
     `hit` INT NULL DEFAULT '0',
@@ -60,8 +60,8 @@ CREATE TABLE IF NOT EXISTS `enjoytrip`.`board` (
 -- Table `enjoytrip`.`file_info`
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `enjoytrip`.`file_info` (
-    `file_info_id` INT NOT NULL AUTO_INCREMENT,
-    `save_folder` VARCHAR(45) NOT NULL,
+                                                       `file_info_id` INT NOT NULL AUTO_INCREMENT,
+                                                       `save_folder` VARCHAR(45) NOT NULL,
     `original_file` VARCHAR(50) NOT NULL,
     `save_file` VARCHAR(50) NOT NULL,
     PRIMARY KEY (`file_info_id`))
@@ -133,6 +133,21 @@ CREATE TABLE IF NOT EXISTS `enjoytrip`.`newsinfo` (
 
 
 -- -----------------------------------------------------
+-- Table `enjoytrip`.`pick_place`
+-- -----------------------------------------------------
+CREATE TABLE IF NOT EXISTS `enjoytrip`.`pick_place` (
+                                                        `pick_place_id` INT NOT NULL AUTO_INCREMENT,
+                                                        `latitude` DECIMAL(11,7) NOT NULL,
+    `longitude` DECIMAL(11,7) NOT NULL,
+    `location` VARCHAR(50) NOT NULL,
+    `memo` TEXT NULL DEFAULT NULL,
+    PRIMARY KEY (`pick_place_id`))
+    ENGINE = InnoDB
+    DEFAULT CHARACTER SET = utf8mb4
+    COLLATE = utf8mb4_0900_ai_ci;
+
+
+-- -----------------------------------------------------
 -- Table `enjoytrip`.`trip_plan`
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `enjoytrip`.`trip_plan` (
@@ -144,7 +159,7 @@ CREATE TABLE IF NOT EXISTS `enjoytrip`.`trip_plan` (
     `represent_location` VARCHAR(50) NULL DEFAULT NULL,
     PRIMARY KEY (`trip_plan_id`))
     ENGINE = InnoDB
-    AUTO_INCREMENT = 11
+    AUTO_INCREMENT = 22
     DEFAULT CHARACTER SET = utf8mb4
     COLLATE = utf8mb4_0900_ai_ci;
 
@@ -166,7 +181,7 @@ CREATE TABLE IF NOT EXISTS `enjoytrip`.`trip_detail` (
     REFERENCES `enjoytrip`.`trip_plan` (`trip_plan_id`)
     ON DELETE CASCADE)
     ENGINE = InnoDB
-    AUTO_INCREMENT = 7
+    AUTO_INCREMENT = 30
     DEFAULT CHARACTER SET = utf8mb4
     COLLATE = utf8mb4_0900_ai_ci;
 
@@ -184,6 +199,27 @@ CREATE TABLE IF NOT EXISTS `enjoytrip`.`trip_member` (
     REFERENCES `enjoytrip`.`trip_plan` (`trip_plan_id`)
     ON DELETE CASCADE,
     CONSTRAINT `fk_user_trip_member`
+    FOREIGN KEY (`user_id`)
+    REFERENCES `enjoytrip`.`members` (`user_id`)
+    ON DELETE CASCADE)
+    ENGINE = InnoDB
+    DEFAULT CHARACTER SET = utf8mb4
+    COLLATE = utf8mb4_0900_ai_ci;
+
+
+-- -----------------------------------------------------
+-- Table `enjoytrip`.`user_pick`
+-- -----------------------------------------------------
+CREATE TABLE IF NOT EXISTS `enjoytrip`.`user_pick` (
+                                                       `pick_place_id` INT NOT NULL,
+                                                       `user_id` VARCHAR(16) NOT NULL,
+    PRIMARY KEY (`pick_place_id`, `user_id`),
+    INDEX `user_id` (`user_id` ASC) VISIBLE,
+    CONSTRAINT `user_pick_ibfk_1`
+    FOREIGN KEY (`pick_place_id`)
+    REFERENCES `enjoytrip`.`pick_place` (`pick_place_id`)
+    ON DELETE CASCADE,
+    CONSTRAINT `user_pick_ibfk_2`
     FOREIGN KEY (`user_id`)
     REFERENCES `enjoytrip`.`members` (`user_id`)
     ON DELETE CASCADE)
