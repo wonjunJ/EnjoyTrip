@@ -4,6 +4,7 @@ import com.ssafy.enjoytrip.dto.TripDetail;
 import com.ssafy.enjoytrip.dto.User;
 import com.ssafy.enjoytrip.dto.TripPlan;
 import com.ssafy.enjoytrip.dto.request.ChangeDetailOrderRequest;
+import com.ssafy.enjoytrip.dto.response.TripPlanTotalInfo;
 import com.ssafy.enjoytrip.service.TripPlanService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -27,6 +28,16 @@ public class TripPlanController {
     @GetMapping("")
     public List<TripPlan> getUsersPlan(@AuthenticationPrincipal User user){
         return tripPlanService.getUsersPlan(user);
+    }
+
+    @GetMapping("/info")
+    public TripPlanTotalInfo getPlanInfo(@AuthenticationPrincipal User user, @RequestParam Integer planId){
+        return tripPlanService.getTripPlanInfo(user, planId);
+    }
+
+    @DeleteMapping("")
+    public TripPlan deletePlan(@AuthenticationPrincipal User user, @RequestBody TripPlan tripPlan){
+        return tripPlanService.deleteTripPlan(user, tripPlan);
     }
 
     @PostMapping("/detail")

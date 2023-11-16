@@ -2,8 +2,11 @@ package com.ssafy.enjoytrip.tour_plan;
 
 import com.ssafy.enjoytrip.ApiTest;
 import com.ssafy.enjoytrip.dto.TripDetail;
+import com.ssafy.enjoytrip.dto.TripPlan;
+import com.ssafy.enjoytrip.dto.User;
 import com.ssafy.enjoytrip.dto.request.UserLoginRequest;
 import com.ssafy.enjoytrip.repository.TripPlanRepository;
+import com.ssafy.enjoytrip.repository.UserRepository;
 import com.ssafy.enjoytrip.user.UserSteps;
 import io.restassured.path.json.JsonPath;
 import io.restassured.response.ExtractableResponse;
@@ -24,6 +27,9 @@ public class TripPlanTest extends ApiTest {
 
     @Autowired
     private TripPlanRepository tripPlanRepository;
+
+    @Autowired
+    private UserRepository userRepository;
 
     @Test
     void 최초_여행계획_등록_성공_200(){
@@ -146,6 +152,55 @@ public class TripPlanTest extends ApiTest {
         List<TripDetail> tourDetail = tripPlanRepository.getTripDetail(tripPlanId);
         assertThat(tourDetail.size()).isEqualTo(2);
         assertThat(tourDetail.get(1).getTripOrder()).isEqualTo(2);
+    }
+
+    @Test
+    void 지정_플랜_삭제_성공_200(){
+        String token = 로그인_토큰요청();
+        Integer tripPlanId = 최초_여행계획_등록(token);
+        추가_여행상세계획_등록(token, tripPlanId);
+
+        User user = userRepository.findByUserId(UserSteps.USER_ID);
+        List<TripPlan> beforePlan = tripPlanRepository.getUsersPlan(user);
+        TripPlan targetPlan = beforePlan.get(beforePlan.size() - 1);
+
+        given()
+                .contentType(MediaType.APPLICATION_JSON_VALUE)
+                .header(HEADER_AUTH, token)
+                .body(targetPlan)
+                .when()
+                .delete("/plan")
+                .then()
+                .assertThat()
+                .statusCode(HttpStatus.OK.value())
+                .log().all().extract();
+
+        List<TripPlan> afterPlan = tripPlanRepository.getUsersPlan(user);
+        assertThat(afterPlan.contains(targetPlan)).isFalse();
+
+        List<TripDetail> afterPlanDetail = tripPlanRepository.getTripDetailList(tripPlanId);
+        assertThat(afterPlanDetail.size()).isEqualTo(0);
+    }
+
+    @Test
+    void 여행_계획_정보_조회_성공_200(){
+        String token = 로그인_토큰요청();
+        Integer tripPlanId = 최초_여행계획_등록(token);
+        추가_여행상세계획_등록(token, tripPlanId);
+
+        ExtractableResponse<Response> response = given()
+                .header(HEADER_AUTH, token)
+                .param("planId", tripPlanId)
+                .when()
+                .get("/plan/info")
+                .then()
+                .assertThat()
+                .statusCode(HttpStatus.OK.value())
+                .log().all().extract();
+
+        JsonPath jsonPath = response.jsonPath();
+        assertThat(jsonPath.getInt("tripPlanId")).isEqualTo(tripPlanId);
+        assertThat(jsonPath.getList("tripDetailList").size()).isEqualTo(2);
     }
 
     String 로그인_토큰요청() {

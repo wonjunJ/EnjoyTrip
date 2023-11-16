@@ -1,12 +1,8 @@
 package com.ssafy.enjoytrip.repository;
 
-import com.ssafy.enjoytrip.dto.TripDetail;
-import com.ssafy.enjoytrip.dto.TripMember;
-import com.ssafy.enjoytrip.dto.TripPlan;
-import com.ssafy.enjoytrip.dto.User;
+import com.ssafy.enjoytrip.dto.*;
 import org.apache.ibatis.annotations.Mapper;
 
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -15,7 +11,12 @@ public interface TripPlanRepository {
     int registerTourPlan(TripPlan request);
     int connectTourMember(TripMember tripInfo);
 
+    int checkPlanExist(Integer tripPlanId);
+    List<TripPlanInfo> getTripInfoList(Integer tripPlanId);
+
     List<TripPlan> getUsersPlan(User user);
+
+    int deleteTripPlan(Integer tripPlanId);
 
     int checkValidUser(Map<String, Object> checkMap);
 
@@ -23,13 +24,15 @@ public interface TripPlanRepository {
 
     int registerTripDetail(TripDetail detail);
 
-    List<TripDetail> getTripDetail(int tripPlanId);
+    List<TripDetail> getTripDetail(Integer tripPlanId);
 
     int switchTwoDetailOrder(Map<String, Integer> twoDetailIdMap);
-    List<TripDetail> getTripDetailList(Map<String, Integer> twoDetailIdMap);
+    List<TripDetail> getChangedTripDetailList(Map<String, Integer> twoDetailIdMap);
 
-    int deleteTripDetail(int tripDetailId);
+    List<TripDetail> getTripDetailList(Integer tripPlanId);
+
+    int deleteTripDetail(Integer tripDetailId);
 
     int initReorderTripDetail();
-    int reorderTripDetail(int tripPlanId);
+    int reorderTripDetail(Integer tripPlanId);
 }
