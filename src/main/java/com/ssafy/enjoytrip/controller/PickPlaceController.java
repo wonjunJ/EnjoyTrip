@@ -9,6 +9,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
+import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
@@ -16,6 +17,11 @@ import javax.validation.Valid;
 public class PickPlaceController {
 
     private final PickPlaceService pickPlaceService;
+
+    @GetMapping("")
+    public List<PickPlace> getUsersPickPlace(@AuthenticationPrincipal User user){
+        return pickPlaceService.getUsersPickPlace(user);
+    }
 
     @PostMapping("")
     public PickPlace addPickPlace(@AuthenticationPrincipal User user, @Valid @RequestBody PickPlace pickPlace){

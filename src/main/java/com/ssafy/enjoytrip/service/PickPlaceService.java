@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 @Service
@@ -19,11 +20,16 @@ public class PickPlaceService {
 
     private final PickPlaceRepository pickPlaceRepository;
 
+
     @Transactional
     public PickPlace addPickPlace(User user, PickPlace pickPlace){
         pickPlaceRepository.addPickPlace(pickPlace);
         pickPlaceRepository.connectUserAndPick(infoMap(user, pickPlace.getPickPlaceId()));
         return pickPlace;
+    }
+
+    public List<PickPlace> getUsersPickPlace(User user) {
+        return pickPlaceRepository.getUsersPickPlace(user.getUser_id());
     }
 
     public PickPlace modifyPickPlaceMemo(User user, ChangePickPlaceMemoRequest request){
