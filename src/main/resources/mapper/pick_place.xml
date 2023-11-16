@@ -3,6 +3,15 @@
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
 <mapper namespace="com.ssafy.enjoytrip.repository.PickPlaceRepository">
+
+    <resultMap id="pickPlaceMap" type="pickPlace">
+        <result column="pick_place_id" property="pickPlaceId"/>
+        <result column="latitude" property="latitude"/>
+        <result column="longitude" property="longitude"/>
+        <result column="location" property="location"/>
+        <result column="memo" property="memo"/>
+    </resultMap>
+
     <insert id="addPickPlace" parameterType="pickPlace">
         INSERT INTO pick_place(latitude, longitude, location, memo)
         VALUES(#{latitude},#{longitude},#{location},#{memo})
@@ -31,5 +40,16 @@
         WHERE pick_place_id = #{pickPlaceId}
     </delete>
 
+    <update id="modifyPickPlaceMemo" parameterType="changePickPlaceMemoRequest">
+        update pick_place
+        set memo = #{memo}
+        where pick_place_id = #{pickPlaceId}
+    </update>
+
+    <select id="getOnePickPlace" parameterType="int" resultMap="pickPlaceMap">
+        select pick_place_id, latitude, longitude, location, memo
+        from pick_place
+        where pick_place_id = #{pickPlaceId}
+    </select>
 
 </mapper>
