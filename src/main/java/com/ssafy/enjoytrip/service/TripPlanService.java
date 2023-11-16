@@ -49,6 +49,15 @@ public class TripPlanService {
         return tripPlanRepository.getUsersPlan(user);
     }
 
+    public TripPlan deleteTripPlan(User user, TripPlan tripPlan){
+        checkTripExists(tripPlan.getTripPlanId());
+        checkValidUser(user, tripPlan.getTripPlanId());
+
+        tripPlanRepository.deleteTripPlan(tripPlan.getTripPlanId());
+        tripPlan.setTripPlanId(0);
+        return tripPlan;
+    }
+
     @Transactional
     public TripDetail registerTripDetail(User user, TripDetail tripDetail){
         checkValidUser(user, tripDetail.getTripPlanId());
@@ -94,6 +103,13 @@ public class TripPlanService {
         checkMap.put("userId", user.getUser_id());
         checkMap.put("tripPlanId", tripPlanId);
         return checkMap;
+    }
+
+    private void checkTripExists(Integer tripPlanId){
+        boolean notExistPlan = tripPlanRepository.checkPlanExist(tripPlanId) == 0;
+        if(notExistPlan){
+            throw new TripPlanNotFoundException("해당 플랜이 존재하지 않습니다.");
+        }
     }
 
     private void checkValidUser(User user, Integer tripPlanId){

@@ -29,6 +29,11 @@ public class TripPlanController {
         return tripPlanService.getUsersPlan(user);
     }
 
+    @DeleteMapping("")
+    public TripPlan deletePlan(@AuthenticationPrincipal User user, @RequestBody TripPlan tripPlan){
+        return tripPlanService.deleteTripPlan(user, tripPlan);
+    }
+
     @PostMapping("/detail")
     public TripDetail makeTripDetail(@AuthenticationPrincipal User user, @RequestBody TripDetail tripDetail){
         return tripPlanService.registerTripDetail(user, tripDetail);
