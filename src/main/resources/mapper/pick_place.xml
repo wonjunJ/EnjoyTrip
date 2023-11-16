@@ -3,6 +3,17 @@
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
 <mapper namespace="com.ssafy.enjoytrip.repository.PickPlaceRepository">
+    <insert id="addPickPlace" parameterType="pickPlace">
+        INSERT INTO pick_place(latitude, longitude, location, memo)
+        VALUES(#{latitude},#{longitude},#{location},#{memo})
+        <selectKey resultType="int" keyProperty="pickPlaceId" order="AFTER">
+            SELECT last_insert_id()
+        </selectKey>
+    </insert>
 
+    <insert id="connectUserAndPick" parameterType="map">
+        INSERT INTO user_pick(pick_place_id, user_id)
+        VALUES(#{pickPlaceId}, #{userId})
+    </insert>
 
 </mapper>
