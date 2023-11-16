@@ -27,4 +27,9 @@ public interface TripPlanRepository {
 
     int switchTwoDetailOrder(Map<String, Integer> twoDetailIdMap);
     List<TripDetail> getTripDetailList(Map<String, Integer> twoDetailIdMap);
+
+    int deleteTripDetail(int tripDetailId);
+
+    int initReorderTripDetail();
+    int reorderTripDetail(int tripPlanId);
 }

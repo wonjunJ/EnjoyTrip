@@ -82,4 +82,20 @@
         from trip_detail
         where trip_detail_id IN (#{firstDetailId}, #{secondDetailId})
     </select>
+
+    <delete id="deleteTripDetail" parameterType="int">
+        delete from trip_detail
+        where trip_detail_id = #{tripDetailId}
+    </delete>
+
+    <update id="initReorderTripDetail">
+        SET @row_number = 0;
+    </update>
+
+    <update id="reorderTripDetail">
+        UPDATE trip_detail
+        SET trip_order = (@row_number := @row_number + 1)
+        WHERE trip_plan_id = #{tripPlanId}
+        ORDER BY trip_order;
+    </update>
 </mapper>
