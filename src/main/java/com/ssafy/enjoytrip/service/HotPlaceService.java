@@ -23,7 +23,7 @@ public class HotPlaceService {
         HotPlace hotPlace = convertHotPlace(request, user);
         hotPlaceRepository.registerHotPlace(hotPlace);
 
-        fileStoreUtil.storeFiles(request.getImageFiles(), hotPlace.getHotPlaceId(), ReferenceType.BOARD);
+        fileStoreUtil.storeFiles(request.getImageFiles(), hotPlace.getHotPlaceId(), ReferenceType.HOTPLACE);
         return hotPlace;
     }
 
