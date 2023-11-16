@@ -4,6 +4,7 @@ import com.ssafy.enjoytrip.dto.PickPlace;
 import com.ssafy.enjoytrip.dto.request.ChangePickPlaceMemoRequest;
 import org.apache.ibatis.annotations.Mapper;
 
+import java.util.List;
 import java.util.Map;
 
 @Mapper
@@ -20,4 +21,6 @@ public interface PickPlaceRepository {
     int modifyPickPlaceMemo(ChangePickPlaceMemoRequest request);
 
     PickPlace getOnePickPlace(int pickPlaceId);
+
+    List<PickPlace> getUsersPickPlace(String userId);
 }

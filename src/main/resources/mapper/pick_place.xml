@@ -52,4 +52,10 @@
         where pick_place_id = #{pickPlaceId}
     </select>
 
+    <select id="getUsersPickPlace" parameterType="String" resultMap="pickPlaceMap">
+        select pick_place_id, latitude, longitude, location, memo
+        from pick_place
+        join user_pick using(pick_place_id)
+        where user_id = #{userId}
+    </select>
 </mapper>
