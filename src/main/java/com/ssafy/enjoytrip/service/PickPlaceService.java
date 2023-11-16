@@ -2,18 +2,18 @@ package com.ssafy.enjoytrip.service;
 
 import com.ssafy.enjoytrip.dto.PickPlace;
 import com.ssafy.enjoytrip.dto.User;
+import com.ssafy.enjoytrip.exception.pickPlace.PickPlaceNotFoundException;
+import com.ssafy.enjoytrip.exception.user.UserNotQualifiedException;
 import com.ssafy.enjoytrip.repository.PickPlaceRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.bind.annotation.RequestMapping;
 
 import java.util.HashMap;
 import java.util.Map;
 
 @Service
 @RequiredArgsConstructor
-@RequestMapping("/pick")
 public class PickPlaceService {
 
     private final PickPlaceRepository pickPlaceRepository;
@@ -21,11 +21,37 @@ public class PickPlaceService {
     @Transactional
     public PickPlace addPickPlace(User user, PickPlace pickPlace){
         pickPlaceRepository.addPickPlace(pickPlace);
-        pickPlaceRepository.connectUserAndPick(connectMap(user, pickPlace.getPickPlaceId()));
+        pickPlaceRepository.connectUserAndPick(infoMap(user, pickPlace.getPickPlaceId()));
         return pickPlace;
     }
 
-    private Map<String, Object> connectMap(User user, Integer pickPlaceId){
+    @Transactional
+    public PickPlace deletePickPlace(User user, PickPlace pickPlace){
+        checkExistPick(pickPlace.getPickPlaceId());
+        checkValidUser(user, pickPlace.getPickPlaceId());
+
+        pickPlaceRepository.deletePickPlace(pickPlace.getPickPlaceId());
+        pickPlace.setPickPlaceId(0);
+        return pickPlace;
+    }
+
+    private void checkExistPick(Integer pickPlaceId){
+        boolean notExistPick = pickPlaceRepository.checkExistPick(pickPlaceId) == 0;
+
+        if(notExistPick){
+            throw new PickPlaceNotFoundException("해당되는 찜한 플레이스 기록이 없습니다.");
+        }
+    }
+
+    private void checkValidUser(User user, Integer pickPlaceId){
+        boolean notValidUser = pickPlaceRepository.checkValidUser(infoMap(user, pickPlaceId)) == 0;
+
+        if(notValidUser){
+            throw new UserNotQualifiedException("해당 유저가 찜한 장소가 아닙니다.");
+        }
+    }
+
+    private Map<String, Object> infoMap(User user, Integer pickPlaceId){
         Map<String, Object> connectMap = new HashMap<>();
         connectMap.put("userId", user.getUser_id());
         connectMap.put("pickPlaceId", pickPlaceId);
