@@ -1,17 +1,16 @@
 package com.ssafy.enjoytrip.service;
 
-import com.ssafy.enjoytrip.dto.TripDetail;
-import com.ssafy.enjoytrip.dto.TripMember;
-import com.ssafy.enjoytrip.dto.User;
-import com.ssafy.enjoytrip.dto.TripPlan;
+import com.ssafy.enjoytrip.dto.*;
 import com.ssafy.enjoytrip.dto.request.ChangeDetailOrderRequest;
-import com.ssafy.enjoytrip.dto.response.ChangeDetailOrderResult;
+import com.ssafy.enjoytrip.dto.response.TripPlanTotalInfo;
+import com.ssafy.enjoytrip.exception.tripInfo.TripPlanNotFoundException;
 import com.ssafy.enjoytrip.exception.user.UserNotQualifiedException;
 import com.ssafy.enjoytrip.repository.TripPlanRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -45,6 +44,13 @@ public class TripPlanService {
         return tripPlan;
     }
 
+    public TripPlanTotalInfo getTripPlanInfo(User user, Integer planId){
+        checkTripExists(planId);
+        checkValidUser(user, planId);
+        List<TripPlanInfo> tripInfoList = tripPlanRepository.getTripInfoList(planId);
+        return makePlanTotalInfo(tripInfoList);
+    }
+
     public List<TripPlan> getUsersPlan(User user){
         return tripPlanRepository.getUsersPlan(user);
     }
@@ -74,7 +80,7 @@ public class TripPlanService {
 
         Map<String, Integer> changeMap = changeOrderMap(request.getTripDetailIdA(), request.getTripDetailIdB());
         tripPlanRepository.switchTwoDetailOrder(changeMap);
-        return tripPlanRepository.getTripDetailList(changeMap);
+        return tripPlanRepository.getChangedTripDetailList(changeMap);
     }
 
     @Transactional
@@ -118,5 +124,30 @@ public class TripPlanService {
         if(notValidUser){
             throw new UserNotQualifiedException("해당 유저가 포함된 여행이 아닙니다.");
         }
+    }
+
+    private TripPlanTotalInfo makePlanTotalInfo(List<TripPlanInfo> infoList){
+        List<TripDetail> detailList = new ArrayList<>();
+        for(TripPlanInfo info : infoList){
+            TripDetail detail = TripDetail.builder()
+                    .tripDetailId(info.getTripDetailId())
+                    .tripOrder(info.getTripOrder())
+                    .latitude(info.getLatitude())
+                    .longitude(info.getLongitude())
+                    .location(info.getLocation())
+                    .tripPlanId(info.getTripPlanId())
+                    .build();
+
+            detailList.add(detail);
+        }
+        TripPlanInfo firstInfo = infoList.get(0);
+
+        return TripPlanTotalInfo.builder()
+                .tripPlanId(firstInfo.getTripPlanId())
+                .planTitle(firstInfo.getPlanTitle())
+                .content(firstInfo.getContent())
+                .tripDetailList(detailList)
+                .build();
+
     }
 }
