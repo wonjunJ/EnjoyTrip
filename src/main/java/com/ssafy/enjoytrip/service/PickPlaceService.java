@@ -2,6 +2,7 @@ package com.ssafy.enjoytrip.service;
 
 import com.ssafy.enjoytrip.dto.PickPlace;
 import com.ssafy.enjoytrip.dto.User;
+import com.ssafy.enjoytrip.dto.request.ChangePickPlaceMemoRequest;
 import com.ssafy.enjoytrip.exception.pickPlace.PickPlaceNotFoundException;
 import com.ssafy.enjoytrip.exception.user.UserNotQualifiedException;
 import com.ssafy.enjoytrip.repository.PickPlaceRepository;
@@ -23,6 +24,14 @@ public class PickPlaceService {
         pickPlaceRepository.addPickPlace(pickPlace);
         pickPlaceRepository.connectUserAndPick(infoMap(user, pickPlace.getPickPlaceId()));
         return pickPlace;
+    }
+
+    public PickPlace modifyPickPlaceMemo(User user, ChangePickPlaceMemoRequest request){
+        checkExistPick(request.getPickPlaceId());
+        checkValidUser(user, request.getPickPlaceId());
+
+        pickPlaceRepository.modifyPickPlaceMemo(request);
+        return pickPlaceRepository.getOnePickPlace(request.getPickPlaceId());
     }
 
     @Transactional

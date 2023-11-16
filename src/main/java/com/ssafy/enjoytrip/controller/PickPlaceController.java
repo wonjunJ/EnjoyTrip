@@ -2,6 +2,7 @@ package com.ssafy.enjoytrip.controller;
 
 import com.ssafy.enjoytrip.dto.PickPlace;
 import com.ssafy.enjoytrip.dto.User;
+import com.ssafy.enjoytrip.dto.request.ChangePickPlaceMemoRequest;
 import com.ssafy.enjoytrip.service.PickPlaceService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -19,6 +20,11 @@ public class PickPlaceController {
     @PostMapping("")
     public PickPlace addPickPlace(@AuthenticationPrincipal User user, @Valid @RequestBody PickPlace pickPlace){
         return pickPlaceService.addPickPlace(user, pickPlace);
+    }
+
+    @PatchMapping("")
+    public PickPlace modifyPickPlaceMemo(@AuthenticationPrincipal User user, @RequestBody ChangePickPlaceMemoRequest request){
+        return pickPlaceService.modifyPickPlaceMemo(user, request);
     }
 
     @DeleteMapping("")
