@@ -26,7 +26,10 @@
         WHERE pick_place_id = #{pickPlaceId}
     </select>
 
-
+    <delete id="deletePickPlace" parameterType="int">
+        delete from pick_place
+        WHERE pick_place_id = #{pickPlaceId}
+    </delete>
 
 
 </mapper>

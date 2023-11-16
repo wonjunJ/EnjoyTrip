@@ -14,5 +14,5 @@ public interface PickPlaceRepository {
 
     int checkExistPick(int placePickId);
 
-
+    int deletePickPlace(int placePickId);
 }
