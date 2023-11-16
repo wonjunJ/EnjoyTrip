@@ -87,6 +87,24 @@ public class PickPlaceTest extends ApiTest {
         assertThat(changedPickPlace.getMemo()).isEqualTo(changeMemo);
     }
 
+    @Test
+    void 유저_장소_찜하기_찜한내용_가져오기_성공_200(){
+        String token = 로그인_토큰요청();
+        유저_장소_찜하기_추가(token);
+
+        ExtractableResponse<Response> response = given()
+                .header(HEADER_AUTH, token)
+                .when()
+                .get("/pick")
+                .then()
+                .assertThat()
+                .statusCode(HttpStatus.OK.value())
+                .log().all().extract();
+
+        JsonPath jsonPath = response.jsonPath();
+        assertThat(jsonPath.getList("").size()).isGreaterThan(0);
+    }
+
     String 로그인_토큰요청() {
 
         UserLoginRequest request = UserSteps.로그인_요청정보_생성();
