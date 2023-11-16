@@ -182,6 +182,27 @@ public class TripPlanTest extends ApiTest {
         assertThat(afterPlanDetail.size()).isEqualTo(0);
     }
 
+    @Test
+    void 여행_계획_정보_조회_성공_200(){
+        String token = 로그인_토큰요청();
+        Integer tripPlanId = 최초_여행계획_등록(token);
+        추가_여행상세계획_등록(token, tripPlanId);
+
+        ExtractableResponse<Response> response = given()
+                .header(HEADER_AUTH, token)
+                .param("planId", tripPlanId)
+                .when()
+                .get("/plan/info")
+                .then()
+                .assertThat()
+                .statusCode(HttpStatus.OK.value())
+                .log().all().extract();
+
+        JsonPath jsonPath = response.jsonPath();
+        assertThat(jsonPath.getInt("tripPlanId")).isEqualTo(tripPlanId);
+        assertThat(jsonPath.getList("tripDetailList").size()).isEqualTo(2);
+    }
+
     String 로그인_토큰요청() {
 
         UserLoginRequest request = UserSteps.로그인_요청정보_생성();
