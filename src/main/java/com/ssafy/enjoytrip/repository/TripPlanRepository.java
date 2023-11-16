@@ -17,6 +17,8 @@ public interface TripPlanRepository {
 
     List<TripPlan> getUsersPlan(User user);
 
+    int deleteTripPlan(int tripPlanId);
+
     int checkValidUser(Map<String, Object> checkMap);
 
     int getLastTripDetailOrder(TripDetail detail);

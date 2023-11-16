@@ -42,6 +42,11 @@
         where user_id = #{user_id}
     </select>
 
+    <delete id="deleteTripPlan" parameterType="int">
+        delete from trip_plan
+        where trip_plan_id = #{tripPlanId}
+    </delete>
+
     <insert id="registerTripDetail" parameterType="tripDetail">
 
         insert into trip_detail(trip_order, latitude, longitude, location, trip_plan_id)
