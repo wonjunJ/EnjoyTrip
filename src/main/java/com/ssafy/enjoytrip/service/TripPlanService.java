@@ -68,6 +68,20 @@ public class TripPlanService {
         return tripPlanRepository.getTripDetailList(changeMap);
     }
 
+    @Transactional
+    public List<TripDetail> deleteDetail(User user, TripDetail tripDetail){
+        checkValidUser(user, tripDetail.getTripPlanId());
+
+        tripPlanRepository.deleteTripDetail(tripDetail.getTripDetailId());
+        return reorderTripDetail(tripDetail.getTripPlanId());
+    }
+
+    private List<TripDetail> reorderTripDetail(Integer tripPlanId){
+        tripPlanRepository.initReorderTripDetail();
+        tripPlanRepository.reorderTripDetail(tripPlanId);
+        return tripPlanRepository.getTripDetail(tripPlanId);
+    }
+
     private Map<String, Integer> changeOrderMap(Integer firstDetailId, Integer secondDetailId){
         Map<String, Integer> changeMap = new HashMap<>();
         changeMap.put("firstDetailId", firstDetailId);

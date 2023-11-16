@@ -38,4 +38,9 @@ public class TripPlanController {
     public List<TripDetail> changeDetailOrder(@AuthenticationPrincipal User user, @RequestBody ChangeDetailOrderRequest request){
         return tripPlanService.changeDetailOrder(user, request);
     }
+
+    @DeleteMapping("/detail")
+    public List<TripDetail> deleteUserPlan(@AuthenticationPrincipal User user, @RequestBody TripDetail detail){
+        return tripPlanService.deleteDetail(user, detail);
+    }
 }
