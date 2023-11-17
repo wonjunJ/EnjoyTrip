@@ -24,38 +24,4 @@ public class HotPlaceSteps {
     static final String content = "문학야구장!! " +
             "시야가 탁 트이고 여러가지 간식도 챙겨먹을 수 있는 곳. 주변에 인천바다와도 가까워서" +
             "하루 코스로 좋을 것 같아요.";
-
-    static final String imageFileControlName = "imageFiles";
-
-    public static List<MultiPartSpecification> 핫플레이스_이미지_파일정보_생성(){
-        try{
-            String fileFullName = "image.png";
-            File file = new File(System.getProperty("java.io.tmpdir"), fileFullName);
-
-            BufferedImage image = new BufferedImage(200,200, BufferedImage.TYPE_INT_ARGB);
-            ImageIO.write(image,"png",file);
-
-            return createMultipartFileList(file);
-        }catch(IOException e){
-            e.printStackTrace();
-            return null;
-        }
-    }
-
-    private static List<MultiPartSpecification> createMultipartFileList(File file) throws IOException {
-        DiskFileItem fileItem = new DiskFileItem("file", "application/octet-stream", false, file.getName(), (int) file.length() , file.getParentFile());
-        fileItem.getOutputStream().write(Files.readAllBytes(file.toPath()));
-
-        List<MultipartFile> multipartFiles = Arrays.asList(new CommonsMultipartFile(fileItem));
-        MultiPartSpecification[] specifications = new MultiPartSpecification[multipartFiles.size()];
-        for(int i = 0; i < multipartFiles.size(); i++){
-            MultipartFile multipartFile = multipartFiles.get(i);
-            specifications[i] = new MultiPartSpecBuilder(multipartFile.getBytes())
-                    .controlName(imageFileControlName)
-                    .fileName(multipartFile.getOriginalFilename())
-                    .mimeType(multipartFile.getContentType())
-                    .build();
-        }
-        return Arrays.asList(specifications);
-    }
 }
