@@ -2,6 +2,7 @@ package com.ssafy.enjoytrip.controller;
 
 import com.ssafy.enjoytrip.dto.Comment;
 import com.ssafy.enjoytrip.dto.User;
+import com.ssafy.enjoytrip.dto.request.DeleteCommentRequest;
 import com.ssafy.enjoytrip.service.CommentService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -32,8 +33,8 @@ public class CommentController {
     }
 
     @DeleteMapping("")
-    public Comment deleteComment(@AuthenticationPrincipal User user, @RequestBody Comment comment){
-        return commentService.deleteComment(user, comment);
+    public Comment deleteComment(@AuthenticationPrincipal User user, @RequestBody DeleteCommentRequest request){
+        return commentService.deleteComment(user, request);
     }
 
 }

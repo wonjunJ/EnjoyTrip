@@ -2,6 +2,7 @@ package com.ssafy.enjoytrip.service;
 
 import com.ssafy.enjoytrip.dto.Comment;
 import com.ssafy.enjoytrip.dto.User;
+import com.ssafy.enjoytrip.dto.request.DeleteCommentRequest;
 import com.ssafy.enjoytrip.exception.comment.CommentNotFoundException;
 import com.ssafy.enjoytrip.exception.user.UserNotQualifiedException;
 import com.ssafy.enjoytrip.repository.CommentRepository;
@@ -37,14 +38,14 @@ public class CommentService {
         return commentRepository.getOneComment(comment.getCommentId());
     }
 
-    public Comment deleteComment(User user, Comment comment) {
-        checkExistComment(comment.getCommentId());
-        checkValidUser(user, comment.getCommentLike());
+    public Comment deleteComment(User user, DeleteCommentRequest request) {
+        checkExistComment(request.getCommentId());
+        checkValidUser(user, request.getCommentId());
 
-        commentRepository.deleteComment(comment);
-        comment.setCommentId(0);
-
-        return comment;
+        Comment targetComment = commentRepository.getOneComment(request.getCommentId());
+        commentRepository.deleteComment(targetComment);
+        targetComment.setCommentId(0);
+        return targetComment;
     }
 
     public void checkValidUser(User user, Integer commentId){
