@@ -27,7 +27,7 @@ public class CommonSteps {
                 .build();
     }
 
-    public static List<MultiPartSpecification> 이미지_파일정보_생성(){
+    public static List<MultiPartSpecification> 이미지_파일정보_생성(String imageFileControlName){
         try{
             String fileFullName = "image.png";
             File file = new File(System.getProperty("java.io.tmpdir"), fileFullName);
@@ -35,14 +35,14 @@ public class CommonSteps {
             BufferedImage image = new BufferedImage(200,200, BufferedImage.TYPE_INT_ARGB);
             ImageIO.write(image,"png",file);
 
-            return createMultipartFileList(file);
+            return createMultipartFileList(file, imageFileControlName);
         }catch(IOException e){
             e.printStackTrace();
             return null;
         }
     }
 
-    private static List<MultiPartSpecification> createMultipartFileList(File file) throws IOException {
+    private static List<MultiPartSpecification> createMultipartFileList(File file, String imageFileControlName) throws IOException {
         DiskFileItem fileItem = new DiskFileItem("file", "application/octet-stream", false, file.getName(), (int) file.length() , file.getParentFile());
         fileItem.getOutputStream().write(Files.readAllBytes(file.toPath()));
 

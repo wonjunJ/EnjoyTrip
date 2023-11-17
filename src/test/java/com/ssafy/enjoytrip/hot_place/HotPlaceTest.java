@@ -34,7 +34,7 @@ public class HotPlaceTest extends ApiTest {
                 .multiPart(CommonSteps.multipartText("placeType", placeType))
                 .multiPart(CommonSteps.multipartText("content", content));
 
-        List<MultiPartSpecification> multiPartSpecificationList = CommonSteps.이미지_파일정보_생성();
+        List<MultiPartSpecification> multiPartSpecificationList = CommonSteps.이미지_파일정보_생성("imageFiles");
 
         for(MultiPartSpecification specification : multiPartSpecificationList){
             request = request.multiPart(specification);
