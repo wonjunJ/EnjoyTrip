@@ -14,7 +14,7 @@ public class Comment {
 
     private String userId;
 
-    private String articleNo;
+    private Integer articleNo;
 
     @Builder.Default
     private int commentLike = 0;
