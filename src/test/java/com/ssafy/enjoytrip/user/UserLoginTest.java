@@ -25,7 +25,7 @@ public class UserLoginTest extends ApiTest {
                 .log().all().extract();
     }
 
-    String 로그인_토큰요청() {
+    public static String 로그인_토큰요청() {
 
         UserLoginRequest request = UserSteps.로그인_요청정보_생성();
 
@@ -55,5 +55,4 @@ public class UserLoginTest extends ApiTest {
                 .statusCode(HttpStatus.OK.value())
                 .log().all().extract();
     }
-
 }
