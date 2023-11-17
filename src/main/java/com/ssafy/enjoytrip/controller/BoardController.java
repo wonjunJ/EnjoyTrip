@@ -54,9 +54,9 @@ public class BoardController {
 
     @ApiOperation(value = "상세 글 정보를 반환합니다.", response = Board.class)
     @GetMapping("/view/{articleNo}")
-    public Board view(@PathVariable("articleNo") int articleNo) {
+    public Board view(@PathVariable("articleNo") int articleNo, @AuthenticationPrincipal User user) {
         //logger.debug("view articleNo : {}", articleNo);
-        return boardService.getArticle(articleNo);
+        return boardService.getArticle(articleNo, user.getUser_id());
     }
 
     @ApiOperation(value = "좋아요를 클릭합니다.", response = String.class)

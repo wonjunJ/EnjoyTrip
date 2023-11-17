@@ -5,7 +5,6 @@ import com.ssafy.enjoytrip.dto.BoardLike;
 import com.ssafy.enjoytrip.dto.FileInfo;
 import org.apache.ibatis.annotations.Mapper;
 
-import java.sql.SQLException;
 import java.util.List;
 import java.util.Map;
 
@@ -16,7 +15,7 @@ public interface BoardRepository {
     public void registerFile(Board board);
     List<Board> listArticle(Map<String, Object> param);
     public int getTotalArticleCount(Map<String, Object> param);
-    public Board getArticle(int articleNo);
+    public Board getArticle(Map<String, Object> param);
     public void updateHit(int articleNo);
     public String getBoardWriter(int articleNo);
     public int isClickLike(BoardLike boardLike);

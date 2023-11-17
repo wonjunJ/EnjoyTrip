@@ -12,6 +12,7 @@
 		<result column="content" property="content"/>
 		<result column="hit" property="hit"/>
 		<result column="register_time" property="register_time"/>
+		<!-- column은 sql문에서 받아온 컬럼값 property는 dto객체에서의 속성값 -->
 		<result column="is_like" property="isLike"/>
 	</resultMap>
 	
@@ -72,8 +73,9 @@
 	</select>
 
 	<!-- ===================================================================================== -->
-	<select id="getArticle" parameterType="int" resultMap="viewArticle">
-		select b.article_no, b.user_id, b.subject, b.content, b.hit, b.register_time, b.likes, m.user_name
+	<select id="getArticle" parameterType="map" resultMap="viewArticle">
+		select b.article_no, b.user_id, b.subject, b.content, b.hit, b.register_time, b.likes, m.user_name,
+			   ifnull((select l.is_done from board_like l where l.article_no = b.article_no and l.user_id = #{userId}), 0) as is_like
 		from board b join members m
 		on b.user_id = m.user_id
 		where b.article_no = #{articleNo}

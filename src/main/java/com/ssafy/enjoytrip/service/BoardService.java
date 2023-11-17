@@ -117,8 +117,11 @@ public class BoardService {
     }
 
     @Transactional
-    public Board getArticle(int articleNo) {
-        Board article = boardRepository.getArticle(articleNo);
+    public Board getArticle(int articleNo, String userId) { //userId는 로그인 한 사용자의 아이디
+        Map<String, Object> param = new HashMap<>();
+        param.put("articleNo", articleNo);
+        param.put("userId", userId);
+        Board article = boardRepository.getArticle(param);
         boardRepository.updateHit(articleNo);
         return article;
     }
