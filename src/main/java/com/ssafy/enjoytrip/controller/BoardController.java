@@ -30,18 +30,18 @@ public class BoardController {
 
     @ApiOperation(value = "게시판 글쓰기", response = String.class)
     @PostMapping("/write")
-    public String write(Board boardDto,
+    public Board write(Board boardDto,
                         @RequestParam(value = "upfile", required = false) MultipartFile[] files,
                         @AuthenticationPrincipal User user) throws IOException {
         //User memberDto = (User) session.getAttribute("userinfo");
         System.out.println(boardDto.getSubject());
         boardDto.setUser_id(user.getUser_id());
+        boardDto.setUser_name(user.getUser_name());
         boardDto.setIs_notice(0);
 //        if (files != null && !files[0].isEmpty()) {
 //            boardService.saveFile(boardDto, files); //서버 저장소에 파일만 저장시키는 로직, DB 접근x
 //        }
-        boardService.writeArticle(boardDto, files);
-        return "글 등록 완료";
+        return boardService.writeArticle(boardDto, files);
     }
 
     //페이징 처리
