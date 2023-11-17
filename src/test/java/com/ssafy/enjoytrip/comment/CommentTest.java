@@ -15,6 +15,7 @@ import org.springframework.http.MediaType;
 
 import java.util.List;
 
+import static com.ssafy.enjoytrip.board.BoardTest.Board_글쓰기;
 import static com.ssafy.enjoytrip.comment.CommentSteps.*;
 import static com.ssafy.enjoytrip.user.UserSteps.HEADER_AUTH;
 import static io.restassured.RestAssured.given;
@@ -28,7 +29,7 @@ public class CommentTest extends ApiTest {
     @Test
     void board_댓글_작성하기_성공_200(){
         String token = 로그인_토큰요청();
-        Integer boardId = board_작성_이후_아이디_가져오기(token);
+        Integer boardId = Board_글쓰기(token);
 
         ExtractableResponse<Response> response = given()
                 .contentType(MediaType.APPLICATION_JSON_VALUE)
@@ -52,7 +53,7 @@ public class CommentTest extends ApiTest {
     @Test
     void board_댓글_가져오기_성공_200(){
         String token = 로그인_토큰요청();
-        Integer boardId = board_작성_이후_아이디_가져오기(token);
+        Integer boardId = Board_글쓰기(token);
         댓글_작성하기(token, boardId);
 
         ExtractableResponse<Response> response = given()
@@ -76,7 +77,7 @@ public class CommentTest extends ApiTest {
     @Test
     void board_댓글_수정하기_성공_200(){
         String token = 로그인_토큰요청();
-        Integer boardId = board_작성_이후_아이디_가져오기(token);
+        Integer boardId = Board_글쓰기(token);
         Integer commentId = 댓글_작성하기(token, boardId);
 
         ExtractableResponse<Response> response = given()
@@ -102,7 +103,7 @@ public class CommentTest extends ApiTest {
     @Test
     void board_자신댓글_삭제하기_성공_200(){
         String token = 로그인_토큰요청();
-        Integer boardId = board_작성_이후_아이디_가져오기(token);
+        Integer boardId = Board_글쓰기(token);
         Integer commentId = 댓글_작성하기(token, boardId);
 
         given()
