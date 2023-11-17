@@ -24,7 +24,8 @@ public class SecurityConfig {
                 .cors().and()
                 .authorizeRequests()
                 .antMatchers("/user/**", "/board/list", "/swagger-ui/**").permitAll()
-                .antMatchers("/user/", "/user/logout", "/user/modify", "/user/delete", "/board/write", "/board/view/**", "/board/modify", "/board/delete/**").hasRole("USER")
+                .antMatchers("/user/", "/user/logout", "/user/modify", "/user/delete", "/board/write",
+                        "/board/view/**", "/board/modify", "/board/delete/**", "/board/like").hasRole("USER")
                 .antMatchers("/admin/**").hasRole("ADMIN")
                 .and()
                 .sessionManagement()
