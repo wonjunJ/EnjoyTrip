@@ -27,6 +27,9 @@
     <insert id="registerComment" parameterType="comment">
         insert into comment(content, user_id, article_no)
         values(#{content},#{userId},#{articleNo})
+        <selectKey keyProperty="commentId" resultType="int" order="AFTER">
+            select LAST_INSERT_ID()
+        </selectKey>
     </insert>
 
     <update id="updateComment" parameterType="comment">

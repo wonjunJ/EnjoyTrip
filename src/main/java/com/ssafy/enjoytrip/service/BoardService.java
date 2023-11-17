@@ -38,7 +38,7 @@ public class BoardService {
     private final FileStoreUtil fileStoreUtil;
 
     @Transactional
-    public void writeArticle(Board boardDto, MultipartFile[] files) {
+    public Board writeArticle(Board boardDto, MultipartFile[] files) {
         boardRepository.writeArticle(boardDto);
         //System.out.println("파일 이름이 없나");
         if(files != null && files.length != 0){
@@ -49,6 +49,8 @@ public class BoardService {
 //        if(files != null && !files.isEmpty()){
 //            boardRepository.registerFile(boardDto);
 //        }
+
+        return boardDto;
     }
 
     public void saveFile(Board boardDto, MultipartFile[] files) throws IOException {
