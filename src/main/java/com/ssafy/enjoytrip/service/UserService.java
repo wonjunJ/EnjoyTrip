@@ -69,7 +69,11 @@ public class UserService implements UserDetailsService {
     }
 
     public void modifyUserInfo(User user) {
-        userRepository.modifyUserInfo(user);
+        try {
+            userRepository.modifyUserInfo(user);
+        }catch (DuplicateKeyException e){
+            throw new ResponseStatusException(HttpStatus.NOT_ACCEPTABLE, "중복된 이메일입니다.");
+        }
     }
 
     public void deleteUser(String userId) {

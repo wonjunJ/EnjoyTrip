@@ -40,14 +40,13 @@ public class UserController {
     @GetMapping("/")
     public Map<String, Object> getUserInfo(@AuthenticationPrincipal User token) {
         log.info("회원정보 반환 진입");
-        String userId = token.getUser_id();
-        User info = userService.getUserInfo(userId);
         Map<String, Object> json = new HashMap<>();
-        json.put("user_id", info.getUser_id());
-        json.put("user_name", info.getUser_name());
-        json.put("email_id", info.getEmail_id());
-        json.put("email_domain", info.getEmail_domain());
-        json.put("is_admin", info.getIs_admin());
+        json.put("user_id", token.getUser_id());
+        json.put("user_name", token.getUser_name());
+        json.put("email_id", token.getEmail_id());
+        json.put("email_domain", token.getEmail_domain());
+        json.put("is_admin", token.getIs_admin());
+        json.put("join_date", token.getJoin_date());
         return json;
     }
 
