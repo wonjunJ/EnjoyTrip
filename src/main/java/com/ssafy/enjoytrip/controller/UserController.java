@@ -2,6 +2,7 @@ package com.ssafy.enjoytrip.controller;
 
 import com.ssafy.enjoytrip.dto.User;
 import com.ssafy.enjoytrip.dto.request.UserLoginRequest;
+import com.ssafy.enjoytrip.dto.response.UserInfoResponse;
 import com.ssafy.enjoytrip.service.MailService;
 import com.ssafy.enjoytrip.service.UserService;
 import com.ssafy.enjoytrip.utils.JWTUtil;
@@ -38,16 +39,9 @@ public class UserController {
 
     @ApiOperation(value = "회원정보 반환", response = Map.class)
     @GetMapping("/")
-    public Map<String, Object> getUserInfo(@AuthenticationPrincipal User token) {
+    public UserInfoResponse getUserInfo(@AuthenticationPrincipal User user) {
         log.info("회원정보 반환 진입");
-        Map<String, Object> json = new HashMap<>();
-        json.put("user_id", token.getUser_id());
-        json.put("user_name", token.getUser_name());
-        json.put("email_id", token.getEmail_id());
-        json.put("email_domain", token.getEmail_domain());
-        json.put("is_admin", token.getIs_admin());
-        json.put("join_date", token.getJoin_date());
-        return json;
+        return mapToUserInfo(user);
     }
 
     @ApiOperation(value = "아이디 중복체크")
@@ -144,5 +138,16 @@ public class UserController {
         }
 
         response.addCookie(cookie);
+    }
+
+    private UserInfoResponse mapToUserInfo(User user){
+        return UserInfoResponse.builder()
+                .userId(user.getUser_id())
+                .userName(user.getUser_name())
+                .emailId(user.getEmail_id())
+                .emailDomain(user.getEmail_domain())
+                .isAdmin(user.getIs_admin() == 1)
+                .joinDate(user.getJoin_date())
+                .build();
     }
 }
