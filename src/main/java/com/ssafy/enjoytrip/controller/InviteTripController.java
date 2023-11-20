@@ -33,7 +33,6 @@ public class InviteTripController {
         InvitationInfo result = invitationService.makeInvitation(user, info);
 
         messageTemplate.convertAndSend(INVITATION_URL + info.getToUserId(), invitationMessage(info));
-
         return result;
     }
 
