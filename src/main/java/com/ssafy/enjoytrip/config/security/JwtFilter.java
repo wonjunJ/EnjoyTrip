@@ -1,31 +1,22 @@
 package com.ssafy.enjoytrip.config.security;
 
-import com.ssafy.enjoytrip.exception.user.InvalidTokenException;
 import com.ssafy.enjoytrip.service.UserService;
 import com.ssafy.enjoytrip.utils.JWTUtil;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
 import org.springframework.stereotype.Component;
-import org.springframework.util.ObjectUtils;
 import org.springframework.web.filter.OncePerRequestFilter;
-import org.springframework.web.server.ResponseStatusException;
 
 import javax.servlet.FilterChain;
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
-import java.util.Arrays;
-import java.util.List;
 
 @Component
 @RequiredArgsConstructor
@@ -55,11 +46,9 @@ public class JwtFilter extends OncePerRequestFilter {
             return;
         }
 
-        String isLogout = (String) redisTemplate.opsForValue().get(token);
-        if (isLogout == null || !isLogout.equals("logout")){ //로그아웃이 되지 않았다.
+        if (!isTokenOnRedisBlackList(token)){ //로그아웃이 되지 않았다.
             UserDetails userDetails = userService.loadUserByUsername(jwtUtil.getUserId(token));
 
-            //System.out.println(userId);
             UsernamePasswordAuthenticationToken authenticationToken =
                     new UsernamePasswordAuthenticationToken(userDetails, "", userDetails.getAuthorities());
 
@@ -67,5 +56,10 @@ public class JwtFilter extends OncePerRequestFilter {
             SecurityContextHolder.getContext().setAuthentication(authenticationToken);
         }
         filterChain.doFilter(request, response);
+    }
+
+    private boolean isTokenOnRedisBlackList(String token){
+        String value = (String) redisTemplate.opsForValue().get(token);
+        return value != null && value.equals("logout");
     }
 }
