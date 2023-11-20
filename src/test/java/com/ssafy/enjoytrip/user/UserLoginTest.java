@@ -8,6 +8,8 @@ import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 
+import static com.ssafy.enjoytrip.user.UserSteps.HEADER_AUTH;
+import static com.ssafy.enjoytrip.user.UserSteps.INVALID_TOKEN;
 import static io.restassured.RestAssured.given;
 
 public class UserLoginTest extends ApiTest {
@@ -47,7 +49,7 @@ public class UserLoginTest extends ApiTest {
         String token = 로그인_토큰요청();
 
         given()
-                .header("Authorization", token)
+                .header(HEADER_AUTH, token)
                 .when()
                 .get("/user/logout")
                 .then()
@@ -55,4 +57,21 @@ public class UserLoginTest extends ApiTest {
                 .statusCode(HttpStatus.OK.value())
                 .log().all().extract();
     }
+
+    @Test
+    void 로그인_유효하지_않은_토큰으로_로그아웃_401(){
+
+        given()
+                .header(HEADER_AUTH, INVALID_TOKEN)
+                .when()
+                .get("/user/logout")
+                .then()
+                .assertThat()
+                .statusCode(HttpStatus.UNAUTHORIZED.value())
+                .log().all().extract();
+
+    }
+
+//    @Test
+//    void
 }
