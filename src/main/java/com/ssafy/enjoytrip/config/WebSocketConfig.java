@@ -26,7 +26,7 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
 
     @Override
     public void registerStompEndpoints(StompEndpointRegistry registry){
-        registry.addEndpoint("/enjoytrip-socket");
+        registry.addEndpoint("/enjoytrip-socket").setAllowedOriginPatterns("ws://172.30.1.15:8080/*");
     }
 
     @Override
