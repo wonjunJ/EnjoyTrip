@@ -45,16 +45,14 @@ public class JwtFilter extends OncePerRequestFilter {
         //System.out.println(authorization);
 
         if(authorization == null || !authorization.startsWith("Bearer ")){
-//            filterChain.doFilter(request, response);
-//            return;
-            throw new InvalidTokenException("유효한 토큰이 아닙니다.");
+            filterChain.doFilter(request, response);
+            return;
         }
+
         String token = authorization.split(" ")[1];
-        //System.out.println(token);
         if(jwtUtil.isExpired(token)){
             filterChain.doFilter(request, response);
             return;
-            //throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
         }
 
         String isLogout = (String) redisTemplate.opsForValue().get(token);

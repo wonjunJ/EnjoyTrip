@@ -69,7 +69,6 @@ public class UserLoginTest extends ApiTest {
                 .assertThat()
                 .statusCode(HttpStatus.UNAUTHORIZED.value())
                 .log().all().extract();
-
     }
 
 //    @Test
