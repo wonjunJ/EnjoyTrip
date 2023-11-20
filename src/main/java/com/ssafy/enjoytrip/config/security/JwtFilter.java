@@ -1,5 +1,6 @@
-package com.ssafy.enjoytrip.interceptor;
+package com.ssafy.enjoytrip.config.security;
 
+import com.ssafy.enjoytrip.exception.user.InvalidTokenException;
 import com.ssafy.enjoytrip.service.UserService;
 import com.ssafy.enjoytrip.utils.JWTUtil;
 import lombok.RequiredArgsConstructor;
@@ -46,14 +47,12 @@ public class JwtFilter extends OncePerRequestFilter {
         if(authorization == null || !authorization.startsWith("Bearer ")){
             filterChain.doFilter(request, response);
             return;
-            //throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
         }
+
         String token = authorization.split(" ")[1];
-        //System.out.println(token);
         if(jwtUtil.isExpired(token)){
             filterChain.doFilter(request, response);
             return;
-            //throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
         }
 
         String isLogout = (String) redisTemplate.opsForValue().get(token);

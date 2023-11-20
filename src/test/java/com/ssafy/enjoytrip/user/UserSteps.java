@@ -13,6 +13,8 @@ public class UserSteps {
 
     public static final String HEADER_AUTH = "Authorization";
 
+    public static final String INVALID_TOKEN = "asdfsdfsdkjflsdjfklsdf";
+
     public static User 회원가입_정보(){
         return User.builder()
                 .user_id(USER_ID)

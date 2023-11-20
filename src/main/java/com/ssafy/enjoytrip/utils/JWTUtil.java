@@ -1,25 +1,23 @@
 package com.ssafy.enjoytrip.utils;
 
-import com.ssafy.enjoytrip.config.RedisRepositoryConfig;
-import io.jsonwebtoken.Claims;
-import io.jsonwebtoken.Jws;
-import io.jsonwebtoken.Jwts;
-import io.jsonwebtoken.SignatureAlgorithm;
+import com.ssafy.enjoytrip.type.JwtCode;
+import io.jsonwebtoken.*;
 import lombok.RequiredArgsConstructor;
-import org.apache.http.HttpException;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
 import org.springframework.web.server.ResponseStatusException;
 
-import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpServletRequest;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.Date;
 
 @Component
 @RequiredArgsConstructor
+@Slf4j
 public class JWTUtil {
 
     private final RedisTemplate<Object, Object> redisTemplate;
@@ -80,5 +78,26 @@ public class JWTUtil {
         }else {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "이미 로그아웃된 이용자입니다.");
         }
+    }
+
+    public String resolveToken(HttpServletRequest request){
+        return request.getHeader("Authorization");
+    }
+
+    public JwtCode validateToken(String jwtToken){
+        if(jwtToken == null){
+            return JwtCode.DENIED;
+        }
+
+        try{
+            Jwts.parserBuilder().setSigningKey(key).build().parseClaimsJws(jwtToken).getBody();
+            return JwtCode.ACCESS;
+        }catch(ExpiredJwtException e){
+            return JwtCode.EXPIRED;
+        }catch(JwtException | IllegalArgumentException e){
+            log.info("잘못된 jwt 서명입니다.");
+        }
+
+        return JwtCode.DENIED;
     }
 }
