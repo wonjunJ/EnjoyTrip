@@ -69,6 +69,12 @@
         where trip_plan_id = #{tripPlanId};
     </select>
 
+    <select id="findTripPlanById" parameterType="int" resultMap="tripPlanMap">
+        select trip_plan_id, represent_latitude, represent_longitude, plan_title, content, represent_location
+        from trip_plan
+        where trip_plan_id = #{tripPlanId}
+    </select>
+
     <delete id="deleteTripPlan" parameterType="int">
         delete from trip_plan
         where trip_plan_id = #{tripPlanId}

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ssafy.enjoytrip.repository.InviteRepository">
+
+    <resultMap id="invitationMap" type="invitationInfo">
+        <result column="invite_id" property="inviteId" />
+        <result column="from_user_id" property="fromUserId" />
+        <result column="to_user_id" property="toUserId" />
+        <result column="trip_plan_id" property="tripPlanId" />
+        <result column="plan_title" property="planTitle" />
+    </resultMap>
+
+    <select id="getInvitationToMe" parameterType="user" resultMap="invitationMap">
+        select invite_id, from_user_id, to_user_id, trip_plan_id, plan_title
+        from invite
+        where to_user_id = #{user_id}
+    </select>
+
+    <select id="getInvitationFromMe" parameterType="user" resultType="invitationMap">
+        select invite_id, from_user_id, to_user_id, trip_plan_id, plan_title
+        from invite
+        where from_user_id = #{user_id}
+    </select>
+
+    <insert id="makeInvitation" parameterType="invitationInfo">
+        insert into invite(from_user_id, to_user_id, trip_plan_id, plan_title)
+        values(#{fromUserId},#{toUserId},#{tripPlanId}, #{planTitle})
+
+        <selectKey keyProperty="inviteId" resultType="int" order="AFTER">
+            select LAST_INSERT_ID()
+        </selectKey>
+    </insert>
+</mapper>

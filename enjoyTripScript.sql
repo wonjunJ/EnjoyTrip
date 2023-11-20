@@ -208,6 +208,37 @@ CREATE TABLE IF NOT EXISTS `enjoytrip`.`trip_plan` (
 
 
 -- -----------------------------------------------------
+-- Table `enjoytrip`.`invite`
+-- -----------------------------------------------------
+CREATE TABLE IF NOT EXISTS `enjoytrip`.`invite` (
+                                                    `invite_id` INT NOT NULL AUTO_INCREMENT,
+                                                    `from_user_id` VARCHAR(16) NOT NULL,
+    `to_user_id` VARCHAR(16) NOT NULL,
+    `trip_plan_id` INT NOT NULL,
+    `plan_title` VARCHAR(50) NOT NULL,
+    PRIMARY KEY (`invite_id`),
+    INDEX `from_user_id` (`from_user_id` ASC) VISIBLE,
+    INDEX `to_user_id` (`to_user_id` ASC) VISIBLE,
+    INDEX `trip_plan_id` (`trip_plan_id` ASC) VISIBLE,
+    CONSTRAINT `invite_ibfk_1`
+    FOREIGN KEY (`from_user_id`)
+    REFERENCES `enjoytrip`.`members` (`user_id`)
+    ON DELETE CASCADE,
+    CONSTRAINT `invite_ibfk_2`
+    FOREIGN KEY (`to_user_id`)
+    REFERENCES `enjoytrip`.`members` (`user_id`)
+    ON DELETE CASCADE,
+    CONSTRAINT `invite_ibfk_3`
+    FOREIGN KEY (`trip_plan_id`)
+    REFERENCES `enjoytrip`.`trip_plan` (`trip_plan_id`)
+    ON DELETE CASCADE)
+    ENGINE = InnoDB
+    DEFAULT CHARACTER SET = utf8mb4
+    COLLATE = utf8mb4_0900_ai_ci;
+
+
+
+-- -----------------------------------------------------
 -- Table `enjoytrip`.`trip_detail`
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `enjoytrip`.`trip_detail` (
