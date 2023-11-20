@@ -18,7 +18,7 @@
         where to_user_id = #{user_id}
     </select>
 
-    <select id="getInvitationFromMe" parameterType="user" resultType="invitationMap">
+    <select id="getInvitationFromMe" parameterType="user" resultMap="invitationMap">
         select invite_id, from_user_id, to_user_id, trip_plan_id, plan_title
         from invite
         where from_user_id = #{user_id}
