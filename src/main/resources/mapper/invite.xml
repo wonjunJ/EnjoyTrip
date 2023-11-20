@@ -9,22 +9,23 @@
         <result column="from_user_id" property="fromUserId" />
         <result column="to_user_id" property="toUserId" />
         <result column="trip_plan_id" property="tripPlanId" />
+        <result column="plan_title" property="planTitle" />
     </resultMap>
 
     <select id="getInvitationToMe" parameterType="user" resultMap="invitationMap">
-        select invite_id, from_user_id, to_user_id, trip_plan_id
+        select invite_id, from_user_id, to_user_id, trip_plan_id, plan_title
         from invite
         where to_user_id = #{user_id}
     </select>
 
     <select id="getInvitationFromMe" parameterType="user" resultType="invitationMap">
-        select invite_id, from_user_id, to_user_id, trip_plan_id
+        select invite_id, from_user_id, to_user_id, trip_plan_id, plan_title
         from invite
         where from_user_id = #{user_id}
     </select>
 
     <insert id="makeInvitation" parameterType="invitationInfo">
-        insert into invite(from_user_id, to_user_id, trip_plan_id)
-        values(#{fromUserId},#{toUserId},#{tripPlanId})
+        insert into invite(from_user_id, to_user_id, trip_plan_id, plan_title)
+        values(#{fromUserId},#{toUserId},#{tripPlanId}, #{planTitle})
     </insert>
 </mapper>

@@ -12,4 +12,5 @@ public class InvitationInfo {
     private String fromUserId;
     private String toUserId;
     private int tripPlanId;
+    private String planTitle;
 }
