@@ -1,8 +1,12 @@
 package com.ssafy.enjoytrip.dto.response;
 
-import lombok.Builder;
+import lombok.*;
 
 @Builder
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 public class UserInfoResponse {
     private String userId;
     private String userName;
