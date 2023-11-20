@@ -1,5 +1,6 @@
-package com.ssafy.enjoytrip.interceptor;
+package com.ssafy.enjoytrip.config.security;
 
+import com.ssafy.enjoytrip.exception.user.InvalidTokenException;
 import com.ssafy.enjoytrip.service.UserService;
 import com.ssafy.enjoytrip.utils.JWTUtil;
 import lombok.RequiredArgsConstructor;
@@ -44,9 +45,9 @@ public class JwtFilter extends OncePerRequestFilter {
         //System.out.println(authorization);
 
         if(authorization == null || !authorization.startsWith("Bearer ")){
-            filterChain.doFilter(request, response);
-            return;
-            //throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
+//            filterChain.doFilter(request, response);
+//            return;
+            throw new InvalidTokenException("유효한 토큰이 아닙니다.");
         }
         String token = authorization.split(" ")[1];
         //System.out.println(token);

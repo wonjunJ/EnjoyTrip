@@ -1,8 +1,6 @@
-package com.ssafy.enjoytrip.config;
+package com.ssafy.enjoytrip.config.security;
 
-import com.ssafy.enjoytrip.interceptor.JwtFilter;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
