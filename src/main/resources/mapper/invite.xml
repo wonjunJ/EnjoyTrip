@@ -27,5 +27,9 @@
     <insert id="makeInvitation" parameterType="invitationInfo">
         insert into invite(from_user_id, to_user_id, trip_plan_id, plan_title)
         values(#{fromUserId},#{toUserId},#{tripPlanId}, #{planTitle})
+
+        <selectKey keyProperty="inviteId" resultType="int" order="AFTER">
+            select LAST_INSERT_ID()
+        </selectKey>
     </insert>
 </mapper>
