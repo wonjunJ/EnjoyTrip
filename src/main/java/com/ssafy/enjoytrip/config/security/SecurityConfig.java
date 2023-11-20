@@ -24,7 +24,7 @@ public class SecurityConfig {
                 .csrf().disable()
                 .cors().and()
                 .authorizeRequests()
-//                .antMatchers("/user/**", "board/list").permitAll()
+                .antMatchers("/enjoytrip-socket/**").permitAll()
                 .antMatchers("/user/", "/user/logout", "/user/modify", "/user/delete", "/board/write",
                         "/board/view/**", "/board/modify", "/board/delete/**", "/board/like").hasRole("USER")
                 .antMatchers("/admin/**").hasRole("ADMIN")

@@ -220,7 +220,7 @@ public class TripPlanTest extends ApiTest {
         return "Bearer " + response.asString();
     }
 
-    Integer 최초_여행계획_등록(String token){
+    public static Integer 최초_여행계획_등록(String token){
         ExtractableResponse<Response> response = given()
                 .contentType(MediaType.APPLICATION_JSON_VALUE)
                 .header(HEADER_AUTH, token)

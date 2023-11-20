@@ -9,7 +9,7 @@ import org.springframework.boot.test.web.server.LocalServerPort;
 public class ApiTest {
 
     @LocalServerPort
-    private int port;
+    protected int port;
 
     @BeforeEach
     void setUp(){
