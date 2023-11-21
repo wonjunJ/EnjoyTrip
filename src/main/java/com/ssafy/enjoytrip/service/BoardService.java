@@ -79,7 +79,7 @@ public class BoardService {
         boardDto.setFileInfos(fileInfos);
     }
 
-    public Map<String, Object> listArticle(Map<String, String> map)  { //페이징 처리하기
+    public Map<String, Object> listArticle(Map<String, String> map) { //페이징 처리하기
         Map<String, Object> param = new HashMap<String, Object>();
         String key = map.get("key");
         if("user_id".equals(key))
@@ -96,6 +96,17 @@ public class BoardService {
         json.put("articleList", list);
         json.put("pgInfo", paging);
         return json;
+    }
+
+    public List<Board> myListArticle(Map<String, String> map, String userId) { //받아온 userId는 로그인 한 사용자의 아이디
+        Map<String, Object> param = new HashMap<String, Object>();
+        String key = map.get("key");
+        if("user_id".equals(key))
+            key = "b.user_id";
+        param.put("key", key == null ? "subject" : key);
+        param.put("word", map.get("word") == null ? "" : map.get("word"));
+        param.put("userid", userId);
+        return boardRepository.myListArticle(param);
     }
 
     private Paging getPagingInfo(Map<String, Object> param, int currentPage) {
@@ -124,7 +135,10 @@ public class BoardService {
         param.put("articleNo", articleNo);
         param.put("userId", userId);
         Board article = boardRepository.getArticle(param);
-        boardRepository.updateHit(articleNo);
+        if(!userId.equals(article.getUser_id())){
+            boardRepository.updateHit(articleNo);
+        }
+        article.setHit(article.getHit() + 1);
         return article;
     }
 

@@ -28,13 +28,14 @@ public class PickPlaceController {
         return pickPlaceService.addPickPlace(user, pickPlace);
     }
 
-    @PatchMapping("")
+    @PutMapping("")
     public PickPlace modifyPickPlaceMemo(@AuthenticationPrincipal User user, @RequestBody ChangePickPlaceMemoRequest request){
         return pickPlaceService.modifyPickPlaceMemo(user, request);
     }
 
     @DeleteMapping("")
     public PickPlace deletePickPlace(@AuthenticationPrincipal User user, @Valid @RequestBody PickPlace pickPlace){
+        System.out.println("들어왔나??");
         return pickPlaceService.deletePickPlace(user, pickPlace);
     }
 }
