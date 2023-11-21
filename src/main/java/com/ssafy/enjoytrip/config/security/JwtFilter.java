@@ -3,6 +3,7 @@ package com.ssafy.enjoytrip.config.security;
 import com.ssafy.enjoytrip.service.UserService;
 import com.ssafy.enjoytrip.utils.JWTUtil;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.http.HttpHeaders;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -20,6 +21,7 @@ import java.io.IOException;
 
 @Component
 @RequiredArgsConstructor
+@Slf4j
 public class JwtFilter extends OncePerRequestFilter {
 
 //    @Value("${jwt.token.secret}")
@@ -35,13 +37,22 @@ public class JwtFilter extends OncePerRequestFilter {
         final String authorization = request.getHeader(HttpHeaders.AUTHORIZATION);
         //System.out.println(authorization);
 
+
         if(authorization == null || !authorization.startsWith("Bearer ")){
             filterChain.doFilter(request, response);
             return;
         }
 
         String token = authorization.split(" ")[1];
+
+        if(token.isEmpty()){
+            log.warn("bearer 뒤에 값이 없습니다.");
+            filterChain.doFilter(request, response);
+            return;
+        }
+
         if(jwtUtil.isExpired(token)){
+            log.warn("해당 토큰은 만료된 토큰입니다.");
             filterChain.doFilter(request, response);
             return;
         }

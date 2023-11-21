@@ -28,20 +28,17 @@ public class JWTUtil {
     private static final Long expireTimeMs = 1000 * 60 * 60L; //1시간 설정
 
     public String getUserId(String token){ //static 삭제
-        try {
-            return Jwts.parserBuilder().setSigningKey(key).build().parseClaimsJws(token)
-                    .getBody().get("userId", String.class);
-        }catch (Exception e) {
-            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
-        }
+        return Jwts.parserBuilder().setSigningKey(key).build().parseClaimsJws(token)
+                .getBody().get("userId", String.class);
     }
 
     public boolean isExpired(String token){ //static 삭제
-        try {
+        try{
+            log.debug("token 값 : {}", token);
             return Jwts.parserBuilder().setSigningKey(key).build().parseClaimsJws(token)
                     .getBody().getExpiration().before(new Date());
-        }catch (Exception e) { //전달된 토큰이 잘못된 토큰이다.
-            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED); //나중에 다시 처리...
+        }catch(ExpiredJwtException e){
+            return true;
         }
     }
 
