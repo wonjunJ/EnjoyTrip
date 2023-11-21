@@ -3,6 +3,7 @@ package com.ssafy.enjoytrip.config.security;
 import com.ssafy.enjoytrip.service.UserService;
 import com.ssafy.enjoytrip.utils.JWTUtil;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.http.HttpHeaders;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -20,6 +21,7 @@ import java.io.IOException;
 
 @Component
 @RequiredArgsConstructor
+@Slf4j
 public class JwtFilter extends OncePerRequestFilter {
 
 //    @Value("${jwt.token.secret}")
@@ -42,6 +44,7 @@ public class JwtFilter extends OncePerRequestFilter {
 
         String token = authorization.split(" ")[1];
         if(jwtUtil.isExpired(token)){
+            log.warn("해당 토큰은 만료된 토큰입니다.");
             filterChain.doFilter(request, response);
             return;
         }
