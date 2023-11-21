@@ -51,6 +51,23 @@ public class BoardTest extends ApiTest {
         assertThat(jsonPath.getString("content")).isEqualTo(content);
     }
 
+    @Test
+    void Board_글쓰기_제목누락_400(){
+        String token = 로그인_토큰요청();
+
+        given()
+                .contentType(MediaType.MULTIPART_FORM_DATA_VALUE)
+                .header(HEADER_AUTH, token)
+                .multiPart(multipartText("content", content))
+                .when()
+                .post("/board/write")
+                .then()
+                .assertThat()
+                .statusCode(HttpStatus.BAD_REQUEST.value())
+                .log().all().extract();
+
+    }
+
     public static Integer Board_글쓰기(String token){
         ExtractableResponse<Response> response = given()
                 .contentType(MediaType.MULTIPART_FORM_DATA_VALUE)
