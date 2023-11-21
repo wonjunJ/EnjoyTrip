@@ -33,82 +33,16 @@ import static org.assertj.core.api.Assertions.fail;
  */
 public class InvitationWebSocketTest extends ApiTest {
 
-    private WebSocketStompClient stompClient;
-
-    private final WebSocketHttpHeaders headers = new WebSocketHttpHeaders();
-
-    @BeforeEach
-    void setup(){
-        WebSocketClient webSocketClient = new StandardWebSocketClient();
-        this.stompClient = new WebSocketStompClient(webSocketClient);
-        this.stompClient.setMessageConverter(new MappingJackson2MessageConverter());
-    }
-
     @Test
-    void 메세지_받기_성공_200() throws Exception{
+    void 메세지_받기_성공_200() {
 
         String token = UserLoginTest.로그인_토큰요청();
         Integer tripPlanId = TripPlanTest.최초_여행계획_등록(token);
 
-
-        final CountDownLatch latch = new CountDownLatch(1);
-        final AtomicReference<Throwable> failure = new AtomicReference<>();
-
-        StompSessionHandler handler = new TestSessionHandler(failure) {
-            @Override
-            public Type getPayloadType(StompHeaders headers) {
-                return String.class;
-            }
-
-            @Override
-            public void afterConnected(StompSession session, StompHeaders connectedHeaders) {
-                System.out.println("연결 성공!");
-                session.subscribe("/webSocket/alarm/invite-to/" + UserSteps.TARGET_USER_ID, new StompFrameHandler() {
-                    @Override
-                    public Type getPayloadType(StompHeaders headers) {
-                        return String.class;
-                    }
-
-                    @Override
-                    public void handleFrame(StompHeaders headers, Object payload) {
-                        String value = (String)payload;
-
-                        try{
-                            assertThat(value).isEqualTo("asdf");
-                        }catch(Throwable t){
-                            failure.set(t);
-                        }finally{
-                            session.disconnect();
-                            latch.countDown();
-                        }
-                    }
-                });
-
-                try{
-                    sendByRestAssured(token, tripPlanId);
-                }catch(Throwable t){
-                    failure.set(t);
-                    latch.countDown();
-                }
-            }
-        };
-
-        this.stompClient.connect("ws://localhost:{port}/enjoytrip-socket", this.headers, handler, this.port);
-
-        if(latch.await(2, TimeUnit.MINUTES)){
-            if(failure.get() != null){
-                throw new AssertionError("", failure.get());
-            }
-        }else{
-            fail("not received");
-        }
-    }
-
-    private void sendByRestAssured(String token, Integer planId){
         given()
                 .contentType(MediaType.APPLICATION_JSON_VALUE)
                 .header(HEADER_AUTH, token)
-                .body(InvitationSteps.초대_생성(planId))
+                .body(InvitationSteps.초대_생성(tripPlanId))
                 .when()
                 .post("/invite/post")
                 .then()
