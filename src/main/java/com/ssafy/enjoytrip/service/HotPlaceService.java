@@ -38,5 +38,4 @@ public class HotPlaceService {
                 .content(request.getContent())
                 .build();
     }
-
 }
