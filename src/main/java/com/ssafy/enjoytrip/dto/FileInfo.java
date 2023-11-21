@@ -11,7 +11,7 @@ import lombok.Setter;
 @NoArgsConstructor
 public class FileInfo {
     private Integer fileInfoId;
-    private String save_folder;
-    private String original_file;
-    private String save_file;
+    private String saveFolder;
+    private String originalFile;
+    private String saveFile;
 }

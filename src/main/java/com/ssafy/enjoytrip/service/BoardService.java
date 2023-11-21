@@ -17,8 +17,6 @@ import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.io.File;
-import java.io.IOException;
-import java.text.SimpleDateFormat;
 import java.util.*;
 
 @Service
@@ -155,15 +153,7 @@ public class BoardService {
 
     @Transactional
     public void deleteArticle(int articleNo) {
-        List<FileInfo> filelist = boardRepository.fileInfoList(articleNo);
-        if(filelist != null && filelist.size() != 0){
-            boardRepository.deleteFile(articleNo);
-        }
+        fileStoreUtil.deleteFiles(articleNo, ReferenceType.BOARD);
         boardRepository.deleteArticle(articleNo);
-        //서버에 저장된 파일 삭제
-        for(FileInfo fileInfo : filelist) {
-            File file = new File(uploadPath + File.separator + fileInfo.getSave_folder() + File.separator + fileInfo.getSave_file());
-            file.delete();
-        }
     }
 }

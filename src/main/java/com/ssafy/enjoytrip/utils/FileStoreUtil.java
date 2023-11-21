@@ -12,10 +12,7 @@ import org.springframework.web.multipart.MultipartFile;
 import java.io.File;
 import java.io.IOException;
 import java.text.SimpleDateFormat;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import java.util.UUID;
+import java.util.*;
 
 @Component
 @RequiredArgsConstructor
@@ -42,9 +39,9 @@ public class FileStoreUtil {
                 if (originalFileName != null && !originalFileName.isEmpty()) {
                     String saveFileName = UUID.randomUUID()
                             + originalFileName.substring(originalFileName.lastIndexOf('.')); //파일 확장자를 뽑아내기 위해
-                    fileInfoDto.setSave_folder(today);
-                    fileInfoDto.setOriginal_file(originalFileName);
-                    fileInfoDto.setSave_file(saveFileName);
+                    fileInfoDto.setSaveFolder(today);
+                    fileInfoDto.setOriginalFile(originalFileName);
+                    fileInfoDto.setSaveFile(saveFileName);
                     //logger.debug("원본 파일 이름 : {}, 실제 저장 파일 이름 : {}", mfile.getOriginalFilename(), saveFileName);
                     mfile.transferTo(new File(folder, saveFileName)); //실제 파일을 해당 경로에 저장
                 }
@@ -81,5 +78,26 @@ public class FileStoreUtil {
         }
 
         return fileInfos;
+    }
+
+    public void deleteFiles(Integer referenceId, ReferenceType referenceType){
+        Map<String, Object> fileMap = fileMap(referenceId, referenceType);
+        List<FileInfo> files = fileStoreRepository.findFiles(fileMap);
+        deleteFilesInDisk(files);
+
+        fileStoreRepository.deleteFileInfo(fileMap);
+    }
+
+    private Map<String, Object> fileMap(Integer referenceId, ReferenceType referenceType){
+        Map<String, Object> fileMap = new HashMap<>();
+        fileMap.put("referenceId", referenceId);
+        fileMap.put("referenceType", ReferenceType.getName(referenceType));
+        return fileMap;
+    }
+    private void deleteFilesInDisk(List<FileInfo> files){
+        for(FileInfo fileInfo : files) {
+            File file = new File(uploadPath + File.separator + fileInfo.getSaveFolder() + File.separator + fileInfo.getSaveFile());
+            file.delete();
+        }
     }
 }
