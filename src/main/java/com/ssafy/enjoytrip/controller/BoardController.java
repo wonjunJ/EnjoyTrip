@@ -30,7 +30,7 @@ public class BoardController {
     private final BoardService boardService;
 
     @ApiOperation(value = "게시판 글쓰기", response = String.class)
-    @PostMapping("/write")
+    @PostMapping(value = "/write", consumes = "multipart/form-data;charset=UTF-8")
     public Board write(@ModelAttribute @Valid Board boardDto,
                         @RequestParam(value = "upfile", required = false) MultipartFile[] files,
                         @AuthenticationPrincipal User user)  {
