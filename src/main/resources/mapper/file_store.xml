@@ -4,17 +4,38 @@
 
 <mapper namespace="com.ssafy.enjoytrip.repository.FileStoreRepository">
 
+    <resultMap id="fileInfoMap" type="fileInfo">
+        <result column="file_info_id" property="fileInfoId"/>
+        <result column="save_folder" property="saveFolder"/>
+        <result column="original_file" property="originalFile"/>
+        <result column="save_file" property="saveFile"/>
+    </resultMap>
+
     <insert id="storeFile" parameterType="FileInfo">
         INSERT INTO file_info(save_folder, original_file, save_file)
-        VALUES (#{save_folder}, #{original_file}, #{save_file})
+        VALUES (#{saveFolder}, #{originalFile}, #{saveFile})
         <selectKey resultType="int" keyProperty="fileInfoId" order="AFTER">
             select last_insert_id()
         </selectKey>
     </insert>
 
-
     <insert id="saveFileManagerInfo" parameterType="FileManager">
         INSERT INTO file_manager(reference_id, reference_type, file_info_id)
         VALUES(#{referenceId}, #{referenceType}, #{fileInfoId})
     </insert>
+
+    <select id="findFiles" parameterType="map" resultMap="fileInfoMap">
+        select file_info_id, save_folder, original_file, save_file
+        from file_info
+        where file_info_id in
+              (select file_info_id from file_manager
+                                   where reference_id = #{referenceId} and reference_type = #{referenceType} )
+
+    </select>
+
+    <delete id="deleteFileInfo" parameterType="map">
+        delete from file_info
+        where file_info_id in (select file_info_id from file_manager
+                               where reference_id = #{referenceId} and reference_type = #{referenceType} )
+    </delete>
 </mapper>

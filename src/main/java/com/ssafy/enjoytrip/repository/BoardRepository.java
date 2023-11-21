@@ -11,8 +11,6 @@ import java.util.Map;
 @Mapper
 public interface BoardRepository {
     public void writeArticle(Board board);
-    //public List<Board> listArticle(Map<String, String> map) throws Exception;
-    public void registerFile(Board board);
     List<Board> listArticle(Map<String, Object> param);
     List<Board> myListArticle(Map<String, Object> param);
     public int getTotalArticleCount(Map<String, Object> param);
@@ -26,6 +24,4 @@ public interface BoardRepository {
     public void cancelLike(int articleNo);
     public void modifyArticle(Board board);
     public void deleteArticle(int articleNo) ;
-    public void deleteFile(int articleNo);
-    public List<FileInfo> fileInfoList(int articleNo);
 }
