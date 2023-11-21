@@ -46,12 +46,14 @@ CREATE TABLE IF NOT EXISTS `enjoytrip`.`board` (
     `hit` INT NULL DEFAULT '0',
     `register_time` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     `is_notice` TINYINT(1) NOT NULL DEFAULT '0',
-    `likes` INT NULL DEFAULT '0',
+    `likes` INT NOT NULL DEFAULT '0',
+    `user_name` VARCHAR(20) DEFAULT NULL,
     PRIMARY KEY (`article_no`),
     INDEX `board_to_members_user_id_fk` (`user_id` ASC) VISIBLE,
-    CONSTRAINT `board_to_members_user_id_fk`
+    CONSTRAINT `board_to_members_user_id_fk_cascade`
     FOREIGN KEY (`user_id`)
-    REFERENCES `enjoytrip`.`members` (`user_id`))
+    REFERENCES `enjoytrip`.`members` (`user_id`)
+    ON DELETE CASCADE)
     ENGINE = InnoDB
     DEFAULT CHARACTER SET = utf8mb4
     COLLATE = utf8mb4_0900_ai_ci;
