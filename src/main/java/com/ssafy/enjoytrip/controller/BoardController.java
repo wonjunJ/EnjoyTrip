@@ -16,6 +16,7 @@ import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.server.ResponseStatusException;
 
 import javax.servlet.http.HttpSession;
+import javax.validation.Valid;
 import java.io.File;
 import java.io.IOException;
 import java.text.SimpleDateFormat;
@@ -30,9 +31,9 @@ public class BoardController {
 
     @ApiOperation(value = "게시판 글쓰기", response = String.class)
     @PostMapping("/write")
-    public Board write(Board boardDto,
+    public Board write(@ModelAttribute @Valid Board boardDto,
                         @RequestParam(value = "upfile", required = false) MultipartFile[] files,
-                        @AuthenticationPrincipal User user) throws IOException {
+                        @AuthenticationPrincipal User user)  {
         //User memberDto = (User) session.getAttribute("userinfo");
         System.out.println(boardDto.getSubject());
         boardDto.setUser_id(user.getUser_id());
