@@ -34,6 +34,7 @@ public class JWTUtil {
 
     public boolean isExpired(String token){ //static 삭제
         try{
+            log.debug("token 값 : {}", token);
             return Jwts.parserBuilder().setSigningKey(key).build().parseClaimsJws(token)
                     .getBody().getExpiration().before(new Date());
         }catch(ExpiredJwtException e){

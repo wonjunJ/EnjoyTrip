@@ -37,12 +37,20 @@ public class JwtFilter extends OncePerRequestFilter {
         final String authorization = request.getHeader(HttpHeaders.AUTHORIZATION);
         //System.out.println(authorization);
 
+
         if(authorization == null || !authorization.startsWith("Bearer ")){
             filterChain.doFilter(request, response);
             return;
         }
 
         String token = authorization.split(" ")[1];
+
+        if(token.isEmpty()){
+            log.warn("bearer 뒤에 값이 없습니다.");
+            filterChain.doFilter(request, response);
+            return;
+        }
+
         if(jwtUtil.isExpired(token)){
             log.warn("해당 토큰은 만료된 토큰입니다.");
             filterChain.doFilter(request, response);
