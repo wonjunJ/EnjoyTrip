@@ -42,7 +42,9 @@ public class WebMvcConfiguration implements WebMvcConfigurer {
 	@Override
 	public void addCorsMappings(CorsRegistry registry) {
 		registry.addMapping("/**").allowedOrigins("*")
-				.allowedOrigins("http://127.0.0.1:5500")
+				.allowedOrigins("http://127.0.0.1:5500", "http://127.0.0.1:5173", "http://localhost:5173",
+						"http://localhost:8080",
+						"http://127.0.0.1:8080")
 //			.allowedOrigins("http://localhost:8080", "http://localhost:8081")
 				.allowedMethods(HttpMethod.GET.name(), HttpMethod.POST.name(), HttpMethod.PUT.name(),
 						HttpMethod.DELETE.name(), HttpMethod.HEAD.name(), HttpMethod.OPTIONS.name(),

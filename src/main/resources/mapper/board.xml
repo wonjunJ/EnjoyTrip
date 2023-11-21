@@ -63,6 +63,14 @@
 		order by b.is_notice desc, b.article_no desc
 		limit #{start}, #{listsize}
 	</select>
+
+	<select id="myListArticle" parameterType="map" resultType="board">
+		select b.article_no, b.user_id, b.subject, b.content, b.hit, b.register_time, b.is_notice
+		from board b
+		where b.user_id = #{userid}
+		<include refid="search"></include>
+		order by b.is_notice desc, b.article_no desc
+	</select>
 	
 	<select id="getTotalArticleCount" parameterType="map" resultType="int">
 		select count(article_no)

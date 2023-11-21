@@ -52,6 +52,13 @@ public class BoardController {
         return boardService.listArticle(map); //json객체를 리턴
     }
 
+    @ApiOperation(value = "내가 쓴 글들을 반환합니다", response = Map.class)
+    @GetMapping("/mylist")
+    public List<Board> myList(@RequestParam Map<String, String> map, @AuthenticationPrincipal User user) {
+        //logger.debug("list parameter pgno : {}", map.get("pgno"));
+        return boardService.myListArticle(map, user.getUser_id()); //객체의 리스트를 리턴
+    }
+
     @ApiOperation(value = "상세 글 정보를 반환합니다.", response = Board.class)
     @GetMapping("/view/{articleNo}")
     public Board view(@PathVariable("articleNo") int articleNo, @AuthenticationPrincipal User user) {

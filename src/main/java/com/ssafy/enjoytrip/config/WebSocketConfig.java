@@ -28,7 +28,8 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
     public void registerStompEndpoints(StompEndpointRegistry registry){
         registry.addEndpoint("/enjoytrip-socket").setAllowedOrigins(
                 "ws://172.30.1.15:8080", "ws://127.0.0.1:5500", "ws://127.0.0.1:8080",
-                        "http://127.0.0.1:8080", "http://127.0.0.1:5500")
+                        "http://127.0.0.1:8080", "http://127.0.0.1:5500", "ws://127.0.0.1:5173",
+                        "http://localhost:5173")
                 .withSockJS();
     }
 

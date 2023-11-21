@@ -14,6 +14,7 @@ public interface BoardRepository {
     //public List<Board> listArticle(Map<String, String> map) throws Exception;
     public void registerFile(Board board);
     List<Board> listArticle(Map<String, Object> param);
+    List<Board> myListArticle(Map<String, Object> param);
     public int getTotalArticleCount(Map<String, Object> param);
     public Board getArticle(Map<String, Object> param);
     public void updateHit(int articleNo);
