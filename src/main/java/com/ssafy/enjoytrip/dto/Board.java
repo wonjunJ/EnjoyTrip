@@ -1,13 +1,13 @@
 package com.ssafy.enjoytrip.dto;
 
 import io.swagger.annotations.ApiModel;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
+import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.NotNull;
 import java.util.List;
 
+@Builder
 @Getter
 @Setter
 @AllArgsConstructor
@@ -17,8 +17,15 @@ public class Board {
     private int article_no;
     private String user_id;
     private String user_name;
+
+    @NotNull(message = "제목은 반드시 입력하셔야 합니다.")
+    @NotBlank(message = "제목을 1자 이상 입력해 주세요.")
     private String subject;
+
+    @NotNull(message = "내용은 반드시 입력하셔야 합니다.")
+    @NotBlank(message = "내용을 1자 이상 입력해 주세요.")
     private String content;
+
     private int hit;
     private String register_time;
     private List<FileInfo> fileInfos;
