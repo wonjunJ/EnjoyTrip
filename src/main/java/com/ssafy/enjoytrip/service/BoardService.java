@@ -53,32 +53,6 @@ public class BoardService {
         return boardDto;
     }
 
-    public void saveFile(Board boardDto, MultipartFile[] files) throws IOException {
-        String today = new SimpleDateFormat("yyMMdd").format(new Date());
-        String saveFolder = uploadPath + File.separator + today;
-        //logger.debug("저장 폴더 : {}", saveFolder);
-        File folder = new File(saveFolder); //이 경로에 해당하는 파일 객체를 만든다.
-        if (!folder.exists())
-            folder.mkdirs();
-        List<FileInfo> fileInfos = new ArrayList<FileInfo>();
-        for (MultipartFile mfile : files) {
-            FileInfo fileInfoDto = new FileInfo();
-            String originalFileName = mfile.getOriginalFilename();
-            if (originalFileName != null && !originalFileName.isEmpty()) {
-                String saveFileName = UUID.randomUUID().toString()
-                        + originalFileName.substring(originalFileName.lastIndexOf('.')); //파일 확장자를 뽑아내기 위해
-                fileInfoDto.setSave_folder(today);
-                fileInfoDto.setOriginal_file(originalFileName);
-                fileInfoDto.setSave_file(saveFileName);
-                //logger.debug("원본 파일 이름 : {}, 실제 저장 파일 이름 : {}", mfile.getOriginalFilename(), saveFileName);
-                mfile.transferTo(new File(folder, saveFileName)); //실제 파일을 해당 경로에 저장
-                fileInfos.add(fileInfoDto);
-            }
-            //fileInfos.add(fileInfoDto);
-        }
-        boardDto.setFileInfos(fileInfos);
-    }
-
     public Map<String, Object> listArticle(Map<String, String> map) { //페이징 처리하기
         Map<String, Object> param = new HashMap<String, Object>();
         String key = map.get("key");
@@ -90,6 +64,7 @@ public class BoardService {
         int start = pgNo * Paging.LIST_SIZE - Paging.LIST_SIZE;
         param.put("start", start);
         param.put("listsize", Paging.LIST_SIZE);
+
         List<Board> list = boardRepository.listArticle(param);
         Paging paging = getPagingInfo(param, pgNo);
         Map<String, Object> json = new HashMap<>();
