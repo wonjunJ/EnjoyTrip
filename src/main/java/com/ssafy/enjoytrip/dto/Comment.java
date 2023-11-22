@@ -18,6 +18,8 @@ public class Comment {
 
     private Integer articleNo;
 
+    private String registerTime;
+
     @Builder.Default
     private int commentLike = 0;
 
