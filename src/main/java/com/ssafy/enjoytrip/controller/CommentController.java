@@ -2,7 +2,6 @@ package com.ssafy.enjoytrip.controller;
 
 import com.ssafy.enjoytrip.dto.Comment;
 import com.ssafy.enjoytrip.dto.User;
-import com.ssafy.enjoytrip.dto.request.DeleteCommentRequest;
 import com.ssafy.enjoytrip.dto.response.CommentResponse;
 import com.ssafy.enjoytrip.service.CommentService;
 import lombok.RequiredArgsConstructor;
@@ -18,8 +17,8 @@ public class CommentController {
 
     private final CommentService commentService;
 
-    @GetMapping("")
-    public List<CommentResponse> getComment(@RequestParam int articleNo){
+    @GetMapping("/{articleNo}")
+    public List<CommentResponse> getComment(@PathVariable Integer articleNo){
         return commentService.getComment(articleNo);
     }
 
@@ -33,9 +32,9 @@ public class CommentController {
         return commentService.updateComment(user, comment);
     }
 
-    @DeleteMapping("")
-    public Comment deleteComment(@AuthenticationPrincipal User user, @RequestBody DeleteCommentRequest request){
-        return commentService.deleteComment(user, request);
+    @DeleteMapping("/{commentId}")
+    public Comment deleteComment(@AuthenticationPrincipal User user, @PathVariable Integer commentId){
+        return commentService.deleteComment(user, commentId);
     }
 
 }
