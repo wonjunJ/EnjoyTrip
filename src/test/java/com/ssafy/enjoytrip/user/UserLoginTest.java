@@ -44,6 +44,22 @@ public class UserLoginTest extends ApiTest {
         return "Bearer " + response.asString();
     }
 
+    public static String 로그인_상대방_요청(){
+        UserLoginRequest request = UserSteps.로그인_상대방_요청생성();
+
+        ExtractableResponse<Response> response = given()
+                .contentType(MediaType.APPLICATION_JSON_VALUE)
+                .body(request)
+                .when()
+                .post("/user/login")
+                .then()
+                .assertThat()
+                .statusCode(HttpStatus.OK.value())
+                .log().all().extract();
+
+        return "Bearer " + response.asString();
+    }
+
     @Test
     void 로그아웃_성공_200(){
         String token = 로그인_토큰요청();
