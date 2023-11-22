@@ -1,7 +1,6 @@
 package com.ssafy.enjoytrip.comment;
 
 import com.ssafy.enjoytrip.dto.Comment;
-import com.ssafy.enjoytrip.dto.request.DeleteCommentRequest;
 
 public class CommentSteps {
 
@@ -21,13 +20,6 @@ public class CommentSteps {
                 .commentId(commentId)
                 .articleNo(boardId)
                 .content(modifiedContent)
-                .build();
-    }
-
-    public static DeleteCommentRequest 댓글_삭제_정보_생성(int commentId, int boardId){
-        return DeleteCommentRequest.builder()
-                .commentId(commentId)
-                .articleNo(boardId)
                 .build();
     }
 }
