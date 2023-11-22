@@ -1,5 +1,6 @@
 package com.ssafy.enjoytrip.controller;
 
+import com.ssafy.enjoytrip.dto.TripPlan;
 import com.ssafy.enjoytrip.dto.User;
 import com.ssafy.enjoytrip.dto.response.InvitationInfo;
 import com.ssafy.enjoytrip.service.InvitationService;
@@ -31,6 +32,11 @@ public class InviteTripController {
 
         messageTemplate.convertAndSend(INVITATION_URL + info.getToUserId(), invitationMessage(info));
         return result;
+    }
+
+    @PostMapping("/enroll/{tripPlanId}")
+    public TripPlan enrollTripPlan(@AuthenticationPrincipal User user, @PathVariable Integer tripPlanId){
+        return invitationService.enrollTripPlan(user, tripPlanId);
     }
 
     private String invitationMessage(InvitationInfo info){
