@@ -32,4 +32,9 @@
             select LAST_INSERT_ID()
         </selectKey>
     </insert>
+
+    <select id="checkInvitation" parameterType="map" resultType="int">
+        select count(*) from invite
+        where to_user_id = #{userId} and trip_plan_id = #{tripPlanId}
+    </select>
 </mapper>

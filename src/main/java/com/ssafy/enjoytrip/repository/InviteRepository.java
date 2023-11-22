@@ -5,6 +5,7 @@ import com.ssafy.enjoytrip.dto.response.InvitationInfo;
 import org.apache.ibatis.annotations.Mapper;
 
 import java.util.List;
+import java.util.Map;
 
 @Mapper
 public interface InviteRepository {
@@ -12,6 +13,8 @@ public interface InviteRepository {
 
     List<InvitationInfo> getInvitationFromMe(User user);
     int makeInvitation(InvitationInfo info);
+
+    int checkInvitation(Map<String, Object> inviteMap);
 
 
 }
