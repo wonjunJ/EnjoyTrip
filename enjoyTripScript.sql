@@ -84,6 +84,7 @@ CREATE TABLE IF NOT EXISTS `enjoytrip`.`comment` (
     `user_id` VARCHAR(16) NOT NULL,
     `article_no` INT NOT NULL,
     `comment_like` INT NULL DEFAULT '0',
+    `register_time` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (`comment_id`),
     INDEX `user_id` (`user_id` ASC) VISIBLE,
     INDEX `article_no` (`article_no` ASC) VISIBLE,
