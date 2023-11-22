@@ -3,6 +3,7 @@ package com.ssafy.enjoytrip.comment;
 import com.ssafy.enjoytrip.ApiTest;
 import com.ssafy.enjoytrip.dto.Comment;
 import com.ssafy.enjoytrip.dto.request.UserLoginRequest;
+import com.ssafy.enjoytrip.dto.response.CommentResponse;
 import com.ssafy.enjoytrip.repository.CommentRepository;
 import com.ssafy.enjoytrip.user.UserSteps;
 import io.restassured.path.json.JsonPath;
@@ -45,7 +46,7 @@ public class CommentTest extends ApiTest {
         JsonPath jsonPath = response.jsonPath();
         Integer commentId = jsonPath.getInt("commentId");
 
-        List<Comment> commentList = commentRepository.getCommentOfArticle(boardId);
+        List<CommentResponse> commentList = commentRepository.getCommentOfArticle(boardId);
         assertThat(commentList.size()).isGreaterThan(0);
         assertThat(commentList.get(commentList.size() - 1).getCommentId()).isEqualTo(commentId);
     }
@@ -66,9 +67,9 @@ public class CommentTest extends ApiTest {
                 .log().all().extract();
 
         JsonPath jsonPath = response.jsonPath();
-        List<Comment> commentListFromResponse = jsonPath.getList("", Comment.class);
+        List<CommentResponse> commentListFromResponse = jsonPath.getList("", CommentResponse.class);
 
-        List<Comment> commentListFromRepository = commentRepository.getCommentOfArticle(boardId);
+        List<CommentResponse> commentListFromRepository = commentRepository.getCommentOfArticle(boardId);
 
         assertThat(commentListFromRepository.containsAll(commentListFromResponse)).isTrue();
         assertThat(commentListFromResponse.containsAll(commentListFromRepository)).isTrue();

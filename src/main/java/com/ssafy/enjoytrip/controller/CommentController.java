@@ -3,6 +3,7 @@ package com.ssafy.enjoytrip.controller;
 import com.ssafy.enjoytrip.dto.Comment;
 import com.ssafy.enjoytrip.dto.User;
 import com.ssafy.enjoytrip.dto.request.DeleteCommentRequest;
+import com.ssafy.enjoytrip.dto.response.CommentResponse;
 import com.ssafy.enjoytrip.service.CommentService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -18,7 +19,7 @@ public class CommentController {
     private final CommentService commentService;
 
     @GetMapping("")
-    public List<Comment> getComment(@RequestParam int articleNo){
+    public List<CommentResponse> getComment(@RequestParam int articleNo){
         return commentService.getComment(articleNo);
     }
 

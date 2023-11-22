@@ -3,6 +3,7 @@ package com.ssafy.enjoytrip.service;
 import com.ssafy.enjoytrip.dto.Comment;
 import com.ssafy.enjoytrip.dto.User;
 import com.ssafy.enjoytrip.dto.request.DeleteCommentRequest;
+import com.ssafy.enjoytrip.dto.response.CommentResponse;
 import com.ssafy.enjoytrip.exception.comment.CommentNotFoundException;
 import com.ssafy.enjoytrip.exception.user.UserNotQualifiedException;
 import com.ssafy.enjoytrip.repository.CommentRepository;
@@ -19,7 +20,7 @@ public class CommentService {
 
     private final CommentRepository commentRepository;
 
-    public List<Comment> getComment(Integer articleNumber){
+    public List<CommentResponse> getComment(Integer articleNumber){
         return commentRepository.getCommentOfArticle(articleNumber);
     }
 
