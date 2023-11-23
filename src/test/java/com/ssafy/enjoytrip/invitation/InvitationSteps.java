@@ -9,9 +9,11 @@ import com.ssafy.enjoytrip.user.UserSteps;
  */
 public class InvitationSteps {
 
+    static final String target = "whalesbob";
+
     public static InvitationInfo 초대_생성(Integer planId){
         return InvitationInfo.builder()
-                .toUserId(UserSteps.TARGET_USER_ID)
+                .toUserId(target)
                 .tripPlanId(planId)
                 .build();
 

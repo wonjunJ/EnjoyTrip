@@ -39,6 +39,11 @@ public class InviteTripController {
         return invitationService.enrollTripPlan(user, tripPlanId);
     }
 
+    @PostMapping("/reject/{tripPlanId}")
+    public void rejectTripPlan(@AuthenticationPrincipal User user, @PathVariable Integer tripPlanId){
+        invitationService.rejectTripPlan(user, tripPlanId);
+    }
+
     private String invitationMessage(InvitationInfo info){
         return String.format("%s 님이 %s 을 '%s' 여행에 초대하셨습니다.",
                 info.getFromUserId(), info.getToUserId(), info.getPlanTitle());

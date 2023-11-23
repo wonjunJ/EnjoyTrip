@@ -37,7 +37,7 @@ public class JWTUtil {
             log.debug("token 값 : {}", token);
             return Jwts.parserBuilder().setSigningKey(key).build().parseClaimsJws(token)
                     .getBody().getExpiration().before(new Date());
-        }catch(ExpiredJwtException e){
+        }catch(ExpiredJwtException | MalformedJwtException e){
             return true;
         }
     }

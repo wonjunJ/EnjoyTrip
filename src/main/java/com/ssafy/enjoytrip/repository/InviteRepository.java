@@ -16,5 +16,6 @@ public interface InviteRepository {
 
     int checkInvitation(Map<String, Object> inviteMap);
 
+    int deleteInvitation(Map<String, Object> inviteMap);
 
 }
