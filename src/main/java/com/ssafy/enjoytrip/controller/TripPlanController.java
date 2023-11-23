@@ -30,8 +30,8 @@ public class TripPlanController {
         return tripPlanService.getUsersPlan(user);
     }
 
-    @GetMapping("/info")
-    public TripPlanTotalInfo getPlanInfo(@AuthenticationPrincipal User user, @RequestParam Integer planId){
+    @GetMapping("/info/{planId}")
+    public TripPlanTotalInfo getPlanInfo(@AuthenticationPrincipal User user, @PathVariable Integer planId){
         return tripPlanService.getTripPlanInfo(user, planId);
     }
 
