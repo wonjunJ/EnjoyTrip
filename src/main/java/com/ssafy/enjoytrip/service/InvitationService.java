@@ -10,6 +10,7 @@ import com.ssafy.enjoytrip.repository.InviteRepository;
 import com.ssafy.enjoytrip.repository.TripPlanRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.HashMap;
 import java.util.List;
@@ -49,6 +50,7 @@ public class InvitationService {
         return checkMap;
     }
 
+    @Transactional
     public TripPlan enrollTripPlan(User user, Integer tripPlanId) {
         checkTripExists(tripPlanId);
         checkInvitationExist(user, tripPlanId);
@@ -58,8 +60,17 @@ public class InvitationService {
                                 .userId(user.getUser_id())
                                 .build();
 
+        inviteRepository.deleteInvitation(invitationMap(user, tripPlanId));
         tripPlanRepository.connectTourMember(newMember);
         return tripPlanRepository.findTripPlanById(tripPlanId);
+    }
+
+    @Transactional
+    public void rejectTripPlan(User user, Integer tripPlanId){
+        checkTripExists(tripPlanId);
+        checkInvitationExist(user, tripPlanId);
+
+        inviteRepository.deleteInvitation(invitationMap(user, tripPlanId));
     }
 
     private void checkTripExists(Integer tripPlanId){

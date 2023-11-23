@@ -37,4 +37,9 @@
         select count(*) from invite
         where to_user_id = #{userId} and trip_plan_id = #{tripPlanId}
     </select>
+
+    <delete id="deleteInvitation" parameterType="map">
+        delete from invite
+        where to_user_id = #{userId} and trip_plan_id = #{tripPlanId}
+    </delete>
 </mapper>
