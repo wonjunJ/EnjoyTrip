@@ -15,7 +15,7 @@ import java.util.List;
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/tour/electric-car")
-@Api(value = "SSAFY" , tags = {"전기차"})
+@Api(value = "SSAFY" , tags = {"전기차 충전"})
 public class ElectricCarInfoController {
 
     private final ElectricCarService electricCarService;

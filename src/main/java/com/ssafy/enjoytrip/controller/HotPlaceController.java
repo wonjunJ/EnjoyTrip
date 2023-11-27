@@ -5,6 +5,7 @@ import com.ssafy.enjoytrip.dto.request.HotPlaceRegisterRequest;
 import com.ssafy.enjoytrip.dto.User;
 import com.ssafy.enjoytrip.service.HotPlaceService;
 import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.ModelAttribute;
@@ -23,6 +24,7 @@ public class HotPlaceController {
     private final HotPlaceService hotPlaceService;
 
     @PostMapping("/regist")
+    @ApiOperation(value = "핫플레이스 등록", response = HotPlace.class)
     public HotPlace registerHotPlace(@AuthenticationPrincipal User user, @Valid @ModelAttribute HotPlaceRegisterRequest request){
         return hotPlaceService.registerHotPlace(user, request);
     }
