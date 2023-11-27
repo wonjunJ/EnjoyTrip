@@ -6,6 +6,7 @@ import com.ssafy.enjoytrip.dto.TripPlan;
 import com.ssafy.enjoytrip.dto.request.ChangeDetailOrderRequest;
 import com.ssafy.enjoytrip.dto.response.TripPlanTotalInfo;
 import com.ssafy.enjoytrip.service.TripPlanService;
+import io.swagger.annotations.Api;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
@@ -16,6 +17,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/plan")
 @RequiredArgsConstructor
+@Api(value = "SSAFY" , tags = {"여행계획"})
 public class TripPlanController {
 
     private final TripPlanService tripPlanService;

@@ -4,6 +4,7 @@ import com.ssafy.enjoytrip.dto.TripPlan;
 import com.ssafy.enjoytrip.dto.User;
 import com.ssafy.enjoytrip.dto.response.InvitationInfo;
 import com.ssafy.enjoytrip.service.InvitationService;
+import io.swagger.annotations.Api;
 import lombok.RequiredArgsConstructor;
 import org.springframework.messaging.simp.SimpMessageSendingOperations;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -14,6 +15,7 @@ import java.util.List;
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/invite")
+@Api(value = "SSAFY" , tags = {"여행초대"})
 public class InviteTripController {
 
     private final SimpMessageSendingOperations messageTemplate;

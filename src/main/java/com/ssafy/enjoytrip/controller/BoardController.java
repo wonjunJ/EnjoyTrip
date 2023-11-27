@@ -17,7 +17,7 @@ import java.util.*;
 @RestController
 @RequestMapping("/board")
 @RequiredArgsConstructor
-@Api(value = "SSAFY" , tags = {"BOARD"})
+@Api(value = "SSAFY" , tags = {"게시판"})
 public class BoardController {
     private final BoardService boardService;
 

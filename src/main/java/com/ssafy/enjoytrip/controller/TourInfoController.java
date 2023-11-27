@@ -17,7 +17,7 @@ import java.util.List;
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/tour")
-@Api(value = "SSAFY" , tags = {"TOUR-INFO"})
+@Api(value = "SSAFY" , tags = {"여행정보"})
 public class TourInfoController {
 
     private final TourInfoService tourInfoService;

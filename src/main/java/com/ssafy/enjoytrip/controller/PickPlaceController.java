@@ -4,6 +4,7 @@ import com.ssafy.enjoytrip.dto.PickPlace;
 import com.ssafy.enjoytrip.dto.User;
 import com.ssafy.enjoytrip.dto.request.ChangePickPlaceMemoRequest;
 import com.ssafy.enjoytrip.service.PickPlaceService;
+import io.swagger.annotations.Api;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
@@ -14,6 +15,7 @@ import java.util.List;
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/pick")
+@Api(value = "SSAFY" , tags = {"장소 찜하기"})
 public class PickPlaceController {
 
     private final PickPlaceService pickPlaceService;

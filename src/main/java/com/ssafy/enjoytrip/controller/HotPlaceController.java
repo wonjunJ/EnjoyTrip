@@ -4,6 +4,7 @@ import com.ssafy.enjoytrip.dto.HotPlace;
 import com.ssafy.enjoytrip.dto.request.HotPlaceRegisterRequest;
 import com.ssafy.enjoytrip.dto.User;
 import com.ssafy.enjoytrip.service.HotPlaceService;
+import io.swagger.annotations.Api;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.ModelAttribute;
@@ -16,6 +17,7 @@ import javax.validation.Valid;
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/hot-place")
+@Api(value = "SSAFY" , tags = {"핫플레이스"})
 public class HotPlaceController {
 
     private final HotPlaceService hotPlaceService;

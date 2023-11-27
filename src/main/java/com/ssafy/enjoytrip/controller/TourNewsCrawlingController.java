@@ -17,7 +17,7 @@ import java.util.List;
  */
 @RestController
 @RequiredArgsConstructor
-@Api(value = "SSAFY", tags = {"TOUR_NEWS_CRAWLING"})
+@Api(value = "SSAFY", tags = {"여행정보 뉴스 크롤링"})
 public class TourNewsCrawlingController {
 
     private final NewsCrawlService crawlService;

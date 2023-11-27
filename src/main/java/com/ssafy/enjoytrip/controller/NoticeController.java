@@ -17,7 +17,7 @@ import java.io.IOException;
 @RestController
 @RequestMapping("/admin")
 @RequiredArgsConstructor
-@Api(value = "SSAFY" , tags = {"Notice"})
+@Api(value = "SSAFY" , tags = {"공지사항"})
 public class NoticeController {
     private final BoardService boardService;
 
