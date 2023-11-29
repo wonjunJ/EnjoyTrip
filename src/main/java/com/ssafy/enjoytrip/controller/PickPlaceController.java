@@ -9,6 +9,7 @@ import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
+import springfox.documentation.annotations.ApiIgnore;
 
 import javax.validation.Valid;
 import java.util.List;
@@ -23,25 +24,25 @@ public class PickPlaceController {
 
     @ApiOperation(value = "유저가 찜한 여행지 정보를 가져옵니다.", response = List.class)
     @GetMapping("")
-    public List<PickPlace> getUsersPickPlace(@AuthenticationPrincipal User user){
+    public List<PickPlace> getUsersPickPlace(@ApiIgnore @AuthenticationPrincipal User user){
         return pickPlaceService.getUsersPickPlace(user);
     }
 
     @ApiOperation(value = "여행지를 찜합니다.", response = PickPlace.class)
     @PostMapping("")
-    public PickPlace addPickPlace(@AuthenticationPrincipal User user, @Valid @RequestBody PickPlace pickPlace){
+    public PickPlace addPickPlace(@ApiIgnore @AuthenticationPrincipal User user, @Valid @RequestBody PickPlace pickPlace){
         return pickPlaceService.addPickPlace(user, pickPlace);
     }
 
     @ApiOperation(value = "찜한 여행지 정보를 수정합니다.", response = PickPlace.class)
     @PutMapping("")
-    public PickPlace modifyPickPlaceMemo(@AuthenticationPrincipal User user, @RequestBody ChangePickPlaceMemoRequest request){
+    public PickPlace modifyPickPlaceMemo(@ApiIgnore @AuthenticationPrincipal User user, @RequestBody ChangePickPlaceMemoRequest request){
         return pickPlaceService.modifyPickPlaceMemo(user, request);
     }
 
     @ApiOperation(value = "찜한 여행지를 삭제합니다.", response = PickPlace.class)
     @DeleteMapping("")
-    public PickPlace deletePickPlace(@AuthenticationPrincipal User user, @Valid @RequestBody PickPlace pickPlace){
+    public PickPlace deletePickPlace(@ApiIgnore @AuthenticationPrincipal User user, @Valid @RequestBody PickPlace pickPlace){
         return pickPlaceService.deletePickPlace(user, pickPlace);
     }
 }

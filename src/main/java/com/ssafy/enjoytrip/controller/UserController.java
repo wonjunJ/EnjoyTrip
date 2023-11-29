@@ -14,6 +14,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
+import springfox.documentation.annotations.ApiIgnore;
 
 import javax.servlet.http.Cookie;
 import javax.servlet.http.HttpServletResponse;
@@ -35,7 +36,7 @@ public class UserController {
 
     @ApiOperation(value = "회원정보 반환", response = Map.class)
     @GetMapping("/")
-    public UserInfoResponse getUserInfo(@AuthenticationPrincipal User user) {
+    public UserInfoResponse getUserInfo(@ApiIgnore @AuthenticationPrincipal User user) {
         log.info("회원정보 반환 진입");
         return mapToUserInfo(user);
     }
@@ -80,7 +81,7 @@ public class UserController {
 
     @ApiOperation(value = "회원 탈퇴", response = String.class)
     @DeleteMapping("/delete")
-    public String deleteUser(@RequestBody User user, @AuthenticationPrincipal User token) {
+    public String deleteUser(@RequestBody User user, @ApiIgnore @AuthenticationPrincipal User token) {
         if(user.getUser_id() != null && user.getUser_id().equals(token.getUser_id())){
             userService.deleteUser(user.getUser_id());
             return "회원탈퇴 완료";
@@ -113,7 +114,7 @@ public class UserController {
 
     @ApiOperation(value = "로그아웃")
     @GetMapping("/logout")
-    public void logout(@AuthenticationPrincipal User user) {
+    public void logout(@ApiIgnore @AuthenticationPrincipal User user) {
         String userId = user.getUser_id();
         jwtUtil.doLogout(userId);
         //Authentication authentication = SecurityContextHolder.getContext().getAuthentication();

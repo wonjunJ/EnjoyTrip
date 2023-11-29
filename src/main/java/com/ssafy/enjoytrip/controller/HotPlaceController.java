@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import springfox.documentation.annotations.ApiIgnore;
 
 import javax.validation.Valid;
 
@@ -25,7 +26,7 @@ public class HotPlaceController {
 
     @PostMapping("/regist")
     @ApiOperation(value = "핫플레이스 등록", response = HotPlace.class)
-    public HotPlace registerHotPlace(@AuthenticationPrincipal User user, @Valid @ModelAttribute HotPlaceRegisterRequest request){
+    public HotPlace registerHotPlace(@ApiIgnore @AuthenticationPrincipal User user, @Valid @ModelAttribute HotPlaceRegisterRequest request){
         return hotPlaceService.registerHotPlace(user, request);
     }
 }
