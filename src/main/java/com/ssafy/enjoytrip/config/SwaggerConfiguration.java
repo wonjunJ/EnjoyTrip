@@ -3,14 +3,16 @@ package com.ssafy.enjoytrip.config;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import springfox.documentation.builders.ApiInfoBuilder;
-import springfox.documentation.service.ApiInfo;
-import springfox.documentation.service.Contact;
+import springfox.documentation.service.*;
+import springfox.documentation.spi.service.contexts.SecurityContext;
 import springfox.documentation.spi.DocumentationType;
 import springfox.documentation.spring.web.plugins.Docket;
 import springfox.documentation.swagger2.annotations.EnableSwagger2;
 
 
+import java.util.Arrays;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 import static springfox.documentation.builders.PathSelectors.regex;
@@ -27,6 +29,8 @@ public class SwaggerConfiguration {
     private final String version = "V1";
     private final String title = "SSAFY EnjoyTrip API " + version;
 
+    private final String REFERENCE = "Bearer 토근 값(Bearer 띄워쓰기 붙여서 작성)";
+
     @Bean
     public Docket api() {
         return new Docket(DocumentationType.SWAGGER_2)
@@ -36,7 +40,9 @@ public class SwaggerConfiguration {
                 .select()
                 .apis(basePackage("com.ssafy.enjoytrip.controller"))
                 .paths(regex("/.*")).build()
-                .useDefaultResponseMessages(false);
+                .useDefaultResponseMessages(false)
+                .securityContexts(Arrays.asList(securityContext()))
+                .securitySchemes(Arrays.asList(securityScheme()));
     }
 
     private Set<String> getConsumeContentTypes() {
@@ -58,5 +64,30 @@ public class SwaggerConfiguration {
                 .license("SSAFY License")
                 .licenseUrl("https://www.ssafy.com/ksp/jsp/swp/etc/swpPrivacy.jsp")
                 .version("1.0").build();
+    }
+
+    private SecurityContext securityContext(){
+        return SecurityContext
+                .builder()
+                .securityReferences(defaultAuth())
+                .operationSelector(operationContext -> true)
+                .build();
+    }
+
+    private List<SecurityReference> defaultAuth(){
+        AuthorizationScope[] authorizationScopes = new AuthorizationScope[1];
+        authorizationScopes[0] = new AuthorizationScope("global", "accessEverything");
+        return Arrays.asList(new SecurityReference(REFERENCE, authorizationScopes));
+    }
+
+    private HttpAuthenticationScheme bearerAuthSecurityScheme(){
+        return HttpAuthenticationScheme.JWT_BEARER_BUILDER
+                .name(REFERENCE).build();
+    }
+
+    private ApiKey securityScheme(){
+        String targetHeader = "Authorization";
+        return new ApiKey(REFERENCE, targetHeader, "header");
+
     }
 }
