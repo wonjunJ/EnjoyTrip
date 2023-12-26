@@ -1,5 +1,6 @@
 package com.ssafy.enjoytrip.service;
 
+import com.ssafy.enjoytrip.dto.User;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.mail.MailException;
@@ -45,11 +46,15 @@ public class MailService {
         }
     }
 
-    public void sendCertificationMail(String email) throws Exception {
+    public void sendCertificationMail(User user) throws Exception {
+        StringBuilder email = new StringBuilder();
+        email.append(user.getEmail_id());
+        email.append("@");
+        email.append(user.getEmail_domain());
         String  code = UUID.randomUUID().toString().substring(0, 6);
         Instant start = new Date().toInstant();
         Instant end = new Date(System.currentTimeMillis() + expireTimeMs).toInstant();
-        redisTemplate.opsForValue().set("ecode:" + email, code, Duration.between(start, end));
-        sendMail(code, email);
+        redisTemplate.opsForValue().set("ecode:" + email.toString(), code, Duration.between(start, end));
+        sendMail(code, email.toString());
     }
 }
