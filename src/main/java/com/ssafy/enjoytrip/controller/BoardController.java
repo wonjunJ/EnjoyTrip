@@ -70,11 +70,7 @@ public class BoardController {
     @PutMapping("/modify")
     public String modify(@RequestBody Board boardDto, @AuthenticationPrincipal User user) {
         //logger.debug("modify boardDto : {}", boardDto);
-        String writer = boardService.getBoardWriter(boardDto.getArticle_no());
-        System.out.println(writer);
-        if(!writer.equals(user.getUser_id())){
-            throw new ResponseStatusException(HttpStatus.FORBIDDEN);
-        }
+        checkMine(boardDto.getArticle_no(), user);
         boardService.modifyArticle(boardDto);
         return "수정 완료";
     }
@@ -82,13 +78,17 @@ public class BoardController {
     @ApiOperation(value = "선택된 글을 삭제합니다.", response = String.class)
     @DeleteMapping("/delete/{articleNo}")
     public String delete(@PathVariable("articleNo") int articleNo, @AuthenticationPrincipal User user) {
-        //logger.debug("delete articleNo : {}", articleNo);
-        String writer = boardService.getBoardWriter(articleNo);
-        if(!writer.equals(user.getUser_id())){
-            throw new ResponseStatusException(HttpStatus.FORBIDDEN);
-        }
+        checkMine(articleNo, user);
 //		boardService.deleteArticle(articleNo, servletContext.getRealPath(UPLOAD_PATH));
         boardService.deleteArticle(articleNo);
         return "삭제 완료";
+    }
+
+    private void checkMine(int articleNo, User user) { //로그인한 사용자가 이 글의 작성자와 같은지 확인
+        String writer = boardService.getBoardWriter(articleNo);
+        System.out.println(writer);
+        if(!writer.equals(user.getUser_id())){
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN);
+        }
     }
 }

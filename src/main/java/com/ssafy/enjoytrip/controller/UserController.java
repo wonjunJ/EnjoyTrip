@@ -97,11 +97,7 @@ public class UserController {
     @PostMapping("/send")
     public String sendMail(@RequestBody User user) throws Exception {
         userService.checkUserName(user);
-        StringBuilder sb = new StringBuilder();
-        sb.append(user.getEmail_id());
-        sb.append("@");
-        sb.append(user.getEmail_domain());
-        mailService.sendCertificationMail(sb.toString());
+        mailService.sendCertificationMail(user);
         return "인증번호 전송 완료";
     }
 
